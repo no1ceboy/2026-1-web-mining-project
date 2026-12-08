@@ -68,6 +68,17 @@ def verify(output, write_reports=False):
             check((output / name).exists() and hashlib.sha256((output / name).read_bytes()).hexdigest() == digest,
                   f"Hash mismatch: {name}")
     check(hashlib.sha256((output / "discovered_reviews.jsonl").read_bytes()).hexdigest() == manifest["data_sha256"], "Raw discovery/manifest hash mismatch")
+    if manifest.get("public_export_version"):
+        proof_path = output / "privacy_transform_manifest.json"
+        check(proof_path.exists(), "Missing privacy transformation provenance")
+        if proof_path.exists():
+            proof = json.loads(proof_path.read_text(encoding="utf-8"))
+            check(proof["version"] == manifest["public_export_version"], "Privacy export version mismatch")
+            check(proof["public_data_sha256"] == manifest["data_sha256"], "Privacy public data hash mismatch")
+            check(proof["source_data_sha256"] == manifest["collected_data_sha256"], "Privacy original data hash mismatch")
+            check(proof["source_sampling_manifest_sha256"] == manifest["original_sampling_manifest_sha256"], "Privacy original manifest hash mismatch")
+            check("privacy_transform_manifest.json" in split["source_manifests_sha256"], "Unbound privacy transformation manifest")
+            warnings.append("Public prose contains documented identifier redactions; original source replay requires the encrypted local archive.")
     names = ["discovered_reviews", "cohort_reviews", "train_reviews", "refit_reviews",
              "opinion_train_candidates", "opinion_refit_candidates", "validation_targets", "test_targets"]
     data = {name: read_jsonl(output / (name + ".jsonl")) for name in names}

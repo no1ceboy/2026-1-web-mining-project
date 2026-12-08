@@ -16,6 +16,7 @@ import tempfile
 
 from audit_history_quality import build_audit, render_markdown
 from build_history_dataset import build
+from public_privacy_export import prepare_public_copy
 from steam_crawler import ROOT, atomic_text, utc_now, write_json
 from steam_history_sampler import output_lock
 from verify_history_dataset import verify
@@ -35,6 +36,7 @@ def publish(source, destination):
         with output_lock(source):
             for name in ["discovered_reviews.jsonl", "sampling_manifest.json", "seed_manifest.json", "sampling_requests.jsonl", "community_robots.txt"]:
                 shutil.copyfile(source / name, staged / name)
+        privacy = prepare_public_copy(staged)
         stats = build(staged)
         report = verify(staged, write_reports=True)
         if not report["integrity_passed"]:
@@ -53,6 +55,7 @@ def publish(source, destination):
             "snapshot_id": destination.name, "frozen_at_utc": utc_now(),
             "source_directory": source.relative_to(ROOT).as_posix(),
             "dataset_version": stats["dataset_version"], "collection_status": stats["collection_status"],
+            "public_export_version": privacy["version"] if privacy else "unmodified-source-v1",
             "profiles_attempted": stats["profiles_attempted"], "selected_users": stats["selected_users"],
             "source_code_base_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
             "source_code_sha256": {path.relative_to(ROOT).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest() for path in code_paths},

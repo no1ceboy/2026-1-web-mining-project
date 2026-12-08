@@ -221,7 +221,8 @@ def build(output):
                "source_scope": settings["scope"], "data_files_sha256": {
                    path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in output.glob("*.jsonl")},
                "source_manifests_sha256": {name: hashlib.sha256((output / name).read_bytes()).hexdigest()
-                                            for name in ["sampling_manifest.json", "seed_manifest.json"]}})
+                                            for name in ["sampling_manifest.json", "seed_manifest.json", "privacy_transform_manifest.json"]
+                                            if (output / name).exists()}})
     lines = ["# User-history sampling audit", "", f"Version: `{settings['dataset_version']}`. Generated {stats['generated_at_utc']}.", "",
              f"Collection status: **{manifest['status']}**. Planning gate passed: **{ready}**.", "",
              "This report evaluates a new acquisition strategy, not a claim that filtering single-review users fixes the original population. The target population is explicitly a train-defined active-reviewer cohort.", "",
