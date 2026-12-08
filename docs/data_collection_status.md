@@ -49,6 +49,13 @@ Check normal Steam Community connectivity before resuming. The failure state and
 request evidence are preserved; do not claim collection is progressing while it
 is paused. See [machine-readable checkpoint](../outputs/repository_audit/collection_checkpoint.json).
 
+The [current immutable handoff](../outputs/steam_history_full_v2_checkpoint_20261208/)
+was rebuilt from this final stopped state using committed snapshot tooling at
+`b8451d0`. It includes all 355 request events and the final deadline/failure state.
+Its raw and derived review rows are identical to the earlier handoff; it adds no
+users or reviews. The earlier snapshot is preserved, and the two must not be merged.
+See [current snapshot provenance](../outputs/steam_history_full_v2_checkpoint_20261208/snapshot_manifest.json).
+
 The partial snapshot is an early handoff for loader/interface development. It
 does not replace the 54-user v3 pilot or establish final ranking performance.
 See [sampling audit](../outputs/steam_history_full_v2_batch_00010/sampling_audit.json),
@@ -164,6 +171,12 @@ with reasons in [the public CSV](../outputs/steam_history_full_v2_batch_00010/so
 and record language, meaningfulness and evidence fidelity. Do not upload the private
 HTML or DPAPI state. Source checks do not replace the separate human aspect-labeling
 assignment coordinated by the opinion-mining owner.
+
+The latest checkpoint also has its own private HTML named
+`steam_history_full_v2_checkpoint_20261208_spotcheck.html` and a
+[source-check CSV](../outputs/steam_history_full_v2_checkpoint_20261208/source_spotcheck_template.csv).
+The 20 sampled review IDs are identical, so completed checks on the earlier sheet
+can be referenced with their provenance; do not repeat or invent human labels.
 
 The collector can continue independently while these checks are performed. Final
 handoff still requires sufficient measured coverage (or an explicit limitation),

@@ -6,5 +6,20 @@
   "test_target_users_loaded": 2,
   "uses_supplied_snapshot_instead_of_v3_pilot": true,
   "temporary_outputs_removed": true,
-  "unit_tests_passed": 51
+  "unit_tests_passed": 51,
+  "snapshot_directory": "outputs/steam_history_full_v2_batch_00010",
+  "current_handoff_directory": "outputs/steam_history_full_v2_checkpoint_20261208",
+  "current_handoff_split_manifest_sha256": "0ceb4d603d4f7f4d2181352609d8365a629fe7b896e29341eeb24b4f5b4ad73f",
+  "current_handoff_shared_loader_check": {
+    "validation": {
+      "target_users": 0,
+      "positive_edges": 58,
+      "warm_items": 36
+    },
+    "test": {
+      "target_users": 2,
+      "positive_edges": 71,
+      "warm_items": 44
+    }
+  }
 }
