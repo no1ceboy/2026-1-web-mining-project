@@ -72,6 +72,8 @@ To rebuild the PDF with Tectonic (Times New Roman is used to render Vietnamese n
 
 ## Team workstreams
 
+For the December 13 final submission, use the [final-project task guides and schedule](docs/final_project/README.md). These supersede the checkpoint role guides for current assignments. The [full-project plan](docs/full_project_plan.md) explains the study design.
+
 | Workstream | Main responsibility |
 |---|---|
 | [Member 1](docs/team_guides/data_collection/README.md) | Steam collection, source provenance, and coverage checks |
