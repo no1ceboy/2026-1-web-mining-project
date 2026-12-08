@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections import Counter, defaultdict
+import argparse
 import json
 from math import ceil
 from pathlib import Path
@@ -93,7 +94,7 @@ def build_audit(data_dir: Path = DATA_DIR) -> dict:
         "feedback_mapping_clean": feedback_disagreements == 0,
     }
     return {
-        "dataset_version": "steam_history_v3",
+        "dataset_version": json.loads((data_dir / "sampling_manifest.json").read_text(encoding="utf-8"))["settings"]["dataset_version"],
         "scope": "Descriptive quality flags only; no automatic spam or authenticity labels are assigned.",
         "checks": checks,
     }
@@ -102,7 +103,7 @@ def build_audit(data_dir: Path = DATA_DIR) -> dict:
 def render_markdown(audit: dict) -> str:
     c = audit["checks"]
     return "\n".join([
-        "# Steam history v3: cleaning and text-quality audit",
+        f"# {audit['dataset_version']}: cleaning and text-quality audit",
         "",
         "This audit reports structural and text signals without modifying or removing any source row. Text-pattern counts are screening flags, not proof of spam or inauthentic reviews.",
         "",
@@ -139,11 +140,14 @@ def render_markdown(audit: dict) -> str:
 
 
 def main() -> None:
-    audit = build_audit()
-    (DATA_DIR / "text_quality_audit.json").write_text(
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dataset-dir", type=Path, default=DATA_DIR)
+    args = parser.parse_args()
+    audit = build_audit(args.dataset_dir)
+    (args.dataset_dir / "text_quality_audit.json").write_text(
         json.dumps(audit, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
-    (DATA_DIR / "text_quality_audit.md").write_text(render_markdown(audit), encoding="utf-8")
+    (args.dataset_dir / "text_quality_audit.md").write_text(render_markdown(audit), encoding="utf-8")
     print(json.dumps(audit, ensure_ascii=False, indent=2))
 
 

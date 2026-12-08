@@ -1,0 +1,10 @@
+{
+  "purpose": "Interface smoke check only; not extraction accuracy or ranking performance",
+  "dataset_version": "steam_history_full_v2",
+  "split_manifest_sha256": "9d5ccfc0ab9d93744cf72f78b05718d43502a670d6704a7fe2fb5db339cbc4a4",
+  "test_opinion_input_reviews": 30,
+  "test_target_users_loaded": 2,
+  "uses_supplied_snapshot_instead_of_v3_pilot": true,
+  "temporary_outputs_removed": true,
+  "unit_tests_passed": 51
+}

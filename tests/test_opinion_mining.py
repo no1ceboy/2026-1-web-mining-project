@@ -74,6 +74,11 @@ class MetricTests(unittest.TestCase):
 
 
 class ProfileTests(unittest.TestCase):
+    def test_exact_interaction_time_does_not_unlock_later_public_text(self):
+        reviews = [{"review_id": "1", "available_after_utc": 50, "text_available_after_utc": 150},
+                   {"review_id": "2", "available_after_utc": 50, "text_available_after_utc": 75}]
+        self.assertEqual(available_review_ids(reviews, 100, excluded=set()), {"2"})
+
     def test_profiles_exclude_targets_late_text_and_unknown_availability(self):
         reviews = [{"review_id": "1", "available_after_utc": 50}, {"review_id": "2", "available_after_utc": 150},
                    {"review_id": "3", "available_after_utc": 10}, {"review_id": "4"}]

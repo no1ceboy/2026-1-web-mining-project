@@ -1,4 +1,8 @@
-# Member 1: Data collection and source checks
+# Data Collection and Source Checks
+
+For the active December collection, use the [final collection guide](../../final_project/member1_collection.md)
+and [current status](../../data_collection_status.md). The checkpoint description below
+is preserved as pilot context; `full_v2` has now started under a new configuration.
 
 ## Purpose
 

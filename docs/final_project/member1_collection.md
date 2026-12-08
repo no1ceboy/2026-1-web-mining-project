@@ -1,4 +1,4 @@
-# Member 1: Steam collection and source evidence
+# Steam Data Collection and Source Evidence
 
 Read [shared coordination](README.md) first. Final handoff: December 10, 18:00.
 
@@ -10,10 +10,11 @@ Own collection settings, resumable runs, collection failures, provenance, and th
 
 ## Inputs
 
-- configs/steam_history_sampling_full_v1.json: target 1,000 eligible users, approximately 10,000 reviews, maximum 4,000 profiles and 6,000 HTTP attempts.
+- Active run: configs/steam_history_sampling_full_v2.json, authorized by the collection owner on Dec 8: target 2,200 eligible users and approximately 20,000 reviews, maximum 9,000 profiles and 18,000 HTTP attempts. The stricter planning gate is 1,500 cohort users and 500 eligible users in each holdout. These are planning targets, not completion claims.
+- configs/steam_history_sampling_full_v1.json remains the unexecuted original team template (1,000 users, approximately 10,000 reviews; 4,000 profiles/6,000 HTTP attempts). Preserve it and the pilot. The versioned amendment changes seed discovery depth and resource/size targets, not the catalogue or historical cutoffs.
 - scripts/steam_history_sampler.py and scripts/build_history_dataset.py.
 - docs/sampling_design.md and the existing source-check export tool.
-- Existing pilot only as a development reference. New collection goes to outputs/steam_history_full_v1.
+- Existing pilot only as a development reference. Live checkpoints go to outputs/steam_history_full_v2 (ignored by Git); downstream work uses separately named immutable snapshots. See [current status](../data_collection_status.md).
 
 ## Start now
 
@@ -26,11 +27,11 @@ Own collection settings, resumable runs, collection failures, provenance, and th
 Run from the repository root:
 
 ~~~powershell
-python scripts/steam_history_sampler.py --config configs/steam_history_sampling_full_v1.json --output-dir outputs/steam_history_full_v1 --max-profiles-per-run 100
-python scripts/build_history_dataset.py --output-dir outputs/steam_history_full_v1
+python scripts/steam_history_sampler.py --config configs/steam_history_sampling_full_v2.json --output-dir outputs/steam_history_full_v2 --max-profiles-per-run 100 --stop-at-utc 2026-12-10T11:00:00Z
+python scripts/publish_history_snapshot.py --source outputs/steam_history_full_v2 --destination outputs/NEW_IMMUTABLE_SNAPSHOT
 ~~~
 
-These commands are the existing interfaces, not a claim that the full run has occurred. Only one sampler may write this directory. Before publishing files, stop writing or create a separate immutable snapshot; record its hashes. Do not run four independent crawlers against the same users or output directory.
+NEW_IMMUTABLE_SNAPSHOT is a new directory name, never an existing published snapshot. Stop the batch before publishing; the publisher acquires the same exclusive lock and rejects a second writer. It builds proposed views, checks integrity and the shared loader, and records hashes. This does not approve the final split. Do not run four independent crawlers against the same users or output directory.
 
 ## Required checks and measurements
 

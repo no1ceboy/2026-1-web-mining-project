@@ -15,19 +15,22 @@ from steam_history_sampler import dpapi
 
 def export(output, limit=20):
     output = Path(output)
+    if (output / "source_spotcheck_template.csv").exists():
+        raise FileExistsError("Source-check sheet already exists; preserve any human work and use a new version")
     manifest = json.loads((output / "sampling_manifest.json").read_text(encoding="utf-8"))
     rows = read_jsonl(output / "cohort_reviews.jsonl")
     rows = sorted(rows, key=lambda row: hashlib.sha256(row["review_id"].encode()).hexdigest())[:limit]
     buffer = io.StringIO(newline="")
     fields = ["review_id", "user_id", "item_title", "recorded_creation_utc_seconds", "recorded_update_utc_seconds",
-              "timestamp_precision", "human_date_check", "human_language", "human_meaningful_text", "human_evidence_fidelity", "notes"]
-    writer = csv.DictWriter(buffer, fieldnames=fields)
+              "timestamp_precision", "source_feedback", "human_game_check", "human_vote_check", "human_date_check",
+              "human_text_check", "human_language", "human_meaningful_text", "human_evidence_fidelity", "human_overall_outcome", "notes"]
+    writer = csv.DictWriter(buffer, fieldnames=fields, lineterminator="\n")
     writer.writeheader()
     for row in rows:
         writer.writerow({"review_id": row["review_id"], "user_id": row["user_id"], "item_title": row["item_title"],
                          "recorded_creation_utc_seconds": row["timestamp"],
                          "recorded_update_utc_seconds": row["timestamp_updated"],
-                         "timestamp_precision": row["timestamp_precision"]})
+                         "timestamp_precision": row["timestamp_precision"], "source_feedback": row["source_feedback"]})
     atomic_text(output / "source_spotcheck_template.csv", buffer.getvalue())
     private = Path(os.environ["LOCALAPPDATA"]) / "WebMining/private_sampling"
     state = json.loads(dpapi((private / (manifest["config_sha256"] + ".dpapi")).read_bytes(), decrypt=True))
@@ -43,7 +46,8 @@ def export(output, limit=20):
                      f"<a href='{history_url}' target='_blank' rel='noreferrer'>Public history</a>"
                      f"<p>Precision: {html.escape(row['timestamp_precision'])}; creation {row['timestamp']}; update {row['timestamp_updated']}</p>"
                      f"<pre>{html.escape(row['text'])}</pre></article>")
-    destination = private / (manifest["dataset_version"] + "_spotcheck.html")
+    private_name = output.name if output.name.startswith(manifest["dataset_version"]) else manifest["dataset_version"] + "_" + output.name
+    destination = private / (private_name + "_spotcheck.html")
     atomic_text(destination, "\n".join(parts))
     print(f"Unlabeled public CSV: {output / 'source_spotcheck_template.csv'}")
     print(f"Private HTML (outside repository): {destination}")

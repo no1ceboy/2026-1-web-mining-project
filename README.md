@@ -10,6 +10,12 @@ For this progress checkpoint, the deliverables are a formal report, reproducible
 
 ## Current progress
 
+Collection update, 8 December: the larger `steam_history_full_v2` run has started
+and is currently paused after repeated DNS/connection-reset failures.
+The [collection status and instruction review](docs/data_collection_status.md) records
+the current handoff, limits, and open checks. A verified partial snapshot is available
+in `outputs/steam_history_full_v2_batch_00010/`; it is not the final benchmark.
+
 - The Steam history pilot contains 54 selected users, 554 reviews, and 95 games. It is too small to meet the registered evaluation gate of 500 users and at least 100 eligible validation and test users.
 - The shared chronological evaluator, data-quality audit, and Popularity baseline are implemented.
 - Personalized PageRank and LightGCN have been run on the same pilot split. Results are exploratory because the test set has only 23 users.
@@ -76,7 +82,7 @@ For the December 13 final submission, use the [final-project task guides and sch
 
 | Workstream | Main responsibility |
 |---|---|
-| [Member 1](docs/team_guides/data_collection/README.md) | Steam collection, source provenance, and coverage checks |
+| [Data Collection](docs/team_guides/data_collection/README.md) | Steam collection, source provenance, and coverage checks |
 | [Member 2](docs/team_guides/member2_data_evaluation.md) | Data preparation, shared split, evaluator, and baseline |
 | [Member 3](docs/team_guides/member3_graph_models/README.md) | Personalized PageRank and LightGCN |
 | [Member 4](docs/team_guides/member4_opinion_mining/README.md) | Aspect taxonomy, opinion extraction, and human validation |

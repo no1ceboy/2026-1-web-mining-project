@@ -10,6 +10,13 @@ Repository inspection on 8 December found the recorded pilot unchanged: 54 selec
 
 ## Data collection target
 
+Operational amendment, Dec 8: the collection owner authorized a separate `full_v2`
+configuration targeting approximately 20,000 whole-history reviews and 2,200 users,
+with 9,000-profile/18,000-request ceilings and a 1,500/500/500 planning gate.
+See [collection status](data_collection_status.md). The original `full_v1` targets below
+remain the team planning baseline; both preserve the catalogue, time cutoffs,
+100-profile batch checks, evaluation-owner approval, and Dec 10 stop deadline.
+
 Use the existing full-collection configuration, keeping the 100-game catalogue and chronological rules fixed. Aim for 1,000 users with at least three positive training games and approximately 10,000 reviews from their observed histories. Review count is a planning estimate, not a per-game quota or a reason to discard parts of histories.
 
 The existing minimum planning requirements are 500 selected users, 100 eligible validation users, 100 eligible test users, and more than 20 candidate games per evaluation user. These are team planning thresholds, not a guarantee of statistical reliability. Report uncertainty with final results.

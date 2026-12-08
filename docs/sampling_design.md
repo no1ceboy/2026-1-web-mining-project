@@ -2,6 +2,13 @@
 
 ## Mục tiêu và phạm vi
 
+Cập nhật vận hành 08/12: đợt lớn đang dùng [full_v2](../configs/steam_history_sampling_full_v2.json),
+nhắm 2.200 user và khoảng 20.000 review, trần 9.000 profile/18.000 HTTP attempts;
+planning gate riêng là 1.500 cohort users và 500/500 validation/test users.
+Discovery lấy tối đa ba trang seed/game, 100 seed/trang, vẫn chỉ dùng evidence train.
+Catalog, cutoff và các rule chọn cohort của v3 giữ nguyên. Xem [tiến độ và bàn giao](data_collection_status.md).
+Các mô tả 10.000 review và giới hạn thấp hơn bên dưới thuộc pilot/template `full_v1`, không phải số liệu đã đạt của đợt mới.
+
 Thay cách lấy 100 review rời rạc/game bằng **thu thập lịch sử công khai của một cohort người dùng được định nghĩa từ dữ liệu train**. Catalog có 100 game; số review/game không bị ép bằng nhau. Mục tiêu khoảng 10.000 review là mục tiêu lập kế hoạch, không phải lý do để cắt rời lịch sử hoặc chọn người vì họ có nhiều review tương lai.
 
 Phải phân biệt ba điều:
@@ -129,6 +136,7 @@ Các file dưới `outputs/steam_history_v3/`:
 | `validation_targets.jsonl`, `test_targets.jsonl` | Target đủ điều kiện theo proposed coverage protocol |
 | `seen_items_before_validation.jsonl`, `seen_items_before_test.jsonl` | Loại game từng review, kể cả negative và lịch sử trước năm 2020 |
 | `opinion_train_candidates.jsonl` | Text tiếng Anh đủ điều kiện và khả dụng trước cutoff, chưa có gold aspect labels |
+| `opinion_refit_candidates.jsonl` (full_v2) | Text opinion khả dụng trước test cutoff, tách riêng với validation |
 | `review_quality.jsonl` | Flag rỗng, độ dài, language detector và text availability |
 | `split_manifest.json` | Hợp đồng đề xuất, hashes, cohort IDs và temporal policy |
 | `sampling_audit.json`, `sampling_report.md` | Bằng chứng acquisition/coverage và trạng thái planning gate |

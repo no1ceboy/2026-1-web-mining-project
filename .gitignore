@@ -39,3 +39,7 @@ tmp/pdfs/
 # Private sampling lookup state / local source-review links
 *.dpapi
 *_spotcheck.html
+.sampling.lock
+
+# Mutable collection checkpoints; publish stopped, verified snapshots separately.
+outputs/steam_history_full_v2/

@@ -11,7 +11,8 @@ Definition (draft v0, see outputs/opinion_feature_spec_v0.md):
                  O(u,i)     = (O_raw + 1) / 2                             in (0, 1)
 
 Only reviews whose text was available strictly before the cutoff
-(`available_after_utc < cutoff`) enter profiles, and target reviews are always
+(`text_available_after_utc < cutoff`, falling back to `available_after_utc`
+for older snapshots) enter profiles, and target reviews are always
 excluded. `overall` labels are ignored. Pairs where either profile is missing
 get O = null and the flags tell the fusion code to fall back to LightGCN.
 """
@@ -20,7 +21,9 @@ from __future__ import annotations
 import argparse
 import csv
 import datetime as dt
+import hashlib
 import json
+import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -37,7 +40,7 @@ def epoch(iso):
 def available_review_ids(reviews, cutoff, excluded):
     ok = set()
     for r in reviews:
-        when = r.get("available_after_utc")
+        when = r.get("text_available_after_utc", r.get("available_after_utc"))
         if when is None:
             continue  # unknown availability is not admissible for a historical profile
         if when < cutoff and str(r["review_id"]) not in excluded:
@@ -94,23 +97,35 @@ def score(user_profile, item_profile):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--split", choices=["validation", "test"], required=True)
-    parser.add_argument("--reviews", default=str(SPLIT / "opinion_train_candidates.jsonl"),
+    parser.add_argument("--dataset-dir", type=Path, default=SPLIT,
+                        help="Snapshot supplying manifest, targets and seen-item masks")
+    parser.add_argument("--reviews", default=None,
                         help="opinion-eligible review texts with available_after_utc")
     parser.add_argument("--extraction", required=True, help="extractor output run on --reviews")
-    parser.add_argument("--catalogue-reviews", default=str(SPLIT / "cohort_reviews.jsonl"),
+    parser.add_argument("--catalogue-reviews", default=None,
                         help="used only to list catalogue item ids observed in the cohort")
     parser.add_argument("--out-dir", default=str(ROOT / "outputs/opinion_profiles_v0"))
     parser.add_argument("--k", type=float, default=2.0, help="item shrinkage toward 0")
     parser.add_argument("--beta", type=float, default=1.0, help="user prior strength")
     args = parser.parse_args()
 
-    manifest = read_json(SPLIT / "split_manifest.json")
+    dataset_dir = args.dataset_dir
+    default_reviews_requested = args.reviews is None
+    args.reviews = args.reviews or dataset_dir / ("opinion_train_candidates.jsonl" if args.split == "validation" else "opinion_refit_candidates.jsonl")
+    if default_reviews_requested and args.split == "test" and not Path(args.reviews).exists():
+        if args.dataset_dir.resolve() != SPLIT.resolve():
+            parser.error("Test opinion text export is missing from this snapshot; supply an explicit --reviews path")
+        args.reviews = dataset_dir / "opinion_train_candidates.jsonl"
+        print("Legacy v3 pilot has no separate test text export; using its earlier training-only text subset.", file=sys.stderr)
+    args.catalogue_reviews = args.catalogue_reviews or dataset_dir / "cohort_reviews.jsonl"
+
+    manifest = read_json(dataset_dir / "split_manifest.json")
     cutoff_iso = manifest["settings"][f"{args.split}_cutoff_utc"]
     cutoff = epoch(cutoff_iso)
-    targets = read_jsonl(SPLIT / f"{args.split}_targets.jsonl")
-    seen = {r["user_id"]: set(r["item_ids"]) for r in read_jsonl(SPLIT / f"seen_items_before_{args.split}.jsonl")}
+    targets = read_jsonl(dataset_dir / f"{args.split}_targets.jsonl")
+    seen = {r["user_id"]: set(r["item_ids"]) for r in read_jsonl(dataset_dir / f"seen_items_before_{args.split}.jsonl")}
     excluded = {str(t["review_id"]) for name in ("validation", "test")
-                for t in read_jsonl(SPLIT / f"{name}_targets.jsonl")}
+                for t in read_jsonl(dataset_dir / f"{name}_targets.jsonl")}
 
     aspects = aspect_names(load_lexicon())
     reviews = read_jsonl(args.reviews)
@@ -138,6 +153,10 @@ def main():
 
     write_json(out_dir / f"opinion_profiles_{args.split}.json", {
         "split": args.split, "cutoff_utc": cutoff_iso, "definition": "see module docstring / opinion_feature_spec_v0.md",
+        "dataset_version": manifest["settings"]["dataset_version"],
+        "input_sha256": {"reviews": hashlib.sha256(Path(args.reviews).read_bytes()).hexdigest(),
+                         "extraction": hashlib.sha256(Path(args.extraction).read_bytes()).hexdigest(),
+                         "split_manifest": hashlib.sha256((dataset_dir / "split_manifest.json").read_bytes()).hexdigest()},
         "parameters": {"k": args.k, "beta": args.beta}, "aspects": aspects,
         "input_reviews": len(reviews), "reviews_available_before_cutoff": len(allowed),
         "reviews_with_extracted_aspects": len(per_review),

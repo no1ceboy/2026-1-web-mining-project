@@ -9,6 +9,12 @@ This directory contains versioned source data, derived evaluation views, and pil
 | steam_pilot.jsonl | 200 recent reviews from five games | Early crawl and opinion-taxonomy development |
 | steam_100games_v1/ | 10,000 recent reviews sampled by a per-game quota | Collection, metadata, and overlap assessment; not the ranking benchmark |
 | steam_history_v3/ | 554 historical reviews from 54 selected users across 95 games | Current ranking and opinion-feature feasibility pilot |
+| steam_history_full_v2_batch_00010/ | First stopped full_v2 checkpoint: 91 raw rows; 6 selected users, 78 cohort reviews, 48 observed games | Verified partial handoff; 0 validation / 2 test users, coverage gate unmet |
+
+Full-scale collection is unfinished and currently paused by network failures.
+See [current status](../docs/data_collection_status.md).
+The mutable `steam_history_full_v2/` directory is excluded from Git; use frozen snapshots
+for downstream analysis. The new collection and v3 must remain separate.
 
 The v3 split files are accompanied by a manifest, file hashes, target lists, and seen-game masks. Do not edit these files in place. A revised collection or split must use a new dataset version.
 

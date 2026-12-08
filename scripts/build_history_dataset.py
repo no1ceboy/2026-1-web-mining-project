@@ -19,6 +19,19 @@ def dump_rows(path, rows):
     atomic_text(path, "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows))
 
 
+def historical_view(rows, cutoff):
+    """Graph-valid labels can coexist with text whose date bound is later."""
+    result = []
+    for original in rows:
+        row = original.copy()
+        available = text_before(row, cutoff)
+        row["text_available_for_cutoff"] = available
+        if not available:
+            row.update(text="", title="", language="unknown")
+        result.append(row)
+    return result
+
+
 def validate_row(row, settings, catalogue):
     allowed = {"review_id", "user_id", "item_id", "item_title", "timestamp", "timestamp_updated",
                "timestamp_precision", "event_time_lower_utc", "available_after_utc", "text_available_after_utc",
@@ -130,21 +143,25 @@ def build(output):
     start, end = epoch(settings["observation_start_utc"]), epoch(settings["observation_end_utc"])
     all_selected = [row for row in records if row["user_id"] in selected_set]
     cohort_rows = [row.copy() for row in all_selected if row["event_time_lower_utc"] >= start and before(row, end)]
-    quality_rows, opinion_rows = [], []
+    quality_rows, opinion_rows, refit_opinion_rows = [], [], []
     for row in cohort_rows:
         text_quality = quality(row, settings)
         row["language"] = text_quality["detected_language"]
         text_quality["available_before_validation_cutoff"] = text_before(row, train_cutoff)
+        text_quality["available_before_test_cutoff"] = text_before(row, epoch(settings["test_cutoff_utc"]))
         quality_rows.append(text_quality)
         if text_quality["opinion_text_eligible"] and text_before(row, train_cutoff):
             opinion_rows.append(row)
+        if text_quality["opinion_text_eligible"] and text_before(row, epoch(settings["test_cutoff_utc"])):
+            refit_opinion_rows.append(row)
     validation, train_rows, val_targets, val_seen = temporal_coverage(all_selected, settings, train_cutoff, epoch(settings["test_cutoff_utc"]))
     testing, refit_rows, test_targets, test_seen = temporal_coverage(all_selected, settings, epoch(settings["test_cutoff_utc"]), end)
     dump_rows(output / "cohort_reviews.jsonl", cohort_rows)
     dump_rows(output / "review_quality.jsonl", quality_rows)
     dump_rows(output / "opinion_train_candidates.jsonl", opinion_rows)
-    dump_rows(output / "train_reviews.jsonl", train_rows)
-    dump_rows(output / "refit_reviews.jsonl", refit_rows)
+    dump_rows(output / "opinion_refit_candidates.jsonl", refit_opinion_rows)
+    dump_rows(output / "train_reviews.jsonl", historical_view(train_rows, train_cutoff))
+    dump_rows(output / "refit_reviews.jsonl", historical_view(refit_rows, epoch(settings["test_cutoff_utc"])))
     dump_rows(output / "validation_targets.jsonl", val_targets)
     dump_rows(output / "test_targets.jsonl", test_targets)
     dump_rows(output / "seen_items_before_validation.jsonl", [{"user_id": user, "item_ids": sorted(items)} for user, items in sorted(val_seen.items())])
@@ -186,14 +203,15 @@ def build(output):
              "negative_reviews": sum(not row["positive_interaction"] for row in cohort_rows),
              "blank_cohort_texts": sum(row["blank"] for row in quality_rows),
              "short_cohort_texts": sum(row["short"] for row in quality_rows),
-             "opinion_train_candidates": len(opinion_rows), "validation": validation, "test": testing,
+             "opinion_train_candidates": len(opinion_rows), "opinion_refit_candidates": len(refit_opinion_rows),
+             "validation": validation, "test": testing,
              "matched_old_new_positive_users": len(matched),
              "old_positive_edges_matched_users": sum(len(old_by_user[user]) for user in matched),
              "new_positive_edges_matched_users": sum(len(new_by_user[user]) for user in matched),
              "planning_gate_passed": ready,
              "planning_gate_note": f"{minimum_users} training-defined users and {settings['minimum_validation_users']}/{settings['minimum_test_users']} eligible users in validation/test with >20 candidates are declared project planning targets, not universal statistical requirements. No ranking metrics were computed.",
              "review_count_target_is_soft": True,
-             "review_count_note": "Never truncate individual rows or select users using future review counts to hit exactly 10,000. Membership uses training history only; the final count may differ.",
+             "review_count_note": "Never truncate individual rows or select users using future review counts to hit an exact row quota. Membership uses training history only; the final count may differ.",
              "raw_data_sha256": manifest["data_sha256"]}
     write_json(output / "sampling_audit.json", stats)
     write_json(output / "split_manifest.json", {"status": "proposed_sampling_contract_requires_evaluation_owner_review",
@@ -234,8 +252,8 @@ def build(output):
               f"- Matched positive users in the old snapshot and complete new profiles: {len(matched)}. Observed positive edges for those matched users: old {stats['old_positive_edges_matched_users']}, new {stats['new_positive_edges_matched_users']}.",
               "- This matched comparison has a different discovery window and source method. It measures additional observed history for shared users, not a causal or representative population comparison.", "",
               "## Limits and next actions", "",
-              "- Do not report 10,000 new cohort reviews or 100 observed cohort games unless the table actually reaches those counts. The 100-game catalogue is a frame, not a quota that is forcibly filled.",
-              "- Exact 10,000-row truncation is incompatible with preserving complete user histories and train-only membership. The row count is a planning target; the cohort size and hard HTTP budget govern collection.",
+              f"- Do not report {settings['target_cohort_reviews']} new cohort reviews or 100 observed cohort games unless the table actually reaches those counts. The 100-game catalogue is a frame, not a quota that is forcibly filled.",
+              "- Exact row-quota truncation is incompatible with preserving complete user histories and train-only membership. The row count is a planning target; the cohort size and hard HTTP budget govern collection.",
               "- Incomplete/private/parse-failed profiles are excluded from the cohort and counted; this introduces public-profile/nonresponse bias. Public pages can shift during collection and are not immutable snapshots.",
               "- Public dates have day precision and an unknown timezone. The +38h bound is conservative for UTC offsets within +/-14h, conditional on the displayed date being correct. Missing edit dates are assumed unedited by the UI, not guaranteed by an API; manually validate a spot sample before final historical claims.",
               "- Matching seed interactions are anchored to exact API times when review ID, app, label and displayed date bounds agree. This does not assign exact times to other records or relax the public text availability bound.",
