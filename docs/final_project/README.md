@@ -19,7 +19,7 @@ Roles refer to the group's existing assignments. Member 2 is Nguyễn Ngọc Min
 
 ## Starting in parallel
 
-The integration branch codex/final-project-plan includes the progress-report work, graph models, opinion tools, and these instructions. Members with existing work must commit it first, fetch origin, and integrate this branch without resetting or discarding their changes. New work may start from this branch on separate member branches.
+The main branch includes the progress-report work, graph models, opinion tools, and these instructions. Members with existing work should commit it first, fetch origin, and merge or rebase the latest main into their own branch without discarding changes. Start new work on a separate branch from the latest main.
 
 Member 1 starts collection. Member 2 builds checks and text exports against the existing pilot. Member 3 prepares training runs and opinion integration against that pilot. Member 4 labels existing development reviews and prepares extraction. A preliminary training run is for development; final results require retraining on the frozen snapshot.
 
