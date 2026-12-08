@@ -3,7 +3,79 @@
 Review date: 8 December 2026, Asia/Ho_Chi_Minh (UTC+7).
 Scope: data collection, sampling, source evidence, and downstream data interfaces.
 
-## Completion status
+## Latest verified handoff: 110 attempted profiles
+
+On 8 December, the recovered connection allowed another 100-profile batch to finish
+at 22:42 UTC+7. The runner then stopped because the privacy verifier detected a
+Steam profile URL inside one non-cohort review. This was a publication failure,
+not data loss or a new network failure.
+
+The [new public-v1 snapshot](../outputs/steam_history_full_v2_public_v1_profiles_00110/)
+passed independent integrity/privacy/temporal checks and both shared-loader splits.
+Its committed build code is `b2b82f8`. Original collection bytes were preserved and
+archived with DPAPI outside Git; only one URL was masked in the public source copy.
+All cohort text, labels, dates and graph inputs are unchanged. See the
+[privacy policy](public_data_privacy.md) and
+[transformation evidence](../outputs/steam_history_full_v2_public_v1_profiles_00110/privacy_transform_manifest.json).
+
+Collection resumed at **23:39 UTC+7** with the same fixed protocol, 100-profile
+batches, request ceiling and Dec 10 deadline. Live counts continue to change;
+the table below describes the checked snapshot, not an unfinished batch.
+
+| Measurement | Verified snapshot | Full_v2 planning target |
+|---|---:|---:|
+| Profiles attempted | 110 | 9,000 maximum |
+| Complete / truncated / unavailable | 94 / 13 / 3 | Report all outcomes |
+| Raw source reviews | 984 | No row quota |
+| Selected users | 92 | 2,200 (1,500 minimum planning gate) |
+| Selected review rows | 856 | Approximately 20,000, whole histories |
+| Observed cohort games | 99 | Fixed catalogue has 100 games |
+| Positive / negative cohort rows | 791 / 65 | Preserve both |
+| Train positive edges / warm games | 617 / 93 | Report actual counts |
+| Positive train games: minimum / median | 3 / 6 | At least 3 for membership |
+| Train graph components | 1 | Connectivity alone is not an evaluation gate |
+| Validation / test users | 25 / 27 | At least 500 / 500 |
+| Validation candidate range | 77–90 | More than 20 |
+| Test candidate range | 75–92 | More than 20 |
+| Eligible English opinion text: train / refit | 148 / 237 | Measure separately from graph coverage |
+| Short texts under 20 tokens | 598 / 856 (69.9%) | Flag, retain as interactions |
+| Users with opinion-training text | 54 / 92 (58.7%) | Report missing coverage and fallback |
+| HTTP attempts / failed attempts | 717 / 26 | 18,000 attempts maximum |
+| Automated integrity / size gate | PASS / FAIL | Both required alongside human checks |
+
+### Assessment
+
+The sample now supports personalized-model development: users have real multi-game
+training histories, the positive graph is connected, and candidate sets are large
+enough that top-20 does not cover every candidate. This supports the sampling
+strategy, not a claim about all Steam users or a matched reduction of the old 98%
+singleton rate. Membership itself requires at least three positive training games.
+
+The collection is still only 4.2% of its user target and 4.3% of its review target.
+With 25/27 evaluation users, one user changes Recall by 4.0/3.7 percentage points.
+Use the snapshot for development, not a final claim of model superiority. The main
+opinion-mining limitation is text coverage: roughly 70% of reviews are short and
+41.3% of cohort users have no eligible training text. The 65 negative reviews also
+provide limited support for fine-grained complaint categories at this stage.
+
+The last 100 profiles took about 12 minutes and added 85 qualifying users. If that
+rate held, the remaining user target would take roughly five hours of collection;
+this is a conditional arithmetic projection, not a completion promise. Seed priority
+can make later yield lower, and network/validation pauses add time. Do not change
+selection rules or require future targets to improve these ratios.
+
+Remaining acceptance work: continue within budget; measure final holdout/text
+coverage; complete the 20-review source check; obtain evaluation-owner approval;
+and validate opinion extraction against independent human labels. No new model
+comparison or human accuracy score was generated during this progress check.
+
+The current source-check sheet is
+[here](../outputs/steam_history_full_v2_public_v1_profiles_00110/source_spotcheck_template.csv).
+Its private HTML is `%LOCALAPPDATA%/WebMining/private_sampling/steam_history_full_v2_public_v1_profiles_00110_spotcheck.html`.
+Earlier completed source checks can be carried forward with review-ID/text-version
+provenance; do not fill every per-batch template or overwrite existing human work.
+
+## Earlier status record: 21:40–21:46 on 8 December
 
 The collection workstream is **not complete**. The collector and automated checks
 are implemented, and a first partial snapshot is available. The larger acquisition,
@@ -42,14 +114,14 @@ source stop occurred after bounded network retries, not after exhausting the
 18,000-request allowance. The subsequent resume exposed DNS resolution and
 connection-reset failures. Neither is evidence that collection has finished.
 
-Latest acquisition state at **21:46:32 on Dec 8**: still 10 attempted profiles and
+Acquisition state at **21:46:32 on Dec 8**: still 10 attempted profiles and
 91 raw reviews; 355 HTTP attempts in total. The local runner exhausted its two
-additional transport-failure resumes and exited. **No collector remains running.**
+additional transport-failure resumes and exited. No collector remained running at that check.
 Check normal Steam Community connectivity before resuming. The failure state and
 request evidence are preserved; do not claim collection is progressing while it
 is paused. See [machine-readable checkpoint](../outputs/repository_audit/collection_checkpoint.json).
 
-The [current immutable handoff](../outputs/steam_history_full_v2_checkpoint_20261208/)
+The [21:46 immutable handoff](../outputs/steam_history_full_v2_checkpoint_20261208/)
 was rebuilt from this final stopped state using committed snapshot tooling at
 `b8451d0`. It includes all 355 request events and the final deadline/failure state.
 Its raw and derived review rows are identical to the earlier handoff; it adds no
