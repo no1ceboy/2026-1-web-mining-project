@@ -1,0 +1,8 @@
+task,owner,status,required_action
+Independent structural and temporal QA,Data Collection / assistant,complete,See semantic_audit.json: 19 groups pass
+Current public-source comparison,Data Collection / assistant,complete_machine_checks,30/30 comparisons pass; machine results are not human labels
+Collection report and data dictionary,Data Collection / assistant,prepared,See reports/data_acquisition_team_handoff.md and docs/team_handoff_explained_vi.md
+Human 20-review source attestation,Data Collection owner,pending_human,Use private local form; inspect rows and export completed CSV
+Final evaluation freeze,Evaluation owner,pending_owner_acceptance,"Review freeze_proposal.json, complete owner decision and register a new evaluation manifest"
+Aspect gold labels and extractor evaluation,Opinion mining owner + team,pending_human_reference,50 development / about 200 separate evaluation reviews; independent shared labels per team guide
+Final matched recommendation comparison,Recommendation owner + evaluation owner,pending_final_freeze,Use identical approved histories/targets/candidates; three matched LightGCN seeds and opinion fallback controls

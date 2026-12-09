@@ -1,0 +1,185 @@
+{
+  "checked_at_utc": "2026-12-09T09:24:08.886764Z",
+  "results": [
+    {
+      "review_id": "97041485",
+      "user_id": "ae520596641826f0690fd45f29cd7aeb62724629378a697f300ea4320d80a49f",
+      "item_id": "1172470",
+      "checks": {
+        "review_identity": "pass",
+        "game": "pass",
+        "vote": "pass",
+        "date": "pass",
+        "text": "pass"
+      },
+      "machine_outcome": "pass",
+      "expected_text_sha256": "6a52e451eede21d66365d06a58b715f130d9b642c009a2f4f3c40d355482d4ec",
+      "observed_public_text_sha256": "6a52e451eede21d66365d06a58b715f130d9b642c009a2f4f3c40d355482d4ec",
+      "observed_creation_day_utc": 1628208000,
+      "observed_update_day_utc": 1730764800,
+      "observed_edit_shown": true
+    },
+    {
+      "review_id": "155108817",
+      "user_id": "dd1baec8938c1dc38be681637e5f6fda7da270a8acca29e572525b12a1c0616f",
+      "item_id": "1174180",
+      "checks": {
+        "review_identity": "pass",
+        "game": "pass",
+        "vote": "pass",
+        "date": "pass",
+        "text": "pass"
+      },
+      "machine_outcome": "pass",
+      "expected_text_sha256": "3186f334bf09e536d9083797254b060f58b053782863aa4af73fd2a0d41df5b4",
+      "observed_public_text_sha256": "3186f334bf09e536d9083797254b060f58b053782863aa4af73fd2a0d41df5b4",
+      "observed_creation_day_utc": 1704153600,
+      "observed_update_day_utc": 1704153600,
+      "observed_edit_shown": false
+    },
+    {
+      "review_id": "175585932",
+      "user_id": "e35e7e1ec3e3992e3edb9cb596b3c79d7c7014e32d5b189af211d479d2ef224f",
+      "item_id": "289070",
+      "checks": {
+        "review_identity": "pass",
+        "game": "pass",
+        "vote": "pass",
+        "date": "pass",
+        "text": "pass"
+      },
+      "machine_outcome": "pass",
+      "expected_text_sha256": "de0bb3e1e71cdfeb7b3c44f1be547f582149f574a2877a3fc1da8c6533c8461c",
+      "observed_public_text_sha256": "de0bb3e1e71cdfeb7b3c44f1be547f582149f574a2877a3fc1da8c6533c8461c",
+      "observed_creation_day_utc": 1726963200,
+      "observed_update_day_utc": 1726963200,
+      "observed_edit_shown": false
+    },
+    {
+      "review_id": "163163334",
+      "user_id": "2677a507f19fbc24b69c852f759bf30158b121b3df5eefa0575cbac693fa922d",
+      "item_id": "1966720",
+      "checks": {
+        "review_identity": "pass",
+        "game": "pass",
+        "vote": "pass",
+        "date": "pass",
+        "text": "pass"
+      },
+      "machine_outcome": "pass",
+      "expected_text_sha256": "d89345478b298b5b713d678f90f6915b4c8a92eff45233a54e9fe0b47d1ee700",
+      "observed_public_text_sha256": "d89345478b298b5b713d678f90f6915b4c8a92eff45233a54e9fe0b47d1ee700",
+      "observed_creation_day_utc": 1713484800,
+      "observed_update_day_utc": 1713484800,
+      "observed_edit_shown": false
+    },
+    {
+      "review_id": "167049127",
+      "user_id": "150f858946877b1ab3ba480fcb734cb25ddaf440bfb16d9de8e4ed528da3bb14",
+      "item_id": "1245620",
+      "checks": {
+        "review_identity": "pass",
+        "game": "pass",
+        "vote": "pass",
+        "date": "pass",
+        "text": "pass"
+      },
+      "machine_outcome": "pass",
+      "expected_text_sha256": "531e0ff8cb10a906c6227dcbc7de33607daf4563bd2b1a130afd769d7907b676",
+      "observed_public_text_sha256": "531e0ff8cb10a906c6227dcbc7de33607daf4563bd2b1a130afd769d7907b676",
+      "observed_creation_day_utc": 1717891200,
+      "observed_update_day_utc": 1717891200,
+      "observed_edit_shown": true
+    },
+    {
+      "review_id": "122401989",
+      "user_id": "711aaf3ef505912b1cb58ffd5dcaa9f9b206fd03d309fa824ae8380ec58d409d",
+      "item_id": "271590",
+      "checks": {
+        "review_identity": "pass",
+        "game": "pass",
+        "vote": "pass",
+        "date": "pass",
+        "text": "pass"
+      },
+      "machine_outcome": "pass",
+      "expected_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "observed_public_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "observed_creation_day_utc": 1663372800,
+      "observed_update_day_utc": 1663372800,
+      "observed_edit_shown": false
+    },
+    {
+      "review_id": "184660192",
+      "user_id": "46284264cd55ed06f9eac5b71a901c70320b62ccae99894049d93034beb360fc",
+      "item_id": "294100",
+      "checks": {
+        "review_identity": "pass",
+        "game": "pass",
+        "vote": "pass",
+        "date": "pass",
+        "text": "pass"
+      },
+      "machine_outcome": "pass",
+      "expected_text_sha256": "c1ab0b458d113040366dbb5784e0b349cab66d467dc59183f82b1696b7eb21ae",
+      "observed_public_text_sha256": "c1ab0b458d113040366dbb5784e0b349cab66d467dc59183f82b1696b7eb21ae",
+      "observed_creation_day_utc": 1735862400,
+      "observed_update_day_utc": 1736553600,
+      "observed_edit_shown": true
+    },
+    {
+      "review_id": "154888291",
+      "user_id": "3be11221aaf9e70e4647226e1d718feca6ef02510091689617ee9cb550a73c43",
+      "item_id": "322330",
+      "checks": {
+        "review_identity": "pass",
+        "game": "pass",
+        "vote": "pass",
+        "date": "pass",
+        "text": "pass"
+      },
+      "machine_outcome": "pass",
+      "expected_text_sha256": "56cb7e5e1702abb995fe90cef16026105569d0f5ab9f1695579729633d2eaac9",
+      "observed_public_text_sha256": "56cb7e5e1702abb995fe90cef16026105569d0f5ab9f1695579729633d2eaac9",
+      "observed_creation_day_utc": 1703980800,
+      "observed_update_day_utc": 1703980800,
+      "observed_edit_shown": false
+    },
+    {
+      "review_id": "131728180",
+      "user_id": "c09820a48dd2d7af457bf877a0c38c33962620ea35f3bbb357bf850cb3712412",
+      "item_id": "264710",
+      "checks": {
+        "review_identity": "pass",
+        "game": "pass",
+        "vote": "pass",
+        "date": "pass",
+        "text": "pass"
+      },
+      "machine_outcome": "pass",
+      "expected_text_sha256": "1fa0a73a4d798de5e78f54b70f0729c7c24e726f2d2fdec366fb5e2eb3f9b845",
+      "observed_public_text_sha256": "1fa0a73a4d798de5e78f54b70f0729c7c24e726f2d2fdec366fb5e2eb3f9b845",
+      "observed_creation_day_utc": 1674864000,
+      "observed_update_day_utc": 1674864000,
+      "observed_edit_shown": false
+    },
+    {
+      "review_id": "140982006",
+      "user_id": "47aab1f2088afe8f42f4fba9dfd4de2142c0c6c51fbaee4b7a571ed0b6b76569",
+      "item_id": "550",
+      "checks": {
+        "review_identity": "pass",
+        "game": "pass",
+        "vote": "pass",
+        "date": "pass",
+        "text": "pass"
+      },
+      "machine_outcome": "pass",
+      "expected_text_sha256": "e186022d0931afe9fe0690857e32f85e50165e7fbe0966d49609ef1981f920c6",
+      "observed_public_text_sha256": "e186022d0931afe9fe0690857e32f85e50165e7fbe0966d49609ef1981f920c6",
+      "observed_creation_day_utc": 1688083200,
+      "observed_update_day_utc": 1688083200,
+      "observed_edit_shown": false
+    }
+  ]
+}

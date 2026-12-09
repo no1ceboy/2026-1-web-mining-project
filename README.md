@@ -17,7 +17,11 @@ The [collection status and instruction review](docs/data_collection_status.md) r
 the current handoff, limits, and open checks. A verified partial snapshot is available
 in `outputs/steam_history_team_handoff_20261209/`: 1,216 selected users,
 8,907 reviews, 513 validation and 366 test users. The source retains its actual
-expanded-run provenance. Human source checks and final split approval remain open.
+expanded-run provenance. Independent semantic QA passed all 19 check groups;
+30 read-only source comparisons matched current public pages. Human source checks
+and final split approval remain open. See the [Vietnamese handoff guide](docs/team_handoff_explained_vi.md)
+for the task, data dictionary, adequacy assessment and concrete remaining steps,
+and the [acquisition report](reports/data_acquisition_team_handoff.md) for report-ready text.
 
 - The Steam history pilot contains 54 selected users, 554 reviews, and 95 games. It is too small to meet the registered evaluation gate of 500 users and at least 100 eligible validation and test users.
 - The shared chronological evaluator, data-quality audit, and Popularity baseline are implemented.
@@ -47,11 +51,16 @@ See the [progress report source](reports/Group9_ProgressReport.tex) and [PDF](ou
 
 ## Data versions
 
-The repository preserves three distinct Steam datasets. Do not combine them to increase graph coverage.
+The repository preserves distinct Steam datasets and immutable history checkpoints.
+Do not combine them to increase graph coverage.
 
 - The 200-review pilot supports early collection and opinion-taxonomy development.
 - The 10,000-review quota snapshot supports source and text-pipeline checks. Its reviewer overlap is too low for the current recommendation benchmark.
 - The v3 history sample is the current ranking pilot. It preserves observed histories for selected users and uses time-based evaluation windows.
+- The December 9 team handoff contains 1,216 users and 8,907 reviews. It meets the
+  original numerical team gate; technical checks are complete, while human source
+  verification and evaluation-owner acceptance remain pending. Use this separate
+  snapshot for the proposed final handoff rather than appending it to the pilots.
 
 The v3 sample is not representative of all Steam users. The sample-size target and public-source spot-check remain incomplete. The full sampling rules are in [docs/sampling_design.md](docs/sampling_design.md), and the current counts are in [the sampling report](outputs/steam_history_v3/sampling_report.md).
 

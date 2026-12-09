@@ -1,0 +1,84 @@
+{
+  "prepared_at_utc": "2026-12-09T10:40:16.172021Z",
+  "status": "technically_prepared_requires_evaluation_owner_acceptance",
+  "prepared_by": "assistant",
+  "source_directory": "outputs/steam_history_team_handoff_20261209",
+  "source_snapshot_sha256": "0ffd989b1de51bc9f9583d735cb05881ad9f9fc2abaf45b6114f1d106e2d7fe5",
+  "source_split_sha256": "96ccbe7e2b2ffc4cb1a79644fbabafdf0dbeb043af81d18212005edf7ca77e94",
+  "source_dataset_version": "steam_history_full_v2",
+  "public_export_version": "steam-public-text-redaction-v1",
+  "source_collection_policy": "minimum-users-and-retained-reviews-v1",
+  "data_files_sha256": {
+    "cohort_reviews.jsonl": "c5889b53199f59b9cbcf484924a2760e2ddf98674cd8e7ecacd890082b763481",
+    "discovered_reviews.jsonl": "98d99a794a76b3c455cd89eb81f80c0e784524caea7966c539b15ce5b743259a",
+    "opinion_refit_candidates.jsonl": "462b62b6e558155d063b33bf17f66ea2dbb5bd1b9b4a6d2731b6bddbc268a637",
+    "opinion_train_candidates.jsonl": "580a51ac8b2bebdbe7bd40b4f85f395b17e734ca265b4ead067e98b89d590d8b",
+    "refit_reviews.jsonl": "25dbeeed210690d0d1a31200ecf7b000a57af8a22989c2706301fc0e046c0bfe",
+    "review_quality.jsonl": "29f4006d057697ebadf4fad77df8412cc680ff69cd0465df95528ca3d4481ee5",
+    "sampling_requests.jsonl": "3e338f7d4edbf20e16b1761ff17ae2cd980eca54eba44cb7d3be2db677462333",
+    "seen_items_before_test.jsonl": "f73428f8f009895bb1e3dcca804a2e1deac943ff2f776141e5549d39372cf4cf",
+    "seen_items_before_validation.jsonl": "199458c3d0e74470862a702a69d1185767abbf2a2cc8cd8263417bc0361cf24a",
+    "test_targets.jsonl": "48ed231e5fe2d8dd1f58c50839ee786640303bc7146e3a18f554358667f95e62",
+    "train_reviews.jsonl": "dc7d4fc6672618660b9869647c15341d683dbbffe4eff869e8434e4aa94b85e4",
+    "validation_targets.jsonl": "cfb62c2a038888b8b731c43415ba0580d21e6b330cb690de86cc7eefd9324389"
+  },
+  "original_team_numerical_gate": {
+    "cohort_users_min": 500,
+    "validation_users_min": 100,
+    "test_users_min": 100,
+    "candidate_count_strictly_greater_than": 20,
+    "passed": true
+  },
+  "cutoffs_utc": {
+    "observation_start_utc": "2020-01-01T00:00:00Z",
+    "validation_cutoff_utc": "2024-01-01T00:00:00Z",
+    "test_cutoff_utc": "2025-01-01T00:00:00Z",
+    "observation_end_utc": "2026-11-21T00:00:00Z"
+  },
+  "automated_checks": {
+    "semantic_groups_passed": 19,
+    "source_original_sample": {
+      "pass": 20
+    },
+    "source_supplemental_sample": {
+      "pass": 10
+    },
+    "human_outcomes_completed": 0
+  },
+  "human_source_check_file": "outputs/steam_history_team_handoff_20261209/source_spotcheck_template.csv",
+  "human_source_check_review_ids": [
+    "155100862",
+    "154578843",
+    "153983845",
+    "136836314",
+    "159017077",
+    "108504165",
+    "148317289",
+    "154585966",
+    "154916675",
+    "136783364",
+    "148777428",
+    "157281543",
+    "174834113",
+    "165097167",
+    "159583150",
+    "90247655",
+    "198913775",
+    "154435271",
+    "81130130",
+    "154919392"
+  ],
+  "owner_decision": {
+    "status": "pending",
+    "reviewer_name": "",
+    "reviewed_at_utc": "",
+    "decision_notes": ""
+  },
+  "required_owner_decisions": [
+    "Confirm human source-check outcomes and any uncertainties.",
+    "Accept original team size gates, actual 8907-review scope, and earlier expanded acquisition provenance/budget.",
+    "Accept chronological windows, conservative public-date bounds and missing-edit-date assumptions.",
+    "Register a new evaluation-manifest version against the current team plan without modifying frozen source hashes."
+  ],
+  "important_runtime_note": "The protected collection sampling_audit retains historical expanded planning_gate_passed=false. Existing ranker runners need --pilot-smoke for development until the evaluation owner registers the approved team-plan evaluation version. Do not silently flip the old source flag."
+}

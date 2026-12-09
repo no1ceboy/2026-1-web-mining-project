@@ -4,3 +4,5 @@
 *.md text eol=lf
 *.tex text eol=lf
 *.txt text eol=lf
+# Keep the diagnostic source sample checksum stable across Windows checkouts.
+outputs/handoff_readiness_20261209/*.csv text eol=lf

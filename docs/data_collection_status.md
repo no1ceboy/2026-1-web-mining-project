@@ -16,7 +16,7 @@ marker preventing accidental resumption of the expansion.
 | Retained reviews | 8,907 | Approximately 10,000, soft target |
 | Observed games | 100 | Catalogue of 100 |
 | Validation / test users | 513 / 366 | At least 100 / 100 |
-| Candidate range | 72?97 | More than 20 |
+| Candidate range | 72–97 | More than 20 |
 | Automated integrity | PASS | Required alongside human checks |
 | Human source check / final split approval | Pending / Pending | Required for final handoff |
 
@@ -33,7 +33,23 @@ further collection toward 20,000 rows. The new
 [active plan](../configs/active_collection_plan.json) supersedes the expansion.
 All prior snapshots and their hashes remain unchanged.
 
+Technical closeout: all 19 independently reconstructed semantic check groups
+passed, including source fidelity, cohort, time masks and targets. Thirty current
+public-source comparisons passed (20 original samples plus ten diagnostic risk
+cases). No human outcomes were fabricated. See the
+[handoff explanation and adequacy assessment](team_handoff_explained_vi.md),
+[acquisition report](../reports/data_acquisition_team_handoff.md) and
+[readiness package](../outputs/handoff_readiness_20261209/README.md).
+The private human form is
+`%LOCALAPPDATA%/WebMining/private_sampling/team_handoff_human_review_20261209.html`.
+The freeze proposal is prepared; evaluation-owner acceptance and registration
+of an approved evaluation-manifest version are still pending.
+
 ## Historical implementation and earlier checkpoints
+
+Everything below is historical context. Statements about a running controller,
+continuing batches or older source-check sheets are superseded by the active
+decision above; none of the reference commands authorizes renewed collection.
 
 ## Retired controller revision: 9 December
 

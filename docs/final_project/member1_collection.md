@@ -32,17 +32,29 @@ relabel it as a literal full_v1 run. No further collection is requested. The
 [closeout review](../../outputs/repository_audit/team_plan_closeout.json) compares
 it with the original plan without changing protected source files or hashes.
 
-## Remaining work
+## Completed technical work and remaining human decisions
 
-1. Verify the immutable snapshot, manifests, request log, source dates, hashes and
-   report. Member 2 must be able to load it and explain inclusion/exclusion rules.
-2. Complete the 20-review source check: game, recommendation vote, creation/edit
-   date and text. Record pass/fail/uncertain with reasons. Private HTML/DPAPI state
-   stay outside Git; the CSV contains human outcomes.
-3. Have the evaluation owner approve and freeze the final dataset/split. Collection
-   size or automated integrity alone does not approve the benchmark.
-4. Write the acquisition report: source, catalogue, user selection, actual size,
-   request behavior, failures, source verification and sampling limitations.
+Independent QA has verified source hashes, cohort membership, chronological views,
+seen masks, first eligible targets and opinion exports: 19 check groups passed.
+The shared loader and graph preflight read both splits. Thirty independent live
+source comparisons passed (the original 20 plus ten risk cases); machine checks
+do not fill human labels. The [acquisition report](../../reports/data_acquisition_team_handoff.md)
+and [data dictionary and explanation](../team_handoff_explained_vi.md) are prepared.
+
+1. The collection owner completes the 20-review source check: game, vote,
+   creation/edit date, text, language and meaningfulness. Use the private form
+   `%LOCALAPPDATA%/WebMining/private_sampling/team_handoff_human_review_20261209.html`,
+   inspect each review and download the completed CSV. Update only human fields
+   in the handoff's `source_spotcheck_template.csv`; keep private HTML outside Git.
+2. The evaluation owner reviews the [freeze proposal](../../outputs/handoff_readiness_20261209/freeze_proposal.json)
+   and records acceptance or requested changes. The source audit retains the
+   historical expanded gate's false result: register a new approved evaluation
+   manifest for the original team gate, without altering protected source hashes.
+   Existing runners require `--pilot-smoke` for development until that registration;
+   smoke outputs are not final benchmark results.
+
+The [task matrix](../../outputs/handoff_readiness_20261209/task_status.csv) separates
+these decisions from the other owners' aspect labeling and final model experiments.
 
 Keep negative, short, blank and non-English interactions. Opinion analysis may
 apply separate text rules. Report incomplete/private/truncated profiles. Do not

@@ -1,8 +1,12 @@
 # Data Collection and Source Checks
 
 For the active December collection, use the [final collection guide](../../final_project/member1_collection.md)
-and [current status](../../data_collection_status.md). The checkpoint description below
-is preserved as pilot context; `full_v2` has now started under a new configuration.
+and [current status](../../data_collection_status.md). Collection has stopped under
+the original team scope. The proposed handoff contains 1,216 users and 8,907 reviews;
+technical QA and the acquisition report are complete. Human source checks and
+evaluation-owner acceptance remain open. The [Vietnamese handoff guide](../../team_handoff_explained_vi.md)
+explains the data and exact next steps. The checkpoint description below is pilot
+context; its older collection instructions do not authorize a restart.
 
 ## Purpose
 
