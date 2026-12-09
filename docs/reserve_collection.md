@@ -3,6 +3,12 @@
 Ngày 09/12/2026, chủ phần thu thập yêu cầu đưa bản hiện tại lên nhánh
 `member1/data-collection`, sau đó crawl thêm để có dữ liệu dự phòng.
 
+Đợt đã hoàn tất lúc **18:26 ngày 09/12 (UTC+7)**: thêm 500 profile / 846 HTTP
+attempts, tăng 131 user hợp lệ và 875 review. Một snapshot dự phòng cuối cùng
+được công bố tại `outputs/steam_history_reserve_handoff_20261209/` (1.347 user /
+9.782 review). Xem [báo cáo kết thúc](../reports/data_collection_reserve_20261209.md).
+Không còn tiến trình crawl; không tự mở thêm ngân sách.
+
 ## Phạm vi và điều kiện dừng
 
 - Bản bàn giao hiện tại vẫn là `outputs/steam_history_team_handoff_20261209/`:

@@ -1,0 +1,44 @@
+{
+  "version": "steam-public-text-redaction-v1",
+  "created_at_utc": "2026-12-09T11:26:38.564808Z",
+  "policy": "Redact only Steam profile URLs/account IDs in text/title. No row, interaction, timestamp or selection rule is removed or changed.",
+  "source_data_sha256": "0b6add24ea9df7f1a7984ad11136ab7fa346cdd2ab3b9561f19ade260adb423c",
+  "source_sampling_manifest_sha256": "d939881a9125346d1a2521f06c710dcabbd19cda910bf7d689c1bd23934549e7",
+  "public_data_sha256": "1e971cb03ac24c2b0a5be689947a6534805de7e7c46b1d04bc0d9b06bd113225",
+  "changed_reviews": 3,
+  "changed_fields": 3,
+  "redactions": [
+    {
+      "review_id": "15081440",
+      "field": "text",
+      "counts": {
+        "profile_urls": 1,
+        "standalone_steam_ids": 0
+      },
+      "source_field_sha256": "e9655bce9ec53e92775e146a02e6b5c0349f27a4dd09d58161d01a873fa30a8f",
+      "public_field_sha256": "675ed7bf73602ed7ebadd4534c664bcb2505bc941ed7414936a0ebde553dc7f6"
+    },
+    {
+      "review_id": "63102743",
+      "field": "text",
+      "counts": {
+        "profile_urls": 1,
+        "standalone_steam_ids": 0
+      },
+      "source_field_sha256": "1f8e48d23eccb0974a4f35b4fc415975405aca7ecad4817d0919174cb47454f6",
+      "public_field_sha256": "675ed7bf73602ed7ebadd4534c664bcb2505bc941ed7414936a0ebde553dc7f6"
+    },
+    {
+      "review_id": "51531690",
+      "field": "text",
+      "counts": {
+        "profile_urls": 1,
+        "standalone_steam_ids": 0
+      },
+      "source_field_sha256": "250f2d6a1620520263cbbf58c6606779a6a25edd2f3e664dbecd438fb236f6ab",
+      "public_field_sha256": "675ed7bf73602ed7ebadd4534c664bcb2505bc941ed7414936a0ebde553dc7f6"
+    }
+  ],
+  "private_source_archive_id": "5dd2425f710afe4f0da9081dc0701f867b0af397846a9a24d1fbeba6dabad016",
+  "private_source_storage": "Windows DPAPI outside repository; original source retained for authorized local replay"
+}

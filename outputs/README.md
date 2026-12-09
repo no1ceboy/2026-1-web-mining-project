@@ -10,6 +10,7 @@ This directory contains versioned source data, derived evaluation views, and pil
 | steam_100games_v1/ | 10,000 recent reviews sampled by a per-game quota | Collection, metadata, and overlap assessment; not the ranking benchmark |
 | steam_history_v3/ | 554 historical reviews from 54 selected users across 95 games | Current ranking and opinion-feature feasibility pilot |
 | steam_history_team_handoff_20261209/ | Current team handoff: 15,299 source rows; 1,216 users, 8,907 cohort reviews, 100 games | 513 validation / 366 test users; original numerical gate met; source retains expanded-run provenance |
+| steam_history_reserve_handoff_20261209/ | Final backup: 17,070 source rows; 1,347 users, 9,782 cohort reviews, 100 games | 565 validation / 406 test users; overlaps the original handoff; new owner acceptance required before replacement |
 
 Collection stopped on 9 December after the owner restored the original team plan.
 The approximately 10,000-review target is soft; actual retained size is 8,907.

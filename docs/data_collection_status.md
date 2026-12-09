@@ -48,6 +48,13 @@ The retired expanded source remains closed. The new live reserve has independent
 state, preserves the inherited source prefix and does not overwrite this handoff.
 No model metrics or future-target/text yields control its stopping rule.
 
+Reserve closeout: stopped at **18:26 UTC+7 on 9 December** after 500 additional
+profiles / 846 HTTP attempts. The final backup has **1,347 users / 9,782 reviews**,
+565 validation / 406 test users and 632 users with eligible opinion training text.
+All 19 semantic check groups pass; the original handoff hashes still match.
+See [the final reserve report](../reports/data_collection_reserve_20261209.md).
+No collector remains running and no additional budget is being opened.
+
 Only one privacy-safe final reserve snapshot should be submitted if needed.
 Intermediate snapshots, live state, private HTML/DPAPI and debug output remain
 outside the submission. Earlier full_v2 snapshots and bulky inventory/progress

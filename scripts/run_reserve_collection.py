@@ -117,7 +117,10 @@ def collect(config, output, snapshots, batch_size):
                     return
                 status("collecting_batch", **fields)
                 with output_lock(output):
-                    manifest = run(config, output, min(batch_size, manifest["settings"]["max_profile_users"] - profiles), scope["stop_at_utc"])
+                    run(config, output, min(batch_size, manifest["settings"]["max_profile_users"] - profiles), scope["stop_at_utc"])
+                    # run() returns private runtime state. checkpoint() refreshes
+                    # record_count/data_sha256 in the public manifest on disk.
+                    manifest = read(output / "sampling_manifest.json")
                 attempts = len(read_jsonl(output / "sampling_requests.jsonl"))
                 raw = (output / "discovered_reviews.jsonl").read_bytes()
                 prefix = b"".join(raw.splitlines(keepends=True)[:scope["base_source_rows"]])
@@ -137,6 +140,9 @@ def collect(config, output, snapshots, batch_size):
                           "source_status": manifest["status"]}
                 status("batch_verified", **fields)
                 print(json.dumps(fields), flush=True)
+                if len(manifest["profiles"]) >= manifest["settings"]["max_profile_users"]:
+                    status("profile_budget_reached", **fields)
+                    return
                 if manifest["status"] not in {"paused_profile_budget", "collecting_histories"}:
                     status("source_stopped", **fields)
                     return
