@@ -3,6 +3,10 @@
 Read [shared coordination](README.md) first. Final handoff deadline: December 10,
 18:00 UTC+7. The owner restored the original team plan on December 9; the expanded
 2,200-user/20,000-review controller is retired and must not be resumed.
+After requesting branch submission, the owner separately authorized a backup
+extension. Its [fixed reserve plan](../reserve_collection.md) permits at most 500
+additional profiles / 1,500 additional requests, with the same deadline. The
+retired source stays closed and the current handoff stays immutable.
 
 ## Active team requirements
 
@@ -28,7 +32,7 @@ reported as 8,907; it is not rounded or fabricated into 10,000.
 Source acquisition used the previously authorized expanded full_v2 plan: 3,633
 profiles and 7,590 HTTP attempts. That exceeds the original 6,000-attempt template.
 Keep its actual version, configuration, discovery depth and provenance; do not
-relabel it as a literal full_v1 run. No further collection is requested. The
+relabel it as a literal full_v1 run. The former expanded controller remains closed. The
 [closeout review](../../outputs/repository_audit/team_plan_closeout.json) compares
 it with the original plan without changing protected source files or hashes.
 

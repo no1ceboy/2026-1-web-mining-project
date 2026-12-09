@@ -5,6 +5,8 @@
 has stopped; do not resume the commands below. Source scope markers block the
 retired output directory. This document preserves the earlier implementation and
 protocol history, not current requirements.
+The later backup request uses [a separate fixed-budget reserve](reserve_collection.md),
+not this archived controller or the retired output directory.
 
 # Joint User and Review Completion Controller
 

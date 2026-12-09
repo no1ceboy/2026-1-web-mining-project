@@ -1,2 +1,0 @@
-# Optional dependency for the repository-wide branch/PDF inventory.
-pypdf==7.3.1

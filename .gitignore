@@ -43,3 +43,4 @@ tmp/pdfs/
 
 # Mutable collection checkpoints; publish stopped, verified snapshots separately.
 outputs/steam_history_full_v2/
+outputs/steam_history_reserve_v1/

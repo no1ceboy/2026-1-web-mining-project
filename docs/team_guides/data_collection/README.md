@@ -7,6 +7,9 @@ technical QA and the acquisition report are complete. Human source checks and
 evaluation-owner acceptance remain open. The [Vietnamese handoff guide](../../team_handoff_explained_vi.md)
 explains the data and exact next steps. The checkpoint description below is pilot
 context; its older collection instructions do not authorize a restart.
+The owner has now separately authorized a [fixed-budget backup extension](../../reserve_collection.md)
+after submission to `member1/data-collection`; it has independent state and keeps
+the handoff unchanged.
 
 ## Purpose
 
