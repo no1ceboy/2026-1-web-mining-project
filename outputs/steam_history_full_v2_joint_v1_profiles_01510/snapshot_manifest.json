@@ -1,0 +1,88 @@
+{
+  "snapshot_id": "profiles_01510_requests_03627_joint_v1_0f06918bd7fa",
+  "frozen_at_utc": "2026-12-09T02:32:27.717067Z",
+  "source_directory": "outputs/steam_history_full_v2",
+  "dataset_version": "steam_history_full_v2",
+  "collection_status": "paused_profile_budget",
+  "public_export_version": "steam-public-text-redaction-v1",
+  "collection_completion_policy": {
+    "version": "minimum-users-and-retained-reviews-v1",
+    "registered_at_utc": "2026-12-09T02:32:22.318541Z",
+    "minimum_users": 2200,
+    "minimum_retained_reviews": 20000,
+    "cohort_rule": "Retain every train-eligible complete user in the fixed discovery priority prefix; the user target is a minimum, not a cap.",
+    "stopping_rule": "Check both minima only after an integrity-verified whole-history batch. Evaluation targets and ranking metrics do not control stopping.",
+    "sampling_limit": "Aggregate observed review volume now controls the final prefix length. Report this adaptive stopping revision; do not claim the sample size is wholly independent of future-window volume.",
+    "hard_limits_unchanged": true
+  },
+  "profiles_attempted": 1510,
+  "selected_users": 636,
+  "source_code_base_commit": "e2632fdd915d32651239f2979dfa495eb2547cce",
+  "source_code_sha256": {
+    "scripts/audit_history_quality.py": "2207a86bd0554142de651b7fc581ea520a7b040ce3b7401bef6496c6d4b4a3df",
+    "scripts/audit_repository_branches.py": "667d8eafe84b24c5d52c8b6ba62f77c4e3253220572a256f80addcaead4b1951",
+    "scripts/build_history_dataset.py": "7562dca09ab062e23ebcac3883b5819b4dc010cced0a1140d5325e6cded69822",
+    "scripts/collection_control.py": "9dde251923897cead1024da278e36be5ce4e55cf0d6e82082f162ba4db66e878",
+    "scripts/export_history_spotcheck.py": "452e7d2ccc311ad16b94b713f7ab0adda7bfa15406cb0146a032e6b414d98ea9",
+    "scripts/opinion_common.py": "432161ba7c5bc8e57142b4b15568221c7db769f7b4f73a458b3da202edbed4b2",
+    "scripts/opinion_evaluate.py": "20bab6a1b60d2252b24644d83cbb4edcbe7261189e2751185d8095f6a96f08d5",
+    "scripts/opinion_extract.py": "8c52690e5778cf675887e41a9d1a29277e296b601dd1bd4061f9fee4e65200bb",
+    "scripts/opinion_profiles.py": "8457a144ad85d3c025e5c5d77766eb467dc0987b1d40c36220890b29e58ac7ce",
+    "scripts/opinion_select_batch.py": "cf5c4e275d0a88fc968704cb21f0bc31fd6200b1778ea6b0963ee544c705726f",
+    "scripts/public_privacy_export.py": "703f94f1122a5689234df8070e17f42b519cb577e96c8c3133cd9ff32511ded7",
+    "scripts/publish_history_snapshot.py": "0f0a194bc9cf3383333f8a293dc8c57035a466f2aacf257313e3c0334a127fe4",
+    "scripts/run_graph_models.py": "42c7ef96d153aa187d578287ccbc908786eaf113f103d2937323ad2ebcbcb7c1",
+    "scripts/run_history_batches.py": "e88bdd13a1d1569172f19ab0c78132f2e55ec64c66a515cc2de5cae67fe103a2",
+    "scripts/run_history_orchestrator.py": "88894afe6e6eba231ef022e267f54541a755f6483512a39cef205d92b0489f7c",
+    "scripts/run_popularity_baseline.py": "2d54eba71dab52a9a08d7ddfc6ed3ff8dd68125ee18526150221ec43bcabd6e1",
+    "scripts/steam_crawler.py": "e851cee0ff65579025915c9b471941fce8296a406f73fc563ea9b28dcb643e10",
+    "scripts/steam_history_sampler.py": "ccb91e5767006595b3a1833df5e0481a0fd9ccb22be63084984975d4c116dff1",
+    "scripts/steam_metadata_audit.py": "2041a3a930cfd18d60954ff9ef3d37de5ddc06129315d53376f531a4d1010d85",
+    "scripts/steam_overlap_report.py": "9ba1b574f113f12e19abca011286c1e8de0eb148e3913f54b76ca0cb2b7fe4c6",
+    "scripts/verify_history_dataset.py": "f8dbbab4245bfea30fff8b355d5ac241ac1700953977e1c5590b53a01323552d",
+    "requirements-sampling.txt": "f1ec4fbec2656178e10895514998322c6a5e56770d49cd30b4ed88ba3ef2f038"
+  },
+  "runtime": {
+    "python": "3.14.6",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "shared_loader_check": {
+    "validation": {
+      "target_users": 263,
+      "positive_edges": 3346,
+      "warm_items": 99
+    },
+    "test": {
+      "target_users": 189,
+      "positive_edges": 4053,
+      "warm_items": 100
+    }
+  },
+  "source_spotcheck_status": "pending_human_review",
+  "split_approval_status": "requires_evaluation_owner_review",
+  "files_sha256": {
+    "cohort_reviews.jsonl": "9fc0aa0874c4c79d7fde6eb8073c69a30f78f05470be7dd32ad90c3c49ec8871",
+    "community_robots.txt": "4e3f5ea02946c4677b77402a16fcbecfc02beb880742bc8abb641abe99e82d22",
+    "discovered_reviews.jsonl": "085a92935df295595f85fb563c29b70417c60340c93ee69d3ea502158980cdb6",
+    "opinion_refit_candidates.jsonl": "7201b77daa45aa72c518da8e904be7a4d0f96497ef34a56b9e8ec7c330a5dcad",
+    "opinion_train_candidates.jsonl": "9939f7654c840a13759143fca7b72852d4994bceaa36d065eb4fb6d963bb70e1",
+    "privacy_transform_manifest.json": "ad5a1f71b3cc589165a200016be1b0c15e5dfc92d0cbab1a72e80da7c0858ba3",
+    "refit_reviews.jsonl": "4cc02eba60a155608ffd5571e16cc7ee41318c498085f629c5eab669c353ebc0",
+    "review_quality.jsonl": "71fc182e5183d0385fce94e37801421e938ed129c4a4c592acebadee46302776",
+    "sampling_audit.json": "4b6c5fd8fa6ca57ee1d7a726453285aa0a756aa2fc3308997662653214109a4f",
+    "sampling_manifest.json": "2c3af6df642d40ccaee9012c47d6f0080e5509559185b1c4bd19833ec11efd0c",
+    "sampling_report.md": "2ddcfc84bc6a3aab52ce8c521f4201b60afa31572426149fc9f4fcf5117cc1f9",
+    "sampling_requests.jsonl": "f7e250edff0050646f52e7cdf9179277395c0491a6af34deabf745177524169a",
+    "seed_manifest.json": "c9be4c46155b93dd34c9a63cce667c6657c55de8014705d773ce3d72962d4d00",
+    "seen_items_before_test.jsonl": "ca9a215c89aa48b8a8527a5a6cb7bf48520d35373e49868c125cb5bf33d57c16",
+    "seen_items_before_validation.jsonl": "89a773002b70075833fcefa59a9278192b66e7f073eebd5d0888c11cc3e1d96c",
+    "split_manifest.json": "c47001a960e1d63d419aac997f0f51a70c5a9926bce449dbbefa9c0b8a1c5536",
+    "test_targets.jsonl": "6d4d03b36202a7306eff331a647eecc6236404c1da493e346e6ff8fc3c4480f9",
+    "text_quality_audit.json": "e4f4aca1b88442cca04bbd47796d2bcd9cbf48518f36371d9ce3102f5a30bb22",
+    "text_quality_audit.md": "69c2418bcbee0b54fcddcf015f83f2702db65ce8378d86579c764ce9c21e6186",
+    "train_reviews.jsonl": "a716c7fe356b0115ad222a9ac1dfefad2f5c5a4fe01064748aa736ef409c5056",
+    "validation_targets.jsonl": "733f81296c5876119e2dc1871bf12fb8b96ff05c55f17e3da383ef7791fda475",
+    "verification_report.json": "ac61b182b43c425399d7ab37dc900a168c4cf1f624d4f5adab83d00a2a32d0c3",
+    "verification_report.md": "50147488c79507d25f29de61c9f21369d128bd98317393fa98442c20197102a7"
+  }
+}

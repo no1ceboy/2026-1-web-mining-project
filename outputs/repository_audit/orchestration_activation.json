@@ -1,0 +1,36 @@
+{
+  "checked_at_utc": "2026-12-09T02:34:23.971238Z",
+  "controller_version": "joint-orchestrator-v1",
+  "completion_policy": "minimum-users-and-retained-reviews-v1",
+  "status_at_check": "collecting_batch",
+  "minimum_users": 2200,
+  "minimum_retained_reviews": 20000,
+  "verified_users": 636,
+  "verified_reviews": 4823,
+  "remaining_users": 1564,
+  "remaining_reviews": 15177,
+  "both_targets_met": false,
+  "public_handoff": "outputs/steam_history_full_v2_joint_v1_profiles_01510",
+  "original_snapshot_id": "profiles_01510_requests_03627_joint_v1_0f06918bd7fa",
+  "deadline_utc": "2026-12-10T11:00:00Z",
+  "hard_limits": {
+    "profiles": 9000,
+    "http_attempts": 18000
+  },
+  "prevents_idle_sleep": true,
+  "source_handoff": {
+    "at_utc": "2026-12-09T02:21:40.995432Z",
+    "status": "stopped_old_controller_at_saved_batch",
+    "profiles": 1510,
+    "raw_reviews": 7349,
+    "checkpoint_sha256": "dfc6fc7e6213b58aca35e5870365537d730ebaa1f5e0b6f67b01ed3e29d9c3b0",
+    "source_unchanged": true,
+    "replaced_processes": [
+      14688,
+      15244
+    ]
+  },
+  "unit_tests_passed": 64,
+  "source_spotcheck": "pending_human_review",
+  "split_approval": "requires_evaluation_owner_review"
+}

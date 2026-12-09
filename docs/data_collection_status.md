@@ -3,6 +3,23 @@
 Review date: 9 December 2026, Asia/Ho_Chi_Minh (UTC+7).
 Scope: data collection, sampling, source evidence, and downstream data interfaces.
 
+## Active controller revision: 9 December
+
+The owner requested joint user/review completion. The [new controller](collection_orchestration.md)
+is active under policy `minimum-users-and-retained-reviews-v1`: collect until a
+verified snapshot has at least 2,200 train-eligible users AND 20,000 retained
+reviews, subject to unchanged profile/request/deadline limits. The user count is
+now a minimum rather than an export cap. The aggregate-volume stopping limitation
+is explicitly recorded; prior snapshots preserve the earlier soft review target.
+
+Its [verified baseline](../outputs/steam_history_full_v2_joint_v1_profiles_01510/)
+contains 636 users, 4,823 reviews, 263 validation and 189 test users. Source handoff
+preserved all 7,349 observation rows byte-for-byte. The controller has resumed the
+next batch; current checked counts and remaining minima are recorded in
+`outputs/steam_history_full_v2/orchestration_state.json`. See
+[activation evidence](../outputs/repository_audit/orchestration_activation.json).
+Source checking and evaluation-owner approval remain pending.
+
 ## Latest verified handoff: 9 December, 07:43 UTC+7
 
 The collector is continuing within the registered 100-profile batch limit. The
