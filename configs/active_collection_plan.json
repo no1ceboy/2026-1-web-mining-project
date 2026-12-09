@@ -1,0 +1,15 @@
+{
+  "version": "team-original-plan-restored-2026-12-09",
+  "reference_config": "configs/steam_history_sampling_full_v1.json",
+  "status": "closeout_and_source_verification",
+  "user_target": 1000,
+  "review_target": 10000,
+  "review_target_is_soft": true,
+  "minimum_cohort_users": 500,
+  "minimum_validation_users": 100,
+  "minimum_test_users": 100,
+  "expanded_controller_authorized": false,
+  "new_collection_requested": false,
+  "handoff": "outputs/steam_history_team_handoff_20261209",
+  "provenance": "Existing source was collected under the earlier authorized full_v2 expansion and is not a literal full_v1 crawl."
+}

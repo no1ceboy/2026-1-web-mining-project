@@ -92,6 +92,20 @@ class OrchestratorTests(unittest.TestCase):
     def test_review_target_alone_is_not_completion(self):
         self.assertFalse(target_progress({"selected_users": 1, "selected_reviews": 10}, {"target_cohort_users": 2, "target_cohort_reviews": 5})["both_targets_met"])
 
+    def test_owner_retirement_blocks_controller_and_sampler_before_requests(self):
+        import steam_history_sampler as sampler
+        with tempfile.TemporaryDirectory() as folder:
+            source = Path(folder) / "source"
+            self.fixture(source)
+            write_json(source / "collection_scope.json", {"active_plan": "team-original-v1", "expanded_collection_authorized": False})
+            with patch.object(controller, "load_settings") as controller_settings, patch.object(sampler, "load_settings") as sampler_settings:
+                with self.assertRaisesRegex(ValueError, "retired"):
+                    controller.run_controller("unused", source, Path(folder) / "snapshots", "2099-01-01T00:00:00Z")
+                with self.assertRaisesRegex(ValueError, "retired"):
+                    sampler.run("unused", source, 1)
+                controller_settings.assert_not_called()
+                sampler_settings.assert_not_called()
+
     def test_second_controller_cannot_take_the_same_lease(self):
         with tempfile.TemporaryDirectory() as folder:
             source = Path(folder) / "source"

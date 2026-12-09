@@ -2,7 +2,12 @@
 
 ## Mục tiêu và phạm vi
 
-Cập nhật vận hành 08/12: đợt lớn đang dùng [full_v2](../configs/steam_history_sampling_full_v2.json),
+Quyết định mới nhất ngày 09/12: chủ phần thu thập yêu cầu chỉ dùng kế hoạch gốc
+của nhóm (1.000 user, khoảng 10.000 review; ngưỡng tối thiểu 500/100/100). Luồng
+mở rộng đã dừng. Dữ liệu đã có được giữ nguyên provenance của đợt mở rộng, không
+gắn lại thành một lần chạy full_v1. Xem [trạng thái bàn giao](data_collection_status.md).
+
+Cập nhật lịch sử 08/12: đợt lớn đã dùng [full_v2](../configs/steam_history_sampling_full_v2.json),
 nhắm 2.200 user và khoảng 20.000 review, trần 9.000 profile/18.000 HTTP attempts;
 planning gate riêng là 1.500 cohort users và 500/500 validation/test users.
 Discovery lấy tối đa ba trang seed/game, 100 seed/trang, vẫn chỉ dùng evidence train.

@@ -13,7 +13,7 @@ import os
 from pathlib import Path
 import time
 
-from collection_control import JOINT_GOALS, joint_goals_enabled, keep_system_awake, target_progress
+from collection_control import JOINT_GOALS, assert_collection_allowed, joint_goals_enabled, keep_system_awake, target_progress
 from export_history_spotcheck import export
 from publish_history_snapshot import publish
 from steam_crawler import read_jsonl, utc_now, write_json
@@ -59,6 +59,7 @@ def limit_reason(manifest, attempts, stop_at):
 
 def run_controller(config, output, snapshots, stop_at, batch_size=100, prevent_idle_sleep=True):
     output, snapshots = Path(output).resolve(), Path(snapshots).resolve()
+    assert_collection_allowed(output)
     if not 1 <= batch_size <= 100:
         raise ValueError("Batch size must be between 1 and 100")
     settings, _, _ = load_settings(config)

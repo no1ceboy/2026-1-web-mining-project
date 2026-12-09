@@ -9,13 +9,16 @@ This directory contains versioned source data, derived evaluation views, and pil
 | steam_pilot.jsonl | 200 recent reviews from five games | Early crawl and opinion-taxonomy development |
 | steam_100games_v1/ | 10,000 recent reviews sampled by a per-game quota | Collection, metadata, and overlap assessment; not the ranking benchmark |
 | steam_history_v3/ | 554 historical reviews from 54 selected users across 95 games | Current ranking and opinion-feature feasibility pilot |
-| steam_history_full_v2_joint_v1_profiles_01510/ | Current joint-goal baseline: 7,349 source rows; 636 users, 4,823 cohort reviews | 263 validation / 189 test users; minimum user AND review completion policy recorded; final size gate unmet |
+| steam_history_team_handoff_20261209/ | Current team handoff: 15,299 source rows; 1,216 users, 8,907 cohort reviews, 100 games | 513 validation / 366 test users; original numerical gate met; source retains expanded-run provenance |
+| steam_history_full_v2_joint_v1_profiles_01510/ | Retired expansion baseline: 7,349 source rows; 636 users, 4,823 cohort reviews | Preserved joint-policy baseline; expansion is no longer active |
 | steam_history_full_v2_public_v1_profiles_00910/ | Earlier full_v2 public export: 5,121 source rows; 472 selected users, 3,717 cohort reviews, 100 games | Preserved 910-profile handoff; original snapshot ID and hashes retained |
 | steam_history_full_v2_public_v1_profiles_00110/ | Earlier public export: 984 source rows; 92 selected users, 856 cohort reviews, 99 observed games | Preserved 110-profile handoff; do not combine snapshots |
 | steam_history_full_v2_checkpoint_20261208/ | Earlier full_v2 handoff: 91 raw rows; 6 selected users, 78 cohort reviews, 48 observed games | Preserved checkpoint; includes 355 HTTP attempts |
 | steam_history_full_v2_batch_00010/ | Earlier checkpoint of the same 91 raw reviews, with 346 HTTP attempts | Preserved first handoff; do not combine it with the later checkpoint |
 
-Full-scale collection is unfinished and continuing on 9 December.
+Collection stopped on 9 December after the owner restored the original team plan.
+The approximately 10,000-review target is soft; actual retained size is 8,907.
+Human source verification and evaluation-owner approval remain open.
 See [current status](../docs/data_collection_status.md).
 The mutable `steam_history_full_v2/` directory is excluded from Git; use frozen snapshots
 for downstream analysis. The new collection and v3 must remain separate.

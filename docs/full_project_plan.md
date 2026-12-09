@@ -10,12 +10,12 @@ Repository inspection on 8 December found the recorded pilot unchanged: 54 selec
 
 ## Data collection target
 
-Operational amendment, Dec 8: the collection owner authorized a separate `full_v2`
-configuration targeting approximately 20,000 whole-history reviews and 2,200 users,
-with 9,000-profile/18,000-request ceilings and a 1,500/500/500 planning gate.
-See [collection status](data_collection_status.md). The original `full_v1` targets below
-remain the team planning baseline; both preserve the catalogue, time cutoffs,
-100-profile batch checks, evaluation-owner approval, and Dec 10 stop deadline.
+Owner decision, Dec 9: the original targets below are active again. The earlier
+full_v2 expansion and joint 2,200-user/20,000-review controller are retired. Existing
+source observations retain their actual expanded-run provenance. Collection is
+stopped and the current handoff meets the original user/holdout numerical targets;
+source checks and evaluation-owner approval remain open. See
+[collection status](data_collection_status.md).
 
 Use the existing full-collection configuration, keeping the 100-game catalogue and chronological rules fixed. Aim for 1,000 users with at least three positive training games and approximately 10,000 reviews from their observed histories. Review count is a planning estimate, not a per-game quota or a reason to discard parts of histories.
 

@@ -2,11 +2,19 @@
 
 from contextlib import contextmanager
 import ctypes
+import json
 import os
+from pathlib import Path
 
 from steam_crawler import utc_now
 
 JOINT_GOALS = "minimum-users-and-retained-reviews-v1"
+
+
+def assert_collection_allowed(output):
+    scope = Path(output) / "collection_scope.json"
+    if scope.exists() and json.loads(scope.read_text(encoding="utf-8")).get("expanded_collection_authorized") is False:
+        raise ValueError("Expanded collection was retired by the owner; follow the original team plan and existing handoff")
 
 
 def joint_goals_enabled(manifest):

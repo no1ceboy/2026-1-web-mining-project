@@ -1,3 +1,11 @@
+# Archived: Expanded Joint Completion Controller
+
+**Retired by the owner on 9 December 2026.** The active plan is the
+[original team collection guide](final_project/member1_collection.md). Collection
+has stopped; do not resume the commands below. Source scope markers block the
+retired output directory. This document preserves the earlier implementation and
+protocol history, not current requirements.
+
 # Joint User and Review Completion Controller
 
 Revision authorized on 9 December 2026: continue until a verified immutable snapshot

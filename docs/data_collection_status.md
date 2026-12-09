@@ -3,7 +3,39 @@
 Review date: 9 December 2026, Asia/Ho_Chi_Minh (UTC+7).
 Scope: data collection, sampling, source evidence, and downstream data interfaces.
 
-## Active controller revision: 9 December
+## Active decision: original team plan, collection stopped
+
+The owner restored the original team plan on 9 December. The expanded joint-goal
+controller stopped cooperatively at a saved batch boundary at 14:12 UTC+7. No
+collector remains running. The retired source directory has a durable scope
+marker preventing accidental resumption of the expansion.
+
+| Requirement | Current handoff | Original team plan |
+|---|---:|---:|
+| Eligible users | 1,216 | Aim 1,000; minimum gate 500 |
+| Retained reviews | 8,907 | Approximately 10,000, soft target |
+| Observed games | 100 | Catalogue of 100 |
+| Validation / test users | 513 / 366 | At least 100 / 100 |
+| Candidate range | 72?97 | More than 20 |
+| Automated integrity | PASS | Required alongside human checks |
+| Human source check / final split approval | Pending / Pending | Required for final handoff |
+
+The [team handoff](../outputs/steam_history_team_handoff_20261209/) preserves its
+original snapshot ID, hashes and full_v2/joint-policy provenance. It was collected
+under the previously authorized expansion (3,633 profiles, 7,590 requests); this
+exceeds the original 6,000-request template and is explicitly disclosed. It is not
+reclassified as a literal full_v1 crawl. The original numerical gate passes in
+[a separate closeout review](../outputs/repository_audit/team_plan_closeout.json);
+protected source manifests keep their original stricter planning-gate result.
+
+Next steps are the 20-review human source check and evaluation-owner freeze, not
+further collection toward 20,000 rows. The new
+[active plan](../configs/active_collection_plan.json) supersedes the expansion.
+All prior snapshots and their hashes remain unchanged.
+
+## Historical implementation and earlier checkpoints
+
+## Retired controller revision: 9 December
 
 The owner requested joint user/review completion. The [new controller](collection_orchestration.md)
 is active under policy `minimum-users-and-retained-reviews-v1`: collect until a

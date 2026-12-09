@@ -25,7 +25,7 @@ import urllib.robotparser
 
 from bs4 import BeautifulSoup
 from langdetect import DetectorFactory, LangDetectException, detect_langs
-from collection_control import joint_goals_enabled, register_joint_goals
+from collection_control import assert_collection_allowed, joint_goals_enabled, register_joint_goals
 
 from steam_crawler import (ENDPOINT, ROOT, FetchError, SteamClient, atomic_text,
                            fingerprint, load_config, read_jsonl, utc_now, write_json)
@@ -462,6 +462,7 @@ def checkpoint(output, private_path, state, records, settings):
 
 
 def run(settings_path, output, max_profiles_per_run=None, stop_at_utc=None, joint_goals=False):
+    assert_collection_allowed(output)
     settings, api_config, apps = load_settings(settings_path)
     api_config.update({key: settings[key] for key in ["request_interval_seconds", "timeout_seconds", "max_retries", "backoff_seconds"]})
     signature = fingerprint({"settings": settings, "apps": apps})

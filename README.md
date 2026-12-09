@@ -10,13 +10,14 @@ For this progress checkpoint, the deliverables are a formal report, reproducible
 
 ## Current progress
 
-Collection update, 9 December: `steam_history_full_v2` continues in bounded batches.
-The [joint-goal controller](docs/collection_orchestration.md) now requires both
-2,200 eligible users and 20,000 retained reviews, within the existing hard limits.
+Collection update, 9 December: the owner restored the original team plan and
+stopped the expanded controller. The active collection target is 1,000 users and
+approximately 10,000 reviews, with the original 500/100/100 minimum planning gate.
 The [collection status and instruction review](docs/data_collection_status.md) records
 the current handoff, limits, and open checks. A verified partial snapshot is available
-in `outputs/steam_history_full_v2_joint_v1_profiles_01510/`: 636 selected users,
-4,823 reviews, 263 validation and 189 test users. It is not the final benchmark.
+in `outputs/steam_history_team_handoff_20261209/`: 1,216 selected users,
+8,907 reviews, 513 validation and 366 test users. The source retains its actual
+expanded-run provenance. Human source checks and final split approval remain open.
 
 - The Steam history pilot contains 54 selected users, 554 reviews, and 95 games. It is too small to meet the registered evaluation gate of 500 users and at least 100 eligible validation and test users.
 - The shared chronological evaluator, data-quality audit, and Popularity baseline are implemented.
