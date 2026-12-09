@@ -25,6 +25,7 @@ import urllib.robotparser
 
 from bs4 import BeautifulSoup
 from langdetect import DetectorFactory, LangDetectException, detect_langs
+from collection_control import joint_goals_enabled, register_joint_goals
 
 from steam_crawler import (ENDPOINT, ROOT, FetchError, SteamClient, atomic_text,
                            fingerprint, load_config, read_jsonl, utc_now, write_json)
@@ -460,7 +461,7 @@ def checkpoint(output, private_path, state, records, settings):
     write_json(output / "sampling_manifest.json", public)
 
 
-def run(settings_path, output, max_profiles_per_run=None, stop_at_utc=None):
+def run(settings_path, output, max_profiles_per_run=None, stop_at_utc=None, joint_goals=False):
     settings, api_config, apps = load_settings(settings_path)
     api_config.update({key: settings[key] for key in ["request_interval_seconds", "timeout_seconds", "max_retries", "backoff_seconds"]})
     signature = fingerprint({"settings": settings, "apps": apps})
@@ -488,19 +489,29 @@ def run(settings_path, output, max_profiles_per_run=None, stop_at_utc=None):
             raise ValueError("Sampling config changed; use a new version")
         # Restore non-private progress independently of the encrypted lookup frame.
         for key in ["apps", "profiles", "seed_progress", "seed_app_index", "seed_records_seen",
-                    "seed_records_excluded_after_edit", "status", "lookup_frame_frozen", "collection_stop_at_utc"]:
+                    "seed_records_excluded_after_edit", "status", "lookup_frame_frozen", "collection_stop_at_utc", "collection_completion_policy"]:
             if key in public:
                 state[key] = public[key]
         raw = (output / "discovered_reviews.jsonl").read_bytes()
         committed = b"".join(raw.splitlines(keepends=True)[:public["record_count"]])
         if hashlib.sha256(committed).hexdigest() != public["data_sha256"]:
             raise ValueError("Saved data does not contain the last committed snapshot prefix")
+    if joint_goals:
+        register_joint_goals(state)
+    joint_goals = joint_goals_enabled(state)
+    if joint_goals and max_profiles_per_run is None:
+        raise ValueError("Joint-goal collection requires bounded batches and the verified snapshot controller")
     client = HistoryClient(api_config, output / "sampling_requests.jsonl", settings)
     if stop_at_utc is not None:
         previous_stop = state.get("collection_stop_at_utc")
         state["collection_stop_at_utc"] = min([stop_at_utc, previous_stop], key=epoch) if previous_stop else stop_at_utc
     if state.get("collection_stop_at_utc"):
         client.stop_at_epoch = epoch(state["collection_stop_at_utc"])
+    if max_profiles_per_run == 0:
+        # Controller-only registration checkpoint: validate/restore source state,
+        # persist the explicit revision, and issue no HTTP request.
+        checkpoint(output, private_path, state, records, settings)
+        return state
     titles = {str(app["app_id"]): app["game"] for app in apps}
     seen = {row["review_id"] for row in records}
     by_user = defaultdict(list)
@@ -594,7 +605,7 @@ def run(settings_path, output, max_profiles_per_run=None, stop_at_utc=None):
             processed += 1
             checkpoint(output, private_path, state, records, settings)
             print(f"Profiles this run {processed}: {profile['status']}; saved in-catalog reviews {len(records)}.", flush=True)
-            if sum(item.get("train_eligible", False) for item in state["profiles"].values()) >= settings["target_cohort_users"]:
+            if not joint_goals and sum(item.get("train_eligible", False) for item in state["profiles"].values()) >= settings["target_cohort_users"]:
                 state["status"] = "training_cohort_target_reached"
                 break
         else:
@@ -615,11 +626,12 @@ def main():
     parser.add_argument("--output-dir", type=Path, default=ROOT / "outputs/steam_history_v3")
     parser.add_argument("--max-profiles-per-run", type=int)
     parser.add_argument("--stop-at-utc", help="ISO UTC deadline; an existing earlier stop cannot be extended")
+    parser.add_argument("--joint-goals", action="store_true", help="Register minimum user AND review goals; use with the bounded-batch controller")
     args = parser.parse_args()
     if args.max_profiles_per_run is not None and args.max_profiles_per_run < 1:
         parser.error("--max-profiles-per-run must be positive")
     with output_lock(args.output_dir):
-        result = run(args.config, args.output_dir, args.max_profiles_per_run, args.stop_at_utc)
+        result = run(args.config, args.output_dir, args.max_profiles_per_run, args.stop_at_utc, args.joint_goals)
     if result["status"] in {"paused_source_or_request_budget", "paused_collection_deadline"}:
         raise SystemExit(1)
     if result["status"] == "interrupted":

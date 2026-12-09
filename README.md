@@ -11,6 +11,8 @@ For this progress checkpoint, the deliverables are a formal report, reproducible
 ## Current progress
 
 Collection update, 9 December: `steam_history_full_v2` continues in bounded batches.
+The [joint-goal controller](docs/collection_orchestration.md) now requires both
+2,200 eligible users and 20,000 retained reviews, within the existing hard limits.
 The [collection status and instruction review](docs/data_collection_status.md) records
 the current handoff, limits, and open checks. A verified partial snapshot is available
 in `outputs/steam_history_full_v2_public_v1_profiles_00910/`: 472 selected users,

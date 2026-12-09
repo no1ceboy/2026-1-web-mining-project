@@ -56,6 +56,7 @@ def publish(source, destination):
             "source_directory": source.relative_to(ROOT).as_posix(),
             "dataset_version": stats["dataset_version"], "collection_status": stats["collection_status"],
             "public_export_version": privacy["version"] if privacy else "unmodified-source-v1",
+            "collection_completion_policy": stats.get("collection_completion_policy"),
             "profiles_attempted": stats["profiles_attempted"], "selected_users": stats["selected_users"],
             "source_code_base_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
             "source_code_sha256": {path.relative_to(ROOT).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest() for path in code_paths},

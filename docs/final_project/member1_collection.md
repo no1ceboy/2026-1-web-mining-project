@@ -10,6 +10,13 @@ Own collection settings, resumable runs, collection failures, provenance, and th
 
 ## Inputs
 
+Operational revision, Dec 9: use the [joint completion controller](../collection_orchestration.md)
+to require both at least 2,200 users and 20,000 retained reviews. The user count is
+now a minimum, and the collected train-eligible prefix may exceed it. This policy
+is recorded separately from the unchanged config fingerprint. Its aggregate-volume
+stopping limitation and unchanged resource/deadline limits are documented there.
+Older snapshots preserve the original behavior described below.
+
 - Active run: configs/steam_history_sampling_full_v2.json, authorized by the collection owner on Dec 8: target 2,200 eligible users and approximately 20,000 reviews, maximum 9,000 profiles and 18,000 HTTP attempts. The stricter planning gate is 1,500 cohort users and 500 eligible users in each holdout. These are planning targets, not completion claims.
 - configs/steam_history_sampling_full_v1.json remains the unexecuted original team template (1,000 users, approximately 10,000 reviews; 4,000 profiles/6,000 HTTP attempts). Preserve it and the pilot. The versioned amendment changes seed discovery depth and resource/size targets, not the catalogue or historical cutoffs.
 - scripts/steam_history_sampler.py and scripts/build_history_dataset.py.

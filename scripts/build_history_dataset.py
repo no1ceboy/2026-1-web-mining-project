@@ -12,6 +12,7 @@ from pathlib import Path
 import re
 
 from steam_crawler import ROOT, atomic_text, read_jsonl, utc_now, write_json
+from collection_control import joint_goals_enabled
 from steam_history_sampler import anchor_seed_timestamps, before, epoch, event_upper, priority_users, quality, text_before, training_games
 
 
@@ -138,7 +139,9 @@ def build(output):
         selected.append(user)
     # Membership and ordering depend only on training records, source completeness
     # and the fixed hash priority. Never choose users by future targets or row count.
-    selected = selected[:settings["target_cohort_users"]]
+    joint_goals = joint_goals_enabled(manifest)
+    if not joint_goals:
+        selected = selected[:settings["target_cohort_users"]]
     selected_set = set(selected)
     start, end = epoch(settings["observation_start_utc"]), epoch(settings["observation_end_utc"])
     all_selected = [row for row in records if row["user_id"] in selected_set]
@@ -187,6 +190,7 @@ def build(output):
              validation["targets_with_more_than_20_candidates"] >= settings["minimum_validation_users"] and
              testing["targets_with_more_than_20_candidates"] >= settings["minimum_test_users"])
     stats = {"generated_at_utc": utc_now(), "dataset_version": settings["dataset_version"],
+             "collection_completion_policy": manifest.get("collection_completion_policy"),
              "collection_status": manifest["status"], "seed_users": len(seeds),
              "profiles_attempted": len(manifest["profiles"]),
              "profile_status_counts": dict(Counter(profile["status"] for profile in manifest["profiles"].values())),
@@ -210,11 +214,12 @@ def build(output):
              "new_positive_edges_matched_users": sum(len(new_by_user[user]) for user in matched),
              "planning_gate_passed": ready,
              "planning_gate_note": f"{minimum_users} training-defined users and {settings['minimum_validation_users']}/{settings['minimum_test_users']} eligible users in validation/test with >20 candidates are declared project planning targets, not universal statistical requirements. No ranking metrics were computed.",
-             "review_count_target_is_soft": True,
-             "review_count_note": "Never truncate individual rows or select users using future review counts to hit an exact row quota. Membership uses training history only; the final count may differ.",
+             "review_count_target_is_soft": not joint_goals,
+             "review_count_note": ("Both user and review minima are required after verified whole-history batches. Individual eligibility/order use training evidence; aggregate observed history volume controls prefix length and must be disclosed." if joint_goals else "Never truncate individual rows or select users using future review counts to hit an exact row quota. Membership uses training history only; the final count may differ."),
              "raw_data_sha256": manifest["data_sha256"]}
     write_json(output / "sampling_audit.json", stats)
     write_json(output / "split_manifest.json", {"status": "proposed_sampling_contract_requires_evaluation_owner_review",
+               "collection_completion_policy": manifest.get("collection_completion_policy"),
                "settings": settings, "cohort_user_ids": selected, "validation": validation, "test": testing,
                "date_policy": "Matching seed interactions can use their exact API creation/update times. Other public page dates are day precision: require date-14h >= interval start and date+38h < interval end. Public text availability always keeps its conservative latest-edit-date+38h bound, including API-anchored seeds. Exclude targets with a later visible edit. Missing edit dates are assumed unedited by the public UI and require spot validation.",
                "seen_item_policy": "Exclude any previously reviewed item, including negatives and pre-study-window items. Use the exported seen-item masks; a later edit cannot become a historical positive edge.",
@@ -254,7 +259,7 @@ def build(output):
               "- This matched comparison has a different discovery window and source method. It measures additional observed history for shared users, not a causal or representative population comparison.", "",
               "## Limits and next actions", "",
               f"- Do not report {settings['target_cohort_reviews']} new cohort reviews or 100 observed cohort games unless the table actually reaches those counts. The 100-game catalogue is a frame, not a quota that is forcibly filled.",
-              "- Exact row-quota truncation is incompatible with preserving complete user histories and train-only membership. The row count is a planning target; the cohort size and hard HTTP budget govern collection.",
+              ("- Joint completion policy: retain all train-eligible users in the collected priority prefix and stop only after a verified batch meets both user/review minima. Aggregate history volume influences final sample size; report this adaptive stopping limitation. Never truncate histories, require a future target, or exceed the registered hard limits." if joint_goals else "- Exact row-quota truncation is incompatible with preserving complete user histories and train-only membership. The row count is a planning target; the cohort size and hard HTTP budget govern collection."),
               "- Incomplete/private/parse-failed profiles are excluded from the cohort and counted; this introduces public-profile/nonresponse bias. Public pages can shift during collection and are not immutable snapshots.",
               "- Public dates have day precision and an unknown timezone. The +38h bound is conservative for UTC offsets within +/-14h, conditional on the displayed date being correct. Missing edit dates are assumed unedited by the UI, not guaranteed by an API; manually validate a spot sample before final historical claims.",
               "- Matching seed interactions are anchored to exact API times when review ID, app, label and displayed date bounds agree. This does not assign exact times to other records or relax the public text availability bound.",

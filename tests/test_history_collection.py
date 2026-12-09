@@ -78,9 +78,10 @@ class SeedPagingTests(unittest.TestCase):
 
 @unittest.skipUnless(os.name == "nt", "Windows encrypted resume state")
 class CollectionResumeTests(unittest.TestCase):
-    def execute(self, directory, repeated=False, limit=1):
+    def execute(self, directory, repeated=False, limit=1, target=10, joint=False):
         settings = {**SETTINGS, "dataset_version": "synthetic-resume", "seed_pages_per_game": 1,
-                    "target_cohort_users": 10, "max_profile_users": 10}
+                    "target_cohort_users": target, "max_profile_users": 10,
+                    "minimum_positive_training_games": 1}
         config = {"request_interval_seconds": 1, "timeout_seconds": 1, "max_retries": 0, "backoff_seconds": 1}
         apps = [{"app_id": 1, "game": "Test", "metadata_status": "verified_existing_audit"}]
         calls = []
@@ -103,7 +104,7 @@ class CollectionResumeTests(unittest.TestCase):
         with patch.object(sampler, "load_settings", return_value=(settings, config, apps)), \
                 patch.object(sampler, "HistoryClient", Client), \
                 patch.dict(os.environ, {"LOCALAPPDATA": str(Path(directory) / "private")}):
-            result = sampler.run("unused", output, max_profiles_per_run=limit)
+            result = sampler.run("unused", output, max_profiles_per_run=limit, joint_goals=joint)
         return result, output, calls
 
     def test_resume_uses_public_progress_without_rewriting_private_lookup_frame(self):
@@ -136,6 +137,21 @@ class CollectionResumeTests(unittest.TestCase):
                         pass
             with sampler.output_lock(directory):
                 pass
+
+    def test_joint_policy_does_not_stop_when_only_user_target_is_met(self):
+        with tempfile.TemporaryDirectory() as directory:
+            result, output, calls = self.execute(directory, limit=2, target=1, joint=True)
+            self.assertEqual(len(calls), 2)
+            self.assertEqual(sum(p["train_eligible"] for p in result["profiles"].values()), 2)
+            self.assertNotEqual(result["status"], "training_cohort_target_reached")
+            from build_history_dataset import build
+            self.assertEqual(build(output)["selected_users"], 2)
+
+    def test_registration_checkpoint_makes_no_network_request(self):
+        with tempfile.TemporaryDirectory() as directory, patch.object(sampler, "discover_seeds", side_effect=AssertionError("Network phase must not start")):
+            result, output, calls = self.execute(directory, limit=0, target=1, joint=True)
+            self.assertEqual(calls, [])
+            self.assertEqual(result["collection_completion_policy"]["minimum_users"], 1)
 
 
 if __name__ == "__main__":
