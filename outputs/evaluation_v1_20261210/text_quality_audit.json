@@ -1,0 +1,135 @@
+{
+  "dataset_version": "steam_history_full_v2",
+  "scope": "Descriptive quality flags only; no automatic spam or authenticity labels are assigned.",
+  "checks": {
+    "rows": 8907,
+    "unique_review_ids": 8907,
+    "unique_users": 1216,
+    "unique_items": 100,
+    "positive_reviews": 8344,
+    "negative_reviews": 563,
+    "blank_texts": 48,
+    "short_texts_under_20_tokens": 6849,
+    "median_tokens": 6,
+    "p90_tokens_nearest_rank": 49,
+    "opinion_train_candidates": 1308,
+    "opinion_refit_candidates": 1704,
+    "opinion_train_unique_users": 577,
+    "opinion_refit_unique_users": 636,
+    "quality_language_counts": {
+      "af": 2,
+      "ca": 1,
+      "da": 2,
+      "de": 17,
+      "english": 1968,
+      "es": 5,
+      "fr": 2,
+      "hu": 1,
+      "id": 1,
+      "lt": 1,
+      "nl": 1,
+      "pt": 5,
+      "ru": 10,
+      "sl": 1,
+      "sv": 1,
+      "th": 1,
+      "tl": 1,
+      "tr": 5,
+      "uk": 2,
+      "unknown": 6878,
+      "zh-cn": 2
+    },
+    "repeated_user_item_pairs": 0,
+    "conflicting_feedback_user_item_pairs": 0,
+    "source_feedback_mapping_disagreements": 0,
+    "normalized_text_groups_repeated": 258,
+    "excess_rows_in_repeated_text_groups": 1418,
+    "largest_normalized_text_repeat_count": 127,
+    "author_quote_marker_rows": 10,
+    "intro_or_conclusion_heading_rows": 11,
+    "promotional_phrase_signal_rows": 27,
+    "opinion_candidate_ids_in_cohort": 1308,
+    "opinion_candidate_quality_flags_consistent": true,
+    "opinion_refit_candidate_ids_in_cohort": 1704,
+    "opinion_refit_candidate_quality_flags_consistent": true,
+    "quality_rows_match_cohort_ids": true,
+    "feedback_mapping_clean": true
+  },
+  "diagnostics": {
+    "source_dataset_dir": "outputs/steam_history_team_handoff_20261209",
+    "source_split_manifest_sha256": "96ccbe7e2b2ffc4cb1a79644fbabafdf0dbeb043af81d18212005edf7ca77e94",
+    "timestamp_precision_counts": {
+      "day": 7170,
+      "second": 1737
+    },
+    "edit_time_status_counts": {
+      "not_shown_assumed_unedited": 7722,
+      "shown_on_public_page": 1185
+    },
+    "opinion_train_feedback_counts": {
+      "positive": 1192,
+      "negative": 116
+    },
+    "opinion_refit_feedback_counts": {
+      "positive": 1530,
+      "negative": 174
+    },
+    "top_repeated_normalized_texts": [
+      {
+        "count": 127,
+        "sample": "Good"
+      },
+      {
+        "count": 103,
+        "sample": "Yes"
+      },
+      {
+        "count": 90,
+        "sample": "Fun"
+      },
+      {
+        "count": 79,
+        "sample": "Good game"
+      },
+      {
+        "count": 48,
+        "sample": "nice"
+      },
+      {
+        "count": 40,
+        "sample": "e"
+      },
+      {
+        "count": 25,
+        "sample": "ye."
+      },
+      {
+        "count": 22,
+        "sample": "great game"
+      },
+      {
+        "count": 20,
+        "sample": "very good"
+      },
+      {
+        "count": 19,
+        "sample": "I will leave the cat here, so that everybody who passes by can pet it and give it a thumbs up and awards ／＞ フ | _ _ l ／`"
+      }
+    ],
+    "funnel": {
+      "seed_users": 26701,
+      "profiles_attempted": 3633,
+      "discovered_reviews": 15299,
+      "selected_users": 1216,
+      "selected_reviews": 8907,
+      "cohort_exclusion_counts": {
+        "profile_not_complete": 88,
+        "insufficient_training_positive_games": 2258
+      },
+      "validation_target_users": 513,
+      "test_target_users": 366,
+      "opinion_train_candidates": 1308,
+      "opinion_refit_candidates": 1704
+    }
+  }
+}

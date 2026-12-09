@@ -88,6 +88,8 @@ class RankingSplit:
     dataset_version: str
     split_contract_status: str
     planning_gate_passed: bool
+    evaluation_version: str | None = None
+    evaluation_manifest_sha256: str | None = None
 
     @property
     def targets_by_user(self) -> dict[str, frozenset[str]]:
@@ -97,11 +99,17 @@ class RankingSplit:
         return {user: frozenset(items) for user, items in grouped.items()}
 
 
-def load_ranking_split(dataset_dir: str | Path, name: str) -> RankingSplit:
+def load_ranking_split(
+    dataset_dir: str | Path,
+    name: str,
+    evaluation_manifest: str | Path | None = None,
+) -> RankingSplit:
     """Load and validate a split named ``validation`` or ``test``.
 
     Validation uses ``train_reviews``. Test uses ``refit_reviews`` so that
     all observations permitted before the test cutoff are available.
+    When ``evaluation_manifest`` is provided, file hashes, split/snapshot
+    provenance, and team-plan gate status are verified against it.
     """
     dataset_dir = Path(dataset_dir)
     if name == "validation":
@@ -120,8 +128,47 @@ def load_ranking_split(dataset_dir: str | Path, name: str) -> RankingSplit:
     sampling_manifest_path = dataset_dir / "sampling_manifest.json"
     split_manifest = read_json(split_manifest_path)
     audit = read_json(audit_path)
-    sampling_manifest = read_json(sampling_manifest_path)
-    file_hashes = split_manifest.get("data_files_sha256", {})
+    read_json(sampling_manifest_path)
+    file_hashes = dict(split_manifest.get("data_files_sha256", {}))
+
+    evaluation_version: str | None = None
+    evaluation_manifest_sha256: str | None = None
+    contract_status = split_manifest.get("status", "unknown")
+    gate_passed = bool(audit.get("planning_gate_passed", False))
+
+    if evaluation_manifest is not None:
+        manifest_path = Path(evaluation_manifest)
+        manifest = read_json(manifest_path)
+        evaluation_manifest_sha256 = hashlib.sha256(manifest_path.read_bytes()).hexdigest()
+
+        expected_split_sha = manifest.get("source_split_sha256")
+        if not isinstance(expected_split_sha, str) or not expected_split_sha:
+            raise DataContractError("evaluation_manifest missing source_split_sha256")
+        _check_hash(split_manifest_path, expected_split_sha)
+
+        expected_snapshot_sha = manifest.get("source_snapshot_sha256")
+        snapshot_manifest_path = dataset_dir / "snapshot_manifest.json"
+        if expected_snapshot_sha is not None and snapshot_manifest_path.is_file():
+            if not isinstance(expected_snapshot_sha, str) or not expected_snapshot_sha:
+                raise DataContractError("evaluation_manifest has invalid source_snapshot_sha256")
+            _check_hash(snapshot_manifest_path, expected_snapshot_sha)
+
+        manifest_file_hashes = manifest.get("data_files_sha256", {})
+        if not isinstance(manifest_file_hashes, dict) or not manifest_file_hashes:
+            raise DataContractError("evaluation_manifest missing data_files_sha256")
+        for filename, expected_sha in manifest_file_hashes.items():
+            target_file = dataset_dir / filename
+            if not target_file.is_file():
+                raise DataContractError(
+                    f"File listed in evaluation_manifest is missing: {filename}"
+                )
+            _check_hash(target_file, expected_sha)
+        file_hashes.update(manifest_file_hashes)
+
+        gate_passed = bool(manifest.get("team_plan_gate", {}).get("passed", False))
+        contract_status = str(manifest.get("status", contract_status))
+        raw_eval_version = manifest.get("evaluation_version")
+        evaluation_version = str(raw_eval_version) if raw_eval_version is not None else None
 
     history_path = dataset_dir / history_name
     targets_path = dataset_dir / target_name
@@ -211,8 +258,10 @@ def load_ranking_split(dataset_dir: str | Path, name: str) -> RankingSplit:
         seen_items_by_user=seen_items,
         candidates_by_user=candidates_by_user,
         dataset_version=audit.get("dataset_version", "unknown"),
-        split_contract_status=split_manifest.get("status", "unknown"),
-        planning_gate_passed=bool(audit.get("planning_gate_passed", False)),
+        split_contract_status=contract_status,
+        planning_gate_passed=gate_passed,
+        evaluation_version=evaluation_version,
+        evaluation_manifest_sha256=evaluation_manifest_sha256,
     )
 
 
@@ -292,9 +341,18 @@ def evaluate_ranker(
     return result
 
 
-def evaluate_popularity(split: RankingSplit, ks: Iterable[int] = (10, 20)) -> dict:
+def evaluate_popularity(
+    split: RankingSplit,
+    ks: Iterable[int] = (10, 20),
+    include_per_user: bool = False,
+) -> dict:
     scores = popularity_scores(split)
-    result = evaluate_ranker(split, lambda _user, item: scores.get(item, 0), ks=ks)
+    result = evaluate_ranker(
+        split,
+        lambda _user, item: scores.get(item, 0),
+        ks=ks,
+        include_per_user=include_per_user,
+    )
     result["model"] = "Popularity (positive training-edge count)"
     result["score_source"] = "unique positive user-item pairs in the split history"
     return result

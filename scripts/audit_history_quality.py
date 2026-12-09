@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections import Counter, defaultdict
 import argparse
+import hashlib
 import json
 from math import ceil
 from pathlib import Path
@@ -22,10 +23,29 @@ def normalize_text(value: str) -> str:
     return re.sub(r"\s+", " ", value).strip().casefold()
 
 
+def _relative_dir_str(path: Path) -> str:
+    resolved = path.resolve()
+    root_resolved = ROOT.resolve()
+    try:
+        return resolved.relative_to(root_resolved).as_posix()
+    except ValueError:
+        return str(path)
+
+
+def _feedback_counts(rows: list[dict]) -> dict[str, int]:
+    return {
+        "positive": sum(row.get("positive_interaction") is True for row in rows),
+        "negative": sum(row.get("positive_interaction") is False for row in rows),
+    }
+
+
 def build_audit(data_dir: Path = DATA_DIR) -> dict:
     cohort = read_jsonl(data_dir / "cohort_reviews.jsonl")
     quality = read_jsonl(data_dir / "review_quality.jsonl")
     opinion_candidates = read_jsonl(data_dir / "opinion_train_candidates.jsonl")
+    refit_path = data_dir / "opinion_refit_candidates.jsonl"
+    opinion_refit_candidates = read_jsonl(refit_path) if refit_path.is_file() else []
+
     review_ids = [row["review_id"] for row in cohort]
     quality_ids = [row["review_id"] for row in quality]
     if len(set(review_ids)) != len(review_ids):
@@ -40,6 +60,10 @@ def build_audit(data_dir: Path = DATA_DIR) -> dict:
     opinion_ids = [row["review_id"] for row in opinion_candidates]
     if len(set(opinion_ids)) != len(opinion_ids) or not set(opinion_ids) <= cohort_id_set:
         raise ValueError("Opinion candidates contain duplicate or out-of-cohort review IDs")
+
+    refit_opinion_ids = [row["review_id"] for row in opinion_refit_candidates]
+    if len(set(refit_opinion_ids)) != len(refit_opinion_ids) or not set(refit_opinion_ids) <= cohort_id_set:
+        raise ValueError("Opinion refit candidates contain duplicate or out-of-cohort review IDs")
 
     by_user_item_review_ids = defaultdict(list)
     by_user_item_labels = defaultdict(set)
@@ -59,6 +83,18 @@ def build_audit(data_dir: Path = DATA_DIR) -> dict:
     repeated_text_counts = [count for count in normalized_counts.values() if count > 1]
     quality_fields = Counter(row.get("detected_language", "missing") for row in quality)
     opinion_set = set(opinion_ids)
+    refit_opinion_set = set(refit_opinion_ids)
+
+    sample_by_norm: dict[str, str] = {}
+    for text in texts:
+        norm = normalize_text(text)
+        if norm and norm not in sample_by_norm:
+            sample_by_norm[norm] = re.sub(r"\s+", " ", text).strip()
+    top_repeated = [
+        {"count": count, "sample": sample_by_norm[norm][:120]}
+        for norm, count in normalized_counts.most_common()
+        if norm and count > 1
+    ][:10]
 
     checks = {
         "rows": len(cohort),
@@ -72,6 +108,9 @@ def build_audit(data_dir: Path = DATA_DIR) -> dict:
         "median_tokens": statistics.median(token_counts) if token_counts else 0,
         "p90_tokens_nearest_rank": sorted(token_counts)[max(0, ceil(0.9 * len(token_counts)) - 1)] if token_counts else 0,
         "opinion_train_candidates": len(opinion_candidates),
+        "opinion_refit_candidates": len(opinion_refit_candidates),
+        "opinion_train_unique_users": len({row["user_id"] for row in opinion_candidates}),
+        "opinion_refit_unique_users": len({row["user_id"] for row in opinion_refit_candidates}),
         "quality_language_counts": dict(sorted(quality_fields.items())),
         "repeated_user_item_pairs": repeated_user_item_pairs,
         "conflicting_feedback_user_item_pairs": conflicting_user_item_pairs,
@@ -90,19 +129,59 @@ def build_audit(data_dir: Path = DATA_DIR) -> dict:
             and quality_by_id[review_id].get("available_before_validation_cutoff") is True
             for review_id in opinion_set
         ),
+        "opinion_refit_candidate_ids_in_cohort": len(refit_opinion_set & cohort_id_set),
+        "opinion_refit_candidate_quality_flags_consistent": all(
+            quality_by_id[review_id].get("opinion_text_eligible") is True
+            and quality_by_id[review_id].get("available_before_test_cutoff") is True
+            for review_id in refit_opinion_set
+        ),
         "quality_rows_match_cohort_ids": set(review_ids) == set(quality_by_id),
         "feedback_mapping_clean": feedback_disagreements == 0,
     }
+
+    split_manifest_path = data_dir / "split_manifest.json"
+    split_sha = (
+        hashlib.sha256(split_manifest_path.read_bytes()).hexdigest()
+        if split_manifest_path.is_file()
+        else None
+    )
+    diagnostics: dict = {
+        "source_dataset_dir": _relative_dir_str(data_dir),
+        "source_split_manifest_sha256": split_sha,
+        "timestamp_precision_counts": dict(sorted(Counter(str(row.get("timestamp_precision", "missing")) for row in cohort).items())),
+        "edit_time_status_counts": dict(sorted(Counter(str(row.get("edit_time_status", "missing")) for row in cohort).items())),
+        "opinion_train_feedback_counts": _feedback_counts(opinion_candidates),
+        "opinion_refit_feedback_counts": _feedback_counts(opinion_refit_candidates),
+        "top_repeated_normalized_texts": top_repeated,
+    }
+    sampling_audit_path = data_dir / "sampling_audit.json"
+    if sampling_audit_path.is_file():
+        sampling_audit = json.loads(sampling_audit_path.read_text(encoding="utf-8"))
+        diagnostics["funnel"] = {
+            "seed_users": sampling_audit.get("seed_users"),
+            "profiles_attempted": sampling_audit.get("profiles_attempted"),
+            "discovered_reviews": sampling_audit.get("discovered_reviews"),
+            "selected_users": sampling_audit.get("selected_users"),
+            "selected_reviews": sampling_audit.get("selected_reviews"),
+            "cohort_exclusion_counts": sampling_audit.get("cohort_exclusion_counts"),
+            "validation_target_users": sampling_audit.get("validation", {}).get("eligible_target_users"),
+            "test_target_users": sampling_audit.get("test", {}).get("eligible_target_users"),
+            "opinion_train_candidates": len(opinion_candidates),
+            "opinion_refit_candidates": len(opinion_refit_candidates),
+        }
+
     return {
         "dataset_version": json.loads((data_dir / "sampling_manifest.json").read_text(encoding="utf-8"))["settings"]["dataset_version"],
         "scope": "Descriptive quality flags only; no automatic spam or authenticity labels are assigned.",
         "checks": checks,
+        "diagnostics": diagnostics,
     }
 
 
 def render_markdown(audit: dict) -> str:
     c = audit["checks"]
-    return "\n".join([
+    d = audit.get("diagnostics", {})
+    lines = [
         f"# {audit['dataset_version']}: cleaning and text-quality audit",
         "",
         "This audit reports structural and text signals without modifying or removing any source row. Text-pattern counts are screening flags, not proof of spam or inauthentic reviews.",
@@ -116,7 +195,8 @@ def render_markdown(audit: dict) -> str:
         f"| Blank text | {c['blank_texts']} |",
         f"| Text under 20 tokens | {c['short_texts_under_20_tokens']} |",
         f"| Median / 90th-percentile token count | {c['median_tokens']} / {c['p90_tokens_nearest_rank']} |",
-        f"| Training-time opinion candidates | {c['opinion_train_candidates']} |",
+        f"| Training-time opinion candidates (val) | {c['opinion_train_candidates']} ({c.get('opinion_train_unique_users', 0)} users) |",
+        f"| Refit-time opinion candidates (test) | {c.get('opinion_refit_candidates', 0)} ({c.get('opinion_refit_unique_users', 0)} users) |",
         f"| Repeated user-game pairs | {c['repeated_user_item_pairs']} |",
         f"| Conflicting feedback pairs | {c['conflicting_feedback_user_item_pairs']} |",
         f"| Source/normalized feedback disagreements | {c['source_feedback_mapping_disagreements']} |",
@@ -128,6 +208,48 @@ def render_markdown(audit: dict) -> str:
         "",
         f"Detected-language counts: `{json.dumps(c['quality_language_counts'], ensure_ascii=False, sort_keys=True)}`.",
         "",
+    ]
+    if d:
+        lines.extend([
+            "## Timestamp, edit-status, and opinion breakdown",
+            "",
+            f"- Timestamp precision counts: `{json.dumps(d.get('timestamp_precision_counts', {}), ensure_ascii=False, sort_keys=True)}`",
+            f"- Edit-time status counts: `{json.dumps(d.get('edit_time_status_counts', {}), ensure_ascii=False, sort_keys=True)}`",
+            f"- Opinion train feedback: `{json.dumps(d.get('opinion_train_feedback_counts', {}), ensure_ascii=False, sort_keys=True)}`",
+            f"- Opinion refit feedback: `{json.dumps(d.get('opinion_refit_feedback_counts', {}), ensure_ascii=False, sort_keys=True)}`",
+            "",
+        ])
+        funnel = d.get("funnel")
+        if funnel:
+            lines.extend([
+                "## Cohort funnel",
+                "",
+                "| Stage | Count |",
+                "| --- | ---: |",
+                f"| Seed users discovered | {funnel.get('seed_users')} |",
+                f"| Profiles attempted | {funnel.get('profiles_attempted')} |",
+                f"| Discovered in-catalog reviews | {funnel.get('discovered_reviews')} |",
+                f"| Selected cohort users | {funnel.get('selected_users')} |",
+                f"| Selected cohort reviews | {funnel.get('selected_reviews')} |",
+                f"| Validation target users | {funnel.get('validation_target_users')} |",
+                f"| Test target users | {funnel.get('test_target_users')} |",
+                f"| Opinion candidates (val / test) | {funnel.get('opinion_train_candidates')} / {funnel.get('opinion_refit_candidates')} |",
+                "",
+            ])
+        top_rep = d.get("top_repeated_normalized_texts", [])
+        if top_rep:
+            lines.extend([
+                "## Top repeated normalized texts",
+                "",
+                "| Count | Sample (truncated) |",
+                "| ---: | --- |",
+            ])
+            for entry in top_rep:
+                safe_sample = str(entry["sample"]).replace("|", "\\|")
+                lines.append(f"| {entry['count']} | `{safe_sample}` |")
+            lines.append("")
+
+    lines.extend([
         "## Interpretation",
         "",
         "- Repeated review IDs or feedback mismatches are structural errors; this snapshot has none if the corresponding counts are zero.",
@@ -137,17 +259,26 @@ def render_markdown(audit: dict) -> str:
         "- The separate 20-row public-source/date/content spot-check remains necessary before historical text availability or opinion validity is claimed.",
         "",
     ])
+    return "\n".join(lines)
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dataset-dir", type=Path, default=DATA_DIR)
+    parser.add_argument(
+        "--output-dir",
+        type=Path,
+        default=None,
+        help="Optional directory to write text_quality_audit.json/.md without modifying --dataset-dir.",
+    )
     args = parser.parse_args()
     audit = build_audit(args.dataset_dir)
-    (args.dataset_dir / "text_quality_audit.json").write_text(
+    out_dir = args.output_dir or args.dataset_dir
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "text_quality_audit.json").write_text(
         json.dumps(audit, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
-    (args.dataset_dir / "text_quality_audit.md").write_text(render_markdown(audit), encoding="utf-8")
+    (out_dir / "text_quality_audit.md").write_text(render_markdown(audit), encoding="utf-8")
     print(json.dumps(audit, ensure_ascii=False, indent=2))
 
 
