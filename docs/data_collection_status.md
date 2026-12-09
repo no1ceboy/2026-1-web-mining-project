@@ -1,79 +1,89 @@
 # Steam Collection: Status and Instruction Review
 
-Review date: 8 December 2026, Asia/Ho_Chi_Minh (UTC+7).
+Review date: 9 December 2026, Asia/Ho_Chi_Minh (UTC+7).
 Scope: data collection, sampling, source evidence, and downstream data interfaces.
 
-## Latest verified handoff: 110 attempted profiles
+## Latest verified handoff: 9 December, 07:43 UTC+7
 
-On 8 December, the recovered connection allowed another 100-profile batch to finish
-at 22:42 UTC+7. The runner then stopped because the privacy verifier detected a
-Steam profile URL inside one non-cohort review. This was a publication failure,
-not data loss or a new network failure.
+The collector is continuing within the registered 100-profile batch limit. The
+latest checked snapshot is [910-profile public export](../outputs/steam_history_full_v2_public_v1_profiles_00910/),
+original immutable snapshot ID `profiles_00910_requests_02560`. This is an unchanged copy of
+the local verified snapshot; its hashes and original build provenance are retained.
+Live acquisition can be ahead of the frozen numbers below.
 
-The [new public-v1 snapshot](../outputs/steam_history_full_v2_public_v1_profiles_00110/)
-passed independent integrity/privacy/temporal checks and both shared-loader splits.
-Its committed build code is `b2b82f8`. Original collection bytes were preserved and
-archived with DPAPI outside Git; only one URL was masked in the public source copy.
-All cohort text, labels, dates and graph inputs are unchanged. See the
-[privacy policy](public_data_privacy.md) and
-[transformation evidence](../outputs/steam_history_full_v2_public_v1_profiles_00110/privacy_transform_manifest.json).
-
-Collection resumed at **23:39 UTC+7** with the same fixed protocol, 100-profile
-batches, request ceiling and Dec 10 deadline. Live counts continue to change;
-the table below describes the checked snapshot, not an unfinished batch.
-
-| Measurement | Verified snapshot | Full_v2 planning target |
+| Measurement | Checked snapshot | Registered full_v2 target |
 |---|---:|---:|
-| Profiles attempted | 110 | 9,000 maximum |
-| Complete / truncated / unavailable | 94 / 13 / 3 | Report all outcomes |
-| Raw source reviews | 984 | No row quota |
-| Selected users | 92 | 2,200 (1,500 minimum planning gate) |
-| Selected review rows | 856 | Approximately 20,000, whole histories |
-| Observed cohort games | 99 | Fixed catalogue has 100 games |
-| Positive / negative cohort rows | 791 / 65 | Preserve both |
-| Train positive edges / warm games | 617 / 93 | Report actual counts |
-| Positive train games: minimum / median | 3 / 6 | At least 3 for membership |
+| Attempted profiles | 910 | 9,000 maximum |
+| Complete / truncated / unavailable | 835 / 58 / 17 | Report all outcomes |
+| Source reviews discovered | 5121 | No row quota |
+| Selected users | 472 | 2,200; minimum size gate 1,500 |
+| Selected review rows | 3717 | Approximately 20,000, soft target |
+| Observed games | 100 | Fixed catalogue of 100 |
+| Positive / negative reviews | 3465 / 252 | Retain both |
+| Train positive edges / warm games | 2,550 / 99 | Report actual coverage |
+| Median positive training games per user | 4 | At least 3 for membership |
 | Train graph components | 1 | Connectivity alone is not an evaluation gate |
-| Validation / test users | 25 / 27 | At least 500 / 500 |
-| Validation candidate range | 77–90 | More than 20 |
-| Test candidate range | 75–92 | More than 20 |
-| Eligible English opinion text: train / refit | 148 / 237 | Measure separately from graph coverage |
-| Short texts under 20 tokens | 598 / 856 (69.9%) | Flag, retain as interactions |
-| Users with opinion-training text | 54 / 92 (58.7%) | Report missing coverage and fallback |
-| HTTP attempts / failed attempts | 717 / 26 | 18,000 attempts maximum |
-| Automated integrity / size gate | PASS / FAIL | Both required alongside human checks |
+| Validation / test users | 198 / 140 | At least 500 / 500 |
+| Validation / test candidate ranges | 77?96 / 75?97 | More than 20 |
+| English opinion text: train / refit | 600 / 845 | Separate cutoff-specific views |
+| Users with eligible train opinion text | 246 / 472 (52.1%) | Report fallback coverage |
+| Reviews under 20 tokens | 2,714 / 3,717 (73.0%) | Keep interactions; flag text |
+| Blank text | 17 | Keep interactions; flag text |
+| HTTP attempts at snapshot | 2,560 | 18,000 maximum |
+| Automated integrity / registered size gate | PASS / FAIL | Human checks remain separate |
 
-### Assessment
+### Assessment and measured yield
 
-The sample now supports personalized-model development: users have real multi-game
-training histories, the positive graph is connected, and candidate sets are large
-enough that top-20 does not cover every candidate. This supports the sampling
-strategy, not a claim about all Steam users or a matched reduction of the old 98%
-singleton rate. Membership itself requires at least three positive training games.
+This is a useful larger development snapshot for the common evaluator, PPR,
+LightGCN and opinion extraction. The graph contains real multi-game histories and
+all 100 catalogue games are observed. No duplicate review IDs, repeated user-game
+pairs or feedback-mapping conflicts were found. Candidate counts exceed 20.
+The results describe the registered active-reviewer cohort, not all Steam users.
 
-The collection is still only 4.2% of its user target and 4.3% of its review target.
-With 25/27 evaluation users, one user changes Recall by 4.0/3.7 percentage points.
-Use the snapshot for development, not a final claim of model superiority. The main
-opinion-mining limitation is text coverage: roughly 70% of reviews are short and
-41.3% of cohort users have no eligible training text. The 65 negative reviews also
-provide limited support for fine-grained complaint categories at this stage.
+The larger planning gate is still unmet: user count is 21.5% of the 2,200 target;
+retained reviews are 18.6% of the approximate 20,000 target. Holdout coverage is
+39.6% / 28.0% of the 500/500 targets. With one target per user, one user changes
+Recall by about 0.51 / 0.71 percentage points. Larger exploratory experiments can
+start, but no final split approval or claim of model superiority is implied.
 
-The last 100 profiles took about 12 minutes and added 85 qualifying users. If that
-rate held, the remaining user target would take roughly five hours of collection;
-this is a conditional arithmetic projection, not a completion promise. Seed priority
-can make later yield lower, and network/validation pauses add time. Do not change
-selection rules or require future targets to improve these ratios.
+Yield has fallen as expected from train-evidence priority. The 110-to-510-profile
+batches added 64, 67, 64 and 67 eligible users per 100 profiles. The last three
+batches added 24, 28 and 27. The most recent 100 profiles added 180 retained
+reviews and 8 test users. Do not extrapolate the early 85%-yield batch. At the
+observed cumulative 7.88 reviews/user, 2,200 users would imply about 17,300 reviews,
+and later yield may be lower still. The 20,000 count is a soft planning goal;
+never force it by truncation, changing dates, or selecting future-positive users.
 
-Remaining acceptance work: continue within budget; measure final holdout/text
-coverage; complete the 20-review source check; obtain evaluation-owner approval;
-and validate opinion extraction against independent human labels. No new model
-comparison or human accuracy score was generated during this progress check.
+Opinion text remains the main quality limitation: 73% is short and 47.9% of users
+have no eligible training text. The 600 training texts permit annotation and
+extractor development; they are not 600 gold labels. There are 116 repeated
+normalized-text groups with 518 excess occurrences, plus 17 blank texts. These
+are screening flags, not proof of spam or instructions to delete graph evidence.
+Negative recommendations total 252; complaint analysis must report denominators
+and class support. Human source checks and independent aspect/sentiment labels
+are still required.
 
-The current source-check sheet is
-[here](../outputs/steam_history_full_v2_public_v1_profiles_00110/source_spotcheck_template.csv).
-Its private HTML is `%LOCALAPPDATA%/WebMining/private_sampling/steam_history_full_v2_public_v1_profiles_00110_spotcheck.html`.
-Earlier completed source checks can be carried forward with review-ID/text-version
-provenance; do not fill every per-batch template or overwrite existing human work.
+### Runtime interruption and remaining work
+
+Request timestamps have a gap of about 7 hours between 00:38:36 and 07:39:53 local
+time. Windows recorded a sleep event at the beginning of that gap. The request
+log alone cannot establish the precise duration/cause of every suspended interval;
+collection is now making fresh requests. Earlier active-crawl time projections
+must not be treated as elapsed wall-clock promises. Keep the collection machine
+awake and connected; no system power settings were changed by this review.
+
+Continue without changing the catalogue, historical windows, selection rules,
+9,000-profile/18,000-attempt ceilings, or **10 December, 18:00 UTC+7** stop deadline.
+Review actual final yield and report unmet targets rather than silently extending
+the budget. The evaluation owner approves the final split before final model
+comparison. No new ranking metrics or human-validated accuracy scores were generated.
+
+Current source-check CSV: [20-review sheet](../outputs/steam_history_full_v2_public_v1_profiles_00910/source_spotcheck_template.csv).
+Its private HTML is `%LOCALAPPDATA%/WebMining/private_sampling/steam_history_full_v2_profiles_00910_requests_02560_spotcheck.html`.
+Earlier completed checks can be referenced by review ID and text version; do not
+fill every per-batch sheet or overwrite existing human work. All source text
+redactions are versioned and preserve the encrypted original; see
+[privacy policy](public_data_privacy.md).
 
 ## Earlier status record: 21:40–21:46 on 8 December
 

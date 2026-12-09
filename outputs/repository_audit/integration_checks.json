@@ -8,18 +8,18 @@
   "temporary_outputs_removed": true,
   "unit_tests_passed": 54,
   "snapshot_directory": "outputs/steam_history_full_v2_batch_00010",
-  "current_handoff_directory": "outputs/steam_history_full_v2_public_v1_profiles_00110",
-  "current_handoff_split_manifest_sha256": "f7469158469fa9c30fb11d1847dd02bb5c2e0988d6d9915aa0d4feb6ec16b1c6",
+  "current_handoff_directory": "outputs/steam_history_full_v2_public_v1_profiles_00910",
+  "current_handoff_split_manifest_sha256": "eae3d2bfd23594896330c41148cf304896754f221dee413c4091a14f57512c02",
   "current_handoff_shared_loader_check": {
     "validation": {
-      "target_users": 25,
-      "positive_edges": 617,
-      "warm_items": 93
+      "target_users": 198,
+      "positive_edges": 2550,
+      "warm_items": 99
     },
     "test": {
-      "target_users": 27,
-      "positive_edges": 738,
-      "warm_items": 96
+      "target_users": 140,
+      "positive_edges": 3118,
+      "warm_items": 100
     }
   },
   "native_private_source_archive_replay_verified": true,

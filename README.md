@@ -10,12 +10,11 @@ For this progress checkpoint, the deliverables are a formal report, reproducible
 
 ## Current progress
 
-Collection update, 8 December at 23:39 UTC+7: the larger `steam_history_full_v2`
-run resumed after network recovery and a versioned privacy-export fix.
+Collection update, 9 December: `steam_history_full_v2` continues in bounded batches.
 The [collection status and instruction review](docs/data_collection_status.md) records
 the current handoff, limits, and open checks. A verified partial snapshot is available
-in `outputs/steam_history_full_v2_public_v1_profiles_00110/`: 92 selected users,
-856 reviews, 25 validation and 27 test users. It is not the final benchmark.
+in `outputs/steam_history_full_v2_public_v1_profiles_00910/`: 472 selected users,
+3,717 reviews, 198 validation and 140 test users. It is not the final benchmark.
 
 - The Steam history pilot contains 54 selected users, 554 reviews, and 95 games. It is too small to meet the registered evaluation gate of 500 users and at least 100 eligible validation and test users.
 - The shared chronological evaluator, data-quality audit, and Popularity baseline are implemented.
