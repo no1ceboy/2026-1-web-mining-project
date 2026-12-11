@@ -1,0 +1,136 @@
+{
+  "dataset_version": "steam_history_reserve_v1",
+  "scope": "Descriptive quality flags only; no automatic spam or authenticity labels are assigned.",
+  "checks": {
+    "rows": 9782,
+    "unique_review_ids": 9782,
+    "unique_users": 1347,
+    "unique_items": 100,
+    "positive_reviews": 9187,
+    "negative_reviews": 595,
+    "blank_texts": 68,
+    "short_texts_under_20_tokens": 7540,
+    "median_tokens": 6.0,
+    "p90_tokens_nearest_rank": 49,
+    "opinion_train_candidates": 1423,
+    "opinion_refit_candidates": 1847,
+    "opinion_train_unique_users": 632,
+    "opinion_refit_unique_users": 696,
+    "quality_language_counts": {
+      "af": 2,
+      "ca": 1,
+      "da": 2,
+      "de": 17,
+      "english": 2147,
+      "es": 6,
+      "fr": 2,
+      "hu": 1,
+      "id": 1,
+      "it": 1,
+      "lt": 1,
+      "nl": 1,
+      "pt": 5,
+      "ru": 10,
+      "sl": 1,
+      "sv": 1,
+      "th": 1,
+      "tl": 1,
+      "tr": 6,
+      "uk": 2,
+      "unknown": 7571,
+      "zh-cn": 2
+    },
+    "repeated_user_item_pairs": 0,
+    "conflicting_feedback_user_item_pairs": 0,
+    "source_feedback_mapping_disagreements": 0,
+    "normalized_text_groups_repeated": 279,
+    "excess_rows_in_repeated_text_groups": 1635,
+    "largest_normalized_text_repeat_count": 152,
+    "author_quote_marker_rows": 10,
+    "intro_or_conclusion_heading_rows": 11,
+    "promotional_phrase_signal_rows": 28,
+    "opinion_candidate_ids_in_cohort": 1423,
+    "opinion_candidate_quality_flags_consistent": true,
+    "opinion_refit_candidate_ids_in_cohort": 1847,
+    "opinion_refit_candidate_quality_flags_consistent": true,
+    "quality_rows_match_cohort_ids": true,
+    "feedback_mapping_clean": true
+  },
+  "diagnostics": {
+    "source_dataset_dir": "outputs/steam_history_reserve_handoff_20261209",
+    "source_split_manifest_sha256": "e209c89b0c8391953f38674414edbd6d7012a903b7fdc2985a58f6463a376d3e",
+    "timestamp_precision_counts": {
+      "day": 7914,
+      "second": 1868
+    },
+    "edit_time_status_counts": {
+      "not_shown_assumed_unedited": 8507,
+      "shown_on_public_page": 1275
+    },
+    "opinion_train_feedback_counts": {
+      "positive": 1300,
+      "negative": 123
+    },
+    "opinion_refit_feedback_counts": {
+      "positive": 1664,
+      "negative": 183
+    },
+    "top_repeated_normalized_texts": [
+      {
+        "count": 152,
+        "sample": "Good"
+      },
+      {
+        "count": 116,
+        "sample": "Yes"
+      },
+      {
+        "count": 98,
+        "sample": "Fun"
+      },
+      {
+        "count": 93,
+        "sample": "Good game"
+      },
+      {
+        "count": 50,
+        "sample": "nice"
+      },
+      {
+        "count": 45,
+        "sample": "e"
+      },
+      {
+        "count": 31,
+        "sample": "GG"
+      },
+      {
+        "count": 25,
+        "sample": "ye."
+      },
+      {
+        "count": 23,
+        "sample": "great game"
+      },
+      {
+        "count": 22,
+        "sample": "Good Game."
+      }
+    ],
+    "funnel": {
+      "seed_users": 26701,
+      "profiles_attempted": 4133,
+      "discovered_reviews": 17070,
+      "selected_users": 1347,
+      "selected_reviews": 9782,
+      "cohort_exclusion_counts": {
+        "profile_not_complete": 95,
+        "insufficient_training_positive_games": 2613
+      },
+      "validation_target_users": 565,
+      "test_target_users": 406,
+      "opinion_train_candidates": 1423,
+      "opinion_refit_candidates": 1847
+    }
+  }
+}

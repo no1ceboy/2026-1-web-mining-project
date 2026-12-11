@@ -1,0 +1,60 @@
+{
+  "dataset_dir": "outputs/steam_history_reserve_handoff_20261209",
+  "dataset_version": "steam_history_reserve_v1",
+  "evaluation_version": "eval_steam_history_reserve_handoff_20261209_v1",
+  "split_contract_status": "provisional_team_plan_pending_human_source_check_and_owner_signoff",
+  "split_manifest_sha256": "e209c89b0c8391953f38674414edbd6d7012a903b7fdc2985a58f6463a376d3e",
+  "evaluation_manifest_sha256": "efe8ac41cadca4035537c9daad8dc0ad1fce7577516941e00e1e1398d6fab439",
+  "planning_gate_passed": true,
+  "result_status": "provisional_team_plan_gate_passed",
+  "git_commit": "f6d51f6e2648ea67476883484eec8f480974ebbe",
+  "command": "scripts/run_popularity_baseline.py --dataset-dir outputs/steam_history_reserve_handoff_20261209 --evaluation-manifest outputs/evaluation_v2_reserve_20261211/evaluation_manifest.json --output outputs/evaluation_v2_reserve_20261211/popularity_baseline.json --per-user-output outputs/evaluation_v2_reserve_20261211/popularity_per_user.json",
+  "runtime_environment": {
+    "platform": "Windows-10-10.0.19045-SP0",
+    "python": "3.11.7",
+    "cpu": "Intel64 Family 6 Model 61 Stepping 4, GenuineIntel",
+    "logical_cpus": 4
+  },
+  "runtime_seconds": 1.108518,
+  "output_path": "outputs/evaluation_v2_reserve_20261211/popularity_baseline.json",
+  "per_user_output_path": "outputs/evaluation_v2_reserve_20261211/popularity_per_user.json",
+  "interpretation": "Report only alongside the complete evaluation protocol and coverage diagnostics.",
+  "validation": {
+    "split": "validation",
+    "target_users": 565,
+    "positive_history_edges": 6846,
+    "warm_users": 1347,
+    "warm_items": 99,
+    "candidate_count_min": 72,
+    "candidate_count_max": 96,
+    "candidate_count_mean": 92.3522,
+    "metrics": {
+      "recall_at_10": 0.30442477876106194,
+      "ndcg_at_10": 0.15450105029995082,
+      "recall_at_20": 0.5061946902654867,
+      "ndcg_at_20": 0.20571262723799943
+    },
+    "tie_break": "score descending, then item_id ascending",
+    "model": "Popularity (positive training-edge count)",
+    "score_source": "unique positive user-item pairs in the split history"
+  },
+  "test": {
+    "split": "test",
+    "target_users": 406,
+    "positive_history_edges": 8234,
+    "warm_users": 1347,
+    "warm_items": 100,
+    "candidate_count_min": 72,
+    "candidate_count_max": 97,
+    "candidate_count_mean": 91.6872,
+    "metrics": {
+      "recall_at_10": 0.2438423645320197,
+      "ndcg_at_10": 0.11166493810244389,
+      "recall_at_20": 0.4187192118226601,
+      "ndcg_at_20": 0.15564552756971667
+    },
+    "tie_break": "score descending, then item_id ascending",
+    "model": "Popularity (positive training-edge count)",
+    "score_source": "unique positive user-item pairs in the split history"
+  }
+}

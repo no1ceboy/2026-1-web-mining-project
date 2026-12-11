@@ -241,6 +241,23 @@ class Member2EvaluationTests(unittest.TestCase):
             self.assertEqual(manifest["opinion_handoff"]["validation"]["rows"], 1308)
             self.assertEqual(manifest["opinion_handoff"]["test"]["rows"], 1704)
 
+    def test_register_evaluation_manifest_on_reserve_snapshot(self):
+        reserve_dir = ROOT / "outputs/steam_history_reserve_handoff_20261209"
+        with tempfile.TemporaryDirectory() as folder:
+            out_manifest = Path(folder) / "evaluation_manifest.json"
+            manifest = register_manifest(
+                reserve_dir, out_manifest, "eval_test_reserve_v1"
+            )
+            self.assertTrue(out_manifest.is_file())
+            self.assertTrue(manifest["team_plan_gate"]["passed"])
+            self.assertEqual(manifest["team_plan_gate"]["actual_cohort_users"], 1347)
+            self.assertEqual(manifest["team_plan_gate"]["actual_validation_users"], 565)
+            self.assertEqual(manifest["team_plan_gate"]["actual_test_users"], 406)
+            self.assertEqual(manifest["human_verification_status"]["source_spotcheck_completed_rows"], 0)
+            self.assertEqual(manifest["human_verification_status"]["owner_signoff"], "pending")
+            self.assertEqual(manifest["opinion_handoff"]["validation"]["rows"], 1423)
+            self.assertEqual(manifest["opinion_handoff"]["test"]["rows"], 1847)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,82 @@
+{
+  "evaluation_version": "eval_steam_history_reserve_handoff_20261209_v1",
+  "generated_at_utc": "2026-12-11T06:12:33.542337Z",
+  "status": "provisional_team_plan_pending_human_source_check_and_owner_signoff",
+  "source_directory": "outputs/steam_history_reserve_handoff_20261209",
+  "source_dataset_version": "steam_history_reserve_v1",
+  "source_snapshot_sha256": "1ff46e1461fa1f9c1e0a72b3c6905b12ef760738fb40324a7ad55e9f2339a3a5",
+  "source_split_sha256": "e209c89b0c8391953f38674414edbd6d7012a903b7fdc2985a58f6463a376d3e",
+  "data_files_sha256": {
+    "cohort_reviews.jsonl": "e0e742b1fb0e2f065682e1663f2fa7fa0298f4743f480f6e154bb5b2822e2004",
+    "discovered_reviews.jsonl": "1e971cb03ac24c2b0a5be689947a6534805de7e7c46b1d04bc0d9b06bd113225",
+    "opinion_refit_candidates.jsonl": "0fe36cb8216da7119a64638f29817753fb506062f829bb5511af4aea9feb721c",
+    "opinion_train_candidates.jsonl": "807b3c5c4918c1d63c65158c606b130af66b93c41812562a52e7fac2d8ab7071",
+    "refit_reviews.jsonl": "860a6f3141af1e1715dbb004d4ba1a7677a5dfb8bba56e4e1cc6be40b1049f31",
+    "review_quality.jsonl": "60b2a21d43dda58c4c57df499251f2d57323e4c6c440befb3e69b0f9bfdb9100",
+    "sampling_requests.jsonl": "02200b6adb57c7eb87e52f3ca08d09a138fcf4b8d0df2c55a13a9859069f1e77",
+    "seen_items_before_test.jsonl": "4a56bff86fe4b8a07e9240b2d6b4a4863511219d13490e59e33ee6d032d0dc9f",
+    "seen_items_before_validation.jsonl": "bac652e4f6ab55781b886854bd095a9f40b690e9e155e4b498fed752c5105911",
+    "test_targets.jsonl": "07c936844156133ebad30c1349497de6f12426bfced6db1fcee4b88c61b70ecb",
+    "train_reviews.jsonl": "4dc069460be828d65d928e1648ff72d1ada209e5279daf25cceda3a4f984bf87",
+    "validation_targets.jsonl": "05449b4eae7559a40b65a24bda12fe1ae16631cf2cbc6f6ff222eb34ba0ac717"
+  },
+  "cutoffs_utc": {
+    "observation_start_utc": "2020-01-01T00:00:00Z",
+    "validation_cutoff_utc": "2024-01-01T00:00:00Z",
+    "test_cutoff_utc": "2025-01-01T00:00:00Z",
+    "observation_end_utc": "2026-11-21T00:00:00Z"
+  },
+  "team_plan_gate": {
+    "cohort_users_min": 500,
+    "validation_users_min": 100,
+    "test_users_min": 100,
+    "candidate_count_strictly_greater_than": 20,
+    "actual_cohort_users": 1347,
+    "actual_validation_users": 565,
+    "actual_test_users": 406,
+    "actual_validation_candidates_min": 72,
+    "actual_validation_candidates_max": 96,
+    "actual_test_candidates_min": 72,
+    "actual_test_candidates_max": 97,
+    "passed": true
+  },
+  "cleaning_decision": {
+    "structural_defects": {
+      "duplicate_review_ids": 0,
+      "repeated_user_item_pairs": 0,
+      "conflicting_feedback_pairs": 0
+    },
+    "retained_cohort_reviews": 9782,
+    "policy": "Retain all 9782 cohort interactions (including negative, short, blank, non-English, and repeated/promotional-flagged reviews) in chronological history and seen-item masks; form graph edges only from unique positive user-item pairs; restrict opinion-text views using documented English/length/cutoff rules."
+  },
+  "opinion_handoff": {
+    "id_schema_note": "item_id is a string in all history, target, and opinion candidate exports.",
+    "validation": {
+      "path": "outputs/steam_history_reserve_handoff_20261209/opinion_train_candidates.jsonl",
+      "sha256": "807b3c5c4918c1d63c65158c606b130af66b93c41812562a52e7fac2d8ab7071",
+      "rows": 1423,
+      "unique_users": 632,
+      "cutoff_utc": "2024-01-01T00:00:00Z"
+    },
+    "test": {
+      "path": "outputs/steam_history_reserve_handoff_20261209/opinion_refit_candidates.jsonl",
+      "sha256": "0fe36cb8216da7119a64638f29817753fb506062f829bb5511af4aea9feb721c",
+      "rows": 1847,
+      "unique_users": 696,
+      "cutoff_utc": "2025-01-01T00:00:00Z"
+    }
+  },
+  "human_verification_status": {
+    "source_spotcheck_file": "outputs/steam_history_reserve_handoff_20261209/source_spotcheck_template.csv",
+    "source_spotcheck_completed_rows": 0,
+    "source_spotcheck_total_rows": 20,
+    "owner_signoff": "pending"
+  },
+  "known_limitations": [
+    "Public profile dates have day-level precision for most reviews (+38h conservative upper bound).",
+    "Profiles without a displayed edit date are assumed unedited by the UI.",
+    "Cohort is a conditional active-reviewer sample (>=3 positive in-catalog training games), not representative of all Steam users.",
+    "Short (<20 tokens) and blank reviews are excluded from opinion-text extraction only while remaining in graph histories.",
+    "Acquisition provenance: 4133 profiles attempted / 8436 HTTP attempts under fixed-profile-budget-v1 (parent: minimum-users-and-retained-reviews-v1)."
+  ]
+}

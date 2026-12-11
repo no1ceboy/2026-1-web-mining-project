@@ -10,6 +10,8 @@ For this progress checkpoint, the deliverables are a formal report, reproducible
 
 ## Current progress
 
+**Active Final Benchmark (Dec 11 — Member 2 Handoff):** The evaluation owner selected the reserve snapshot in `outputs/steam_history_reserve_handoff_20261209/` (**1,347 users, 9,782 reviews, 565 validation and 406 test users**; do not combine with earlier snapshots) as the shared benchmark for final Member 3 and Member 4 runs. See [outputs/evaluation_v2_reserve_20261211/evaluation_manifest.json](outputs/evaluation_v2_reserve_20261211/evaluation_manifest.json) and [outputs/evaluation_v2_reserve_20261211/member2_handoff_report.md](outputs/evaluation_v2_reserve_20261211/member2_handoff_report.md) for verified hashes, cleaning audit results, Popularity baseline metrics, and exact reproduction commands. Human source spot-checks (`0/20`) and human aspect annotations remain pending.
+
 This branch, `member1/data-collection`, submits the collection scripts, one current
 team handoff, source evidence and acquisition report. Intermediate full_v2 trial
 snapshots and duplicated progress logs are omitted from its current tree; their

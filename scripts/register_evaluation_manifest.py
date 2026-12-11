@@ -157,6 +157,15 @@ def register_manifest(
     settings = split_manifest.get("settings", {})
     spotcheck = _inspect_spotcheck(dataset_dir / "source_spotcheck_template.csv")
 
+    policy_obj = sampling_audit.get("collection_completion_policy", {})
+    policy_version = policy_obj.get("version", "unknown")
+    parent_policy_version = policy_obj.get("parent_collection_policy", {}).get("version")
+    policy_note = (
+        f"{policy_version} (parent: {parent_policy_version})"
+        if parent_policy_version
+        else policy_version
+    )
+
     manifest = {
         "evaluation_version": evaluation_version,
         "generated_at_utc": dt.datetime.now(dt.timezone.utc).isoformat().replace("+00:00", "Z"),
@@ -225,8 +234,7 @@ def register_manifest(
             "Short (<20 tokens) and blank reviews are excluded from opinion-text extraction only while remaining in graph histories.",
             (
                 f"Acquisition provenance: {sampling_audit.get('profiles_attempted')} profiles attempted / "
-                f"{http_attempts} HTTP attempts under "
-                f"{sampling_audit.get('collection_completion_policy', {}).get('version', 'unknown')}."
+                f"{http_attempts} HTTP attempts under {policy_note}."
             ),
         ],
     }
