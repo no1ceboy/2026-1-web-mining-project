@@ -25,7 +25,7 @@ import urllib.robotparser
 
 from bs4 import BeautifulSoup
 from langdetect import DetectorFactory, LangDetectException, detect_langs
-from collection_control import assert_collection_allowed, joint_goals_enabled, register_joint_goals
+from collection_control import assert_collection_allowed, joint_goals_enabled, register_joint_goals, retain_all_train_eligible
 
 from steam_crawler import (ENDPOINT, ROOT, FetchError, SteamClient, atomic_text,
                            fingerprint, load_config, read_jsonl, utc_now, write_json)
@@ -500,8 +500,9 @@ def run(settings_path, output, max_profiles_per_run=None, stop_at_utc=None, join
     if joint_goals:
         register_joint_goals(state)
     joint_goals = joint_goals_enabled(state)
-    if joint_goals and max_profiles_per_run is None:
-        raise ValueError("Joint-goal collection requires bounded batches and the verified snapshot controller")
+    retain_all = retain_all_train_eligible(state)
+    if retain_all and max_profiles_per_run is None:
+        raise ValueError("Whole-prefix collection requires bounded batches and a verified snapshot runner")
     client = HistoryClient(api_config, output / "sampling_requests.jsonl", settings)
     if stop_at_utc is not None:
         previous_stop = state.get("collection_stop_at_utc")
@@ -606,7 +607,7 @@ def run(settings_path, output, max_profiles_per_run=None, stop_at_utc=None, join
             processed += 1
             checkpoint(output, private_path, state, records, settings)
             print(f"Profiles this run {processed}: {profile['status']}; saved in-catalog reviews {len(records)}.", flush=True)
-            if not joint_goals and sum(item.get("train_eligible", False) for item in state["profiles"].values()) >= settings["target_cohort_users"]:
+            if not retain_all and sum(item.get("train_eligible", False) for item in state["profiles"].values()) >= settings["target_cohort_users"]:
                 state["status"] = "training_cohort_target_reached"
                 break
         else:

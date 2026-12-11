@@ -9,7 +9,7 @@ import re
 import statistics
 
 from steam_crawler import ROOT, atomic_text, read_jsonl, utc_now, write_json
-from collection_control import joint_goals_enabled
+from collection_control import joint_goals_enabled, reserve_budget_enabled, retain_all_train_eligible
 
 
 def date_epoch(value):
@@ -89,11 +89,14 @@ def verify(output, write_reports=False):
     for name in names[1:]:
         check(all(row["review_id"] in raw_ids for row in data[name]), f"Unknown raw IDs: {name}")
     cohort = set(split["cohort_user_ids"])
-    if joint_goals_enabled(manifest):
-        check(split.get("collection_completion_policy") == manifest["collection_completion_policy"], "Joint completion policy differs across manifests")
+    if retain_all_train_eligible(manifest):
+        check(split.get("collection_completion_policy") == manifest["collection_completion_policy"], "Completion policy differs across manifests")
         expected = {user for user, profile in manifest["profiles"].items() if profile.get("train_eligible") is True}
-        check(cohort == expected, "Joint policy omitted train-eligible users from the collected prefix")
-        warnings.append("User and retained-review minima control batch-level stopping; aggregate history volume influences the final prefix length.")
+        check(cohort == expected, "Completion policy omitted train-eligible users from the collected prefix")
+        if joint_goals_enabled(manifest):
+            warnings.append("User and retained-review minima control batch-level stopping; aggregate history volume influences the final prefix length.")
+        elif reserve_budget_enabled(manifest):
+            warnings.append("Fixed-budget reserve extension; preserve parent acquisition lineage and obtain a new evaluation-owner decision before replacing the handoff.")
     check(len(cohort) == len(split["cohort_user_ids"]), "Duplicate cohort users")
     check({row["user_id"] for row in data["cohort_reviews"]} == cohort, "Cohort roster differs from review users")
     check(len(data["cohort_reviews"]) == audit["selected_reviews"], "Cohort count differs from audit")

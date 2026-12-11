@@ -10,6 +10,18 @@ For this progress checkpoint, the deliverables are a formal report, reproducible
 
 ## Current progress
 
+This branch, `member1/data-collection`, submits the collection scripts, one current
+team handoff, source evidence and acquisition report. Intermediate full_v2 trial
+snapshots and duplicated progress logs are omitted from its current tree; their
+history remains on main. Existing team work is retained. A separately versioned,
+fixed-budget backup extension is now authorized; see the
+[reserve collection plan](docs/reserve_collection.md). It does not replace the
+frozen handoff or approve an evaluation split.
+The backup finished at its 500-additional-profile ceiling: **1,347 users / 9,782
+reviews**, saved as one [reserve handoff](outputs/steam_history_reserve_handoff_20261209/).
+See the [reserve closeout report](reports/data_collection_reserve_20261209.md).
+No collector remains running; the original handoff is preserved.
+
 Collection update, 9 December: the owner restored the original team plan and
 stopped the expanded controller. The active collection target is 1,000 users and
 approximately 10,000 reviews, with the original 500/100/100 minimum planning gate.

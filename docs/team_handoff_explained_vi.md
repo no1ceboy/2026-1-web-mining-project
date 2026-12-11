@@ -3,6 +3,9 @@
 Đối tượng tài liệu: bản `outputs/steam_history_team_handoff_20261209/`, gồm
 1.216 user, 8.907 review, 100 game. Luồng crawl đã đóng theo yêu cầu chủ phần thu
 thập; các kiểm tra dưới đây không mở lại collection và không thay đổi bản nguồn.
+Sau bản kiểm tra này, chủ phần thu thập đã yêu cầu thêm một
+[đợt dự phòng có ngân sách cố định](reserve_collection.md), bắt đầu sau khi push
+nhánh riêng. Đợt đó có state/version riêng và không ghi đè bản được mô tả ở đây.
 
 ## 1. Bài toán thực sự là gì?
 
@@ -133,6 +136,15 @@ Wilson 95% half-width khoảng 4,3/5,1 điểm phần trăm cho n=513/366. Đây
 Recall đo được, không phải power cho chênh lệch hai model hay bảo đảm suy rộng
 dân số. So sánh model cần paired uncertainty trên cùng user và matched seeds.
 [Công thức NIST](https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm).
+
+Điều kiện text hiện tại: ít nhất 20 token đếm bằng khoảng trắng; `langdetect`
+nhận diện tiếng Anh với score thô >= 0,90; text khả dụng trước 01/01/2024 theo
+`text_available_after_utc` (hoặc `available_after_utc` nếu không có bound riêng).
+Review phải thuộc cohort và khung quan sát. Score detector không phải xác suất
+đúng đã hiệu chuẩn. Không yêu cầu vote positive; review negative cũng có thể vào
+tập này. Điều kiện không tự xác nhận text có aspect, có ý nghĩa hay là nhãn gold.
+577 user nghĩa là mỗi người có ít nhất một trong 1.308 review đạt điều kiện;
+639 user còn lại vẫn được giữ cho graph. Không hạ ngưỡng chỉ để tăng coverage.
 
 1.308 text train đủ cho phát triển extractor và chọn một tập gán nhãn hợp lý theo
 kế hoạch 50 development / khoảng 200 evaluation reviews. Cần nhãn người, nhóm

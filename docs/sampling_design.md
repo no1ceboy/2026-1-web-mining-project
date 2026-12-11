@@ -2,10 +2,13 @@
 
 ## Mục tiêu và phạm vi
 
-Quyết định mới nhất ngày 09/12: chủ phần thu thập yêu cầu chỉ dùng kế hoạch gốc
+Kế hoạch bàn giao ngày 09/12: chủ phần thu thập yêu cầu chỉ dùng kế hoạch gốc
 của nhóm (1.000 user, khoảng 10.000 review; ngưỡng tối thiểu 500/100/100). Luồng
 mở rộng đã dừng. Dữ liệu đã có được giữ nguyên provenance của đợt mở rộng, không
 gắn lại thành một lần chạy full_v1. Xem [trạng thái bàn giao](data_collection_status.md).
+Sau đó, chủ phần thu thập yêu cầu push nhánh riêng và crawl dự phòng. Đợt
+[reserve có ngân sách cố định](reserve_collection.md) giữ nguyên catalogue,
+cutoff và rule chọn user, có state riêng và không ghi đè bản bàn giao này.
 
 Cập nhật lịch sử 08/12: đợt lớn đã dùng [full_v2](../configs/steam_history_sampling_full_v2.json),
 nhắm 2.200 user và khoảng 20.000 review, trần 9.000 profile/18.000 HTTP attempts;

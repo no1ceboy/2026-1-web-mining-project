@@ -9,6 +9,7 @@ from pathlib import Path
 from steam_crawler import utc_now
 
 JOINT_GOALS = "minimum-users-and-retained-reviews-v1"
+RESERVE_BUDGET = "fixed-profile-budget-v1"
 
 
 def assert_collection_allowed(output):
@@ -19,12 +20,23 @@ def assert_collection_allowed(output):
 
 def joint_goals_enabled(manifest):
     policy = manifest.get("collection_completion_policy")
-    if policy and policy.get("version") != JOINT_GOALS:
+    if policy and policy.get("version") not in {JOINT_GOALS, RESERVE_BUDGET}:
         raise ValueError("Unknown collection completion policy")
-    return bool(policy)
+    return bool(policy and policy["version"] == JOINT_GOALS)
+
+
+def reserve_budget_enabled(manifest):
+    joint_goals_enabled(manifest)  # Reject unknown policies consistently.
+    return (manifest.get("collection_completion_policy") or {}).get("version") == RESERVE_BUDGET
+
+
+def retain_all_train_eligible(manifest):
+    return joint_goals_enabled(manifest) or reserve_budget_enabled(manifest)
 
 
 def register_joint_goals(state):
+    if reserve_budget_enabled(state):
+        raise ValueError("A fixed-budget reserve cannot be converted into joint volume goals")
     if joint_goals_enabled(state):
         return
     settings = state["settings"]

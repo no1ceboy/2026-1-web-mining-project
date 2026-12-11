@@ -1,7 +1,7 @@
 {
-  "version": "team-original-plan-restored-2026-12-09",
+  "version": "team-handoff-with-fixed-budget-reserve-2026-12-09",
   "reference_config": "configs/steam_history_sampling_full_v1.json",
-  "status": "closeout_and_source_verification",
+  "status": "handoff_preserved_reserve_completed_at_profile_budget",
   "user_target": 1000,
   "review_target": 10000,
   "review_target_is_soft": true,
@@ -11,5 +11,24 @@
   "expanded_controller_authorized": false,
   "new_collection_requested": false,
   "handoff": "outputs/steam_history_team_handoff_20261209",
-  "provenance": "Existing source was collected under the earlier authorized full_v2 expansion and is not a literal full_v1 crawl."
+  "provenance": "Existing source was collected under the earlier authorized full_v2 expansion and is not a literal full_v1 crawl.",
+  "reserve_config": "configs/steam_history_sampling_reserve_v1.json",
+  "reserve_output": "outputs/steam_history_reserve_v1",
+  "reserve_policy": "fixed-profile-budget-v1",
+  "additional_profile_limit": 500,
+  "additional_http_attempt_limit": 1500,
+  "stop_at_utc": "2026-12-10T11:00:00Z",
+  "submission_branch": "member1/data-collection",
+  "reserve_latest_public_snapshot": "outputs/steam_history_reserve_handoff_20261209",
+  "reserve_outcome": {
+    "additional_profiles": 500,
+    "additional_http_attempts": 846,
+    "additional_source_rows": 1771,
+    "cohort_users": 1347,
+    "retained_reviews": 9782,
+    "validation_users": 565,
+    "test_users": 406,
+    "closed_at_utc": "2026-12-09T11:26:53.031997Z",
+    "stop_reason": "profile_budget_reached"
+  }
 }
