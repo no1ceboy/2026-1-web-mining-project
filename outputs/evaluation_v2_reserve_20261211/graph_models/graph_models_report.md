@@ -28,6 +28,24 @@ alpha-zero identity. With verified scores, it selects a common alpha on validati
 NDCG@20, applies it to matched test seed runs, and reports fallback, covered-user
 comparisons, and paired user bootstrap intervals.
 
+## Interpretation and held-out ranking examples
+
+PPR leads on validation for all four reported metrics. On test, LightGCN has
+the highest mean in all four. The test gain over PPR is 0.0690 in Recall@20
+and 0.0563 in NDCG@20. Recall counts held-out games that make the top 20.
+NDCG also gives more credit to games that appear nearer the top.
+
+These two anonymized cases illustrate different outcomes. The target
+was a previously unseen game that the user later reviewed positively.
+
+| Test target | Popularity rank | PPR rank | LightGCN ranks, seeds 2026 / 2027 / 2028 |
+| --- | ---: | ---: | --- |
+| Assassin's Creed Valhalla | 84 | 56 | 9 / 9 / 8 |
+| Terraria | 1 | 1 | 21 / 21 / 31 |
+
+The examples were selected after evaluation to show contrasting ranking
+outcomes. The table above summarizes results across all 406 test users.
+
 ## Reproduce from the repository root
 
     python scripts/run_member3_benchmark.py --dataset-dir outputs/steam_history_reserve_handoff_20261209 --evaluation-manifest outputs/evaluation_v2_reserve_20261211/evaluation_manifest.json --output-dir outputs/evaluation_v2_reserve_20261211/graph_models --config configs/graph_models_reserve_benchmark.json --input-commit fe779308a993306280b5c80ce85482b087315ef6
