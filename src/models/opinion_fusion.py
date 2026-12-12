@@ -18,12 +18,18 @@ BOOTSTRAP_SEED = 20261212
 BOOTSTRAP_REPLICATES = 2000
 
 
-def load_opinions(directory: Path, split: RankingSplit) -> dict[tuple[str, str], float]:
+def load_opinions(
+    directory: Path, split: RankingSplit, *, allow_unvalidated: bool = False
+) -> dict[tuple[str, str], float]:
     """Read verified Member 4 scores for one split and keep eligible candidate pairs."""
     manifest = json.loads((directory / "opinion_handoff.json").read_text(encoding="utf-8"))
-    if (manifest["evaluation_manifest_sha256"] != split.evaluation_manifest_sha256
-            or manifest["human_validated"] is not True):
-        raise ValueError("Opinion scores require human validation and the same evaluation manifest")
+    if manifest["evaluation_manifest_sha256"] != split.evaluation_manifest_sha256:
+        raise ValueError("Opinion scores must use the same evaluation manifest")
+    human_validated = manifest["human_validated"]
+    if type(human_validated) is not bool:
+        raise ValueError("Opinion handoff must declare human_validated as true or false")
+    if not human_validated and not allow_unvalidated:
+        raise ValueError("Opinion scores require human validation by default")
     path = directory / f"opinion_scores_{split.name}.csv"
     if manifest["score_files_sha256"][path.name] != hashlib.sha256(path.read_bytes()).hexdigest():
         raise ValueError(f"Opinion score hash mismatch for {path.name}")

@@ -92,7 +92,14 @@ def main():
     parser.add_argument("--config", type=Path, required=True)
     parser.add_argument("--input-commit", required=True, help="Git commit supplying the evaluator and dataset.")
     parser.add_argument("--opinion-dir", type=Path, help="Member 4 score CSVs and verified opinion_handoff.json.")
+    parser.add_argument("--allow-unvalidated-opinions", action="store_true",
+                        help="Run an exploratory comparison with human_validated=false scores.")
     args = parser.parse_args()
+    if args.allow_unvalidated_opinions and not args.opinion_dir:
+        parser.error("--allow-unvalidated-opinions requires --opinion-dir")
+
+    opinion_handoff = read_json(args.opinion_dir / "opinion_handoff.json") if args.opinion_dir else None
+    exploratory = opinion_handoff is not None and opinion_handoff["human_validated"] is False
 
     config = read_json(args.config)
     seeds = config["lightgcn_seeds"]
@@ -121,8 +128,10 @@ def main():
         "split_manifest_sha256": digest,
         "evaluation_manifest_sha256": validation.evaluation_manifest_sha256,
         "split_contract_status": validation.split_contract_status,
-        "result_status": ("approved_team_plan" if validation.split_contract_status.startswith("approved")
-                          else "provisional_team_plan_gate_passed"),
+        "result_status": "exploratory_unvalidated_opinion" if exploratory else (
+            "approved_team_plan" if validation.split_contract_status.startswith("approved")
+            else "provisional_team_plan_gate_passed"
+        ),
         "human_verification_status": manifest.get("human_verification_status"),
         "input_commit": args.input_commit,
         "benchmark_script_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
@@ -141,10 +150,12 @@ def main():
     for name, split in splits.items():
         graph = graphs[name]
         print(f"{name}: shared Popularity and PPR", flush=True)
-        models = evaluate_models(split, graph, ("popularity", "ppr"), config, include_per_user=True)
-        opinions = load_opinions(args.opinion_dir, split) if args.opinion_dir else None
+        opinions = load_opinions(
+            args.opinion_dir, split, allow_unvalidated=args.allow_unvalidated_opinions
+        ) if args.opinion_dir else None
         if name == "validation" and opinions == {}:
             raise ValueError("At least one validation candidate pair needs an opinion score")
+        models = evaluate_models(split, graph, ("popularity", "ppr"), config, include_per_user=True)
         base, fused, alpha, grid, subset_base, subset_fused = lightgcn_runs(
             split, graph, config, seeds, opinions, alpha,
         )
@@ -160,7 +171,10 @@ def main():
         if opinions is not None:
             if grid is not None:
                 payload["opinion"] = {
-                    "status": "evaluated_with_member4_scores", "selected_alpha": alpha,
+                    "status": "exploratory_unvalidated_opinion" if exploratory else "evaluated_with_member4_scores",
+                    "human_validated": opinion_handoff["human_validated"],
+                    "source_commit": opinion_handoff.get("opinion_source_commit"),
+                    "selected_alpha": alpha,
                     "opinion_handoff_sha256": hashlib.sha256(
                         (args.opinion_dir / "opinion_handoff.json").read_bytes()
                     ).hexdigest(),
@@ -192,7 +206,8 @@ def main():
     write_json(args.output_dir / "graph_metrics.json", payload)
     write_json(args.output_dir / "graph_models_per_user.json", {
         "evaluation_manifest_sha256": payload["evaluation_manifest_sha256"],
-        "split_manifest_sha256": digest, "splits": per_user,
+        "split_manifest_sha256": digest, "result_status": payload["result_status"],
+        "opinion": payload["opinion"], "splits": per_user,
     })
     print(f"Wrote graph-model results ({payload['result_status']}).")
 
