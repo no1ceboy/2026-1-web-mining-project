@@ -1,0 +1,384 @@
+{
+  "dataset_version": "steam_history_reserve_v1",
+  "evaluation_version": "eval_steam_history_reserve_handoff_20261209_v1",
+  "split_manifest_sha256": "e209c89b0c8391953f38674414edbd6d7012a903b7fdc2985a58f6463a376d3e",
+  "evaluation_manifest_sha256": "5ff5d2f7166c2d7067e3213f813deb0b8f7ff0aa20f5f75597f619a0b1de2809",
+  "split_contract_status": "provisional_team_plan_pending_human_source_check_and_owner_signoff",
+  "result_status": "provisional_team_plan_gate_passed",
+  "human_verification_status": {
+    "source_spotcheck_file": "outputs/steam_history_reserve_handoff_20261209/source_spotcheck_template.csv",
+    "source_spotcheck_completed_rows": 0,
+    "source_spotcheck_total_rows": 20,
+    "owner_signoff": "pending"
+  },
+  "input_commit": "fe779308a993306280b5c80ce85482b087315ef6",
+  "benchmark_script_sha256": "b9628d1463538a91841cbd207f30d5baf0315f01125a407ad930615ab266dac7",
+  "command": "python scripts/run_member3_benchmark.py --dataset-dir outputs/steam_history_reserve_handoff_20261209 --evaluation-manifest outputs/evaluation_v2_reserve_20261211/evaluation_manifest.json --output-dir /kaggle/working --config configs/graph_models_reserve_benchmark.json --input-commit fe779308a993306280b5c80ce85482b087315ef6",
+  "config": {
+    "ks": [
+      10,
+      20
+    ],
+    "ppr": {
+      "restart": 0.15,
+      "tolerance": 1e-10,
+      "max_iterations": 250
+    },
+    "lightgcn": {
+      "embedding_dim": 32,
+      "layers": 2,
+      "epochs": 30,
+      "batch_size": 256,
+      "learning_rate": 0.01,
+      "regularization": 0.0001,
+      "seed": 2026
+    },
+    "lightgcn_seeds": [
+      2026,
+      2027,
+      2028
+    ]
+  },
+  "runtime_environment": {
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "torch": "2.11.0+cpu",
+    "torch_threads": 1,
+    "device": "cpu",
+    "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "logical_cpus": 4
+  },
+  "opinion": {
+    "status": "awaiting_validated_member4_scores"
+  },
+  "splits": {
+    "validation": {
+      "coverage": {
+        "warm_users": 1347,
+        "warm_items": 99,
+        "positive_edges": 6846,
+        "users_with_two_positive_games": 1347,
+        "components": 1,
+        "largest_component_users": 1347,
+        "largest_component_items": 99,
+        "largest_component_edges": 6846
+      },
+      "models": {
+        "popularity": {
+          "split": "validation",
+          "target_users": 565,
+          "positive_history_edges": 6846,
+          "warm_users": 1347,
+          "warm_items": 99,
+          "candidate_count_min": 72,
+          "candidate_count_max": 96,
+          "candidate_count_mean": 92.3522,
+          "metrics": {
+            "recall_at_10": 0.30442477876106194,
+            "ndcg_at_10": 0.15450105029995082,
+            "recall_at_20": 0.5061946902654867,
+            "ndcg_at_20": 0.20571262723799943
+          },
+          "tie_break": "score descending, then item_id ascending",
+          "runtime_seconds": {
+            "prepare": 0.002784,
+            "rank_and_evaluate": 0.044485,
+            "total": 0.047269
+          }
+        },
+        "ppr": {
+          "split": "validation",
+          "target_users": 565,
+          "positive_history_edges": 6846,
+          "warm_users": 1347,
+          "warm_items": 99,
+          "candidate_count_min": 72,
+          "candidate_count_max": 96,
+          "candidate_count_mean": 92.3522,
+          "metrics": {
+            "recall_at_10": 0.3752212389380531,
+            "ndcg_at_10": 0.19309755464279174,
+            "recall_at_20": 0.5539823008849557,
+            "ndcg_at_20": 0.23764905871628444
+          },
+          "tie_break": "score descending, then item_id ascending",
+          "runtime_seconds": {
+            "prepare": 1.9e-05,
+            "rank_and_evaluate": 115.563222,
+            "total": 115.563241
+          }
+        },
+        "lightgcn": {
+          "summary": {
+            "recall_at_10": {
+              "mean": 0.3457227138643068,
+              "sd_across_seeds": 0.009747912473072742
+            },
+            "ndcg_at_10": {
+              "mean": 0.18585960983753416,
+              "sd_across_seeds": 0.006360302438879079
+            },
+            "recall_at_20": {
+              "mean": 0.5309734513274337,
+              "sd_across_seeds": 0.013362538823488077
+            },
+            "ndcg_at_20": {
+              "mean": 0.23257858965099987,
+              "sd_across_seeds": 0.0034444197773567295
+            }
+          },
+          "runs": [
+            {
+              "split": "validation",
+              "target_users": 565,
+              "positive_history_edges": 6846,
+              "warm_users": 1347,
+              "warm_items": 99,
+              "candidate_count_min": 72,
+              "candidate_count_max": 96,
+              "candidate_count_mean": 92.3522,
+              "metrics": {
+                "recall_at_10": 0.3504424778761062,
+                "ndcg_at_10": 0.18559432308876095,
+                "recall_at_20": 0.5451327433628319,
+                "ndcg_at_20": 0.23461481532441983
+              },
+              "tie_break": "score descending, then item_id ascending",
+              "seed": 2026,
+              "training": {
+                "positive_edges_per_epoch": 6846,
+                "skipped_edges_without_unobserved_games": 0,
+                "first_epoch_mean_loss": 0.6640814772273517,
+                "last_epoch_mean_loss": 0.026050659559891304
+              },
+              "runtime_seconds": {
+                "train": 11.409591144000046,
+                "rank_and_evaluate": 0.5278838079999559
+              }
+            },
+            {
+              "split": "validation",
+              "target_users": 565,
+              "positive_history_edges": 6846,
+              "warm_users": 1347,
+              "warm_items": 99,
+              "candidate_count_min": 72,
+              "candidate_count_max": 96,
+              "candidate_count_mean": 92.3522,
+              "metrics": {
+                "recall_at_10": 0.35221238938053095,
+                "ndcg_at_10": 0.19234840490297608,
+                "recall_at_20": 0.5185840707964602,
+                "ndcg_at_20": 0.23451925466296747
+              },
+              "tie_break": "score descending, then item_id ascending",
+              "seed": 2027,
+              "training": {
+                "positive_edges_per_epoch": 6846,
+                "skipped_edges_without_unobserved_games": 0,
+                "first_epoch_mean_loss": 0.6635802937048484,
+                "last_epoch_mean_loss": 0.026382594652040778
+              },
+              "runtime_seconds": {
+                "train": 4.779063065999935,
+                "rank_and_evaluate": 0.5129248560000406
+              }
+            },
+            {
+              "split": "validation",
+              "target_users": 565,
+              "positive_history_edges": 6846,
+              "warm_users": 1347,
+              "warm_items": 99,
+              "candidate_count_min": 72,
+              "candidate_count_max": 96,
+              "candidate_count_mean": 92.3522,
+              "metrics": {
+                "recall_at_10": 0.3345132743362832,
+                "ndcg_at_10": 0.17963610152086548,
+                "recall_at_20": 0.5292035398230088,
+                "ndcg_at_20": 0.22860169896561228
+              },
+              "tie_break": "score descending, then item_id ascending",
+              "seed": 2028,
+              "training": {
+                "positive_edges_per_epoch": 6846,
+                "skipped_edges_without_unobserved_games": 0,
+                "first_epoch_mean_loss": 0.6604002302862418,
+                "last_epoch_mean_loss": 0.028396456213703358
+              },
+              "runtime_seconds": {
+                "train": 4.668659916000024,
+                "rank_and_evaluate": 0.5105812340000284
+              }
+            }
+          ]
+        }
+      }
+    },
+    "test": {
+      "coverage": {
+        "warm_users": 1347,
+        "warm_items": 100,
+        "positive_edges": 8234,
+        "users_with_two_positive_games": 1347,
+        "components": 1,
+        "largest_component_users": 1347,
+        "largest_component_items": 100,
+        "largest_component_edges": 8234
+      },
+      "models": {
+        "popularity": {
+          "split": "test",
+          "target_users": 406,
+          "positive_history_edges": 8234,
+          "warm_users": 1347,
+          "warm_items": 100,
+          "candidate_count_min": 72,
+          "candidate_count_max": 97,
+          "candidate_count_mean": 91.6872,
+          "metrics": {
+            "recall_at_10": 0.2438423645320197,
+            "ndcg_at_10": 0.11166493810244389,
+            "recall_at_20": 0.4187192118226601,
+            "ndcg_at_20": 0.15564552756971667
+          },
+          "tie_break": "score descending, then item_id ascending",
+          "runtime_seconds": {
+            "prepare": 0.00343,
+            "rank_and_evaluate": 0.032153,
+            "total": 0.035582
+          }
+        },
+        "ppr": {
+          "split": "test",
+          "target_users": 406,
+          "positive_history_edges": 8234,
+          "warm_users": 1347,
+          "warm_items": 100,
+          "candidate_count_min": 72,
+          "candidate_count_max": 97,
+          "candidate_count_mean": 91.6872,
+          "metrics": {
+            "recall_at_10": 0.2660098522167488,
+            "ndcg_at_10": 0.1261802232980694,
+            "recall_at_20": 0.47783251231527096,
+            "ndcg_at_20": 0.17948116652238003
+          },
+          "tie_break": "score descending, then item_id ascending",
+          "runtime_seconds": {
+            "prepare": 2e-05,
+            "rank_and_evaluate": 95.116865,
+            "total": 95.116885
+          }
+        },
+        "lightgcn": {
+          "summary": {
+            "recall_at_10": {
+              "mean": 0.3694581280788178,
+              "sd_across_seeds": 0.024258270447773657
+            },
+            "ndcg_at_10": {
+              "mean": 0.19145394902780033,
+              "sd_across_seeds": 0.01495195645863701
+            },
+            "recall_at_20": {
+              "mean": 0.5467980295566502,
+              "sd_across_seeds": 0.0024630541871921707
+            },
+            "ndcg_at_20": {
+              "mean": 0.23583919221034452,
+              "sd_across_seeds": 0.008275026628042439
+            }
+          },
+          "runs": [
+            {
+              "split": "test",
+              "target_users": 406,
+              "positive_history_edges": 8234,
+              "warm_users": 1347,
+              "warm_items": 100,
+              "candidate_count_min": 72,
+              "candidate_count_max": 97,
+              "candidate_count_mean": 91.6872,
+              "metrics": {
+                "recall_at_10": 0.39655172413793105,
+                "ndcg_at_10": 0.20826350007442623,
+                "recall_at_20": 0.5443349753694581,
+                "ndcg_at_20": 0.24523061260536858
+              },
+              "tie_break": "score descending, then item_id ascending",
+              "seed": 2026,
+              "training": {
+                "positive_edges_per_epoch": 8234,
+                "skipped_edges_without_unobserved_games": 0,
+                "first_epoch_mean_loss": 0.6537501242863255,
+                "last_epoch_mean_loss": 0.03514452226992035
+              },
+              "runtime_seconds": {
+                "train": 6.413563000000067,
+                "rank_and_evaluate": 0.35602828699995825
+              }
+            },
+            {
+              "split": "test",
+              "target_users": 406,
+              "positive_history_edges": 8234,
+              "warm_users": 1347,
+              "warm_items": 100,
+              "candidate_count_min": 72,
+              "candidate_count_max": 97,
+              "candidate_count_mean": 91.6872,
+              "metrics": {
+                "recall_at_10": 0.3497536945812808,
+                "ndcg_at_10": 0.17963739286248598,
+                "recall_at_20": 0.5492610837438424,
+                "ndcg_at_20": 0.2296180368588672
+              },
+              "tie_break": "score descending, then item_id ascending",
+              "seed": 2027,
+              "training": {
+                "positive_edges_per_epoch": 8234,
+                "skipped_edges_without_unobserved_games": 0,
+                "first_epoch_mean_loss": 0.6548435734926511,
+                "last_epoch_mean_loss": 0.0372266482334708
+              },
+              "runtime_seconds": {
+                "train": 6.385936050000055,
+                "rank_and_evaluate": 0.36141910099991037
+              }
+            },
+            {
+              "split": "test",
+              "target_users": 406,
+              "positive_history_edges": 8234,
+              "warm_users": 1347,
+              "warm_items": 100,
+              "candidate_count_min": 72,
+              "candidate_count_max": 97,
+              "candidate_count_mean": 91.6872,
+              "metrics": {
+                "recall_at_10": 0.3620689655172414,
+                "ndcg_at_10": 0.18646095414648878,
+                "recall_at_20": 0.5467980295566502,
+                "ndcg_at_20": 0.23266892716679782
+              },
+              "tie_break": "score descending, then item_id ascending",
+              "seed": 2028,
+              "training": {
+                "positive_edges_per_epoch": 8234,
+                "skipped_edges_without_unobserved_games": 0,
+                "first_epoch_mean_loss": 0.6510679695193328,
+                "last_epoch_mean_loss": 0.03486692998445176
+              },
+              "runtime_seconds": {
+                "train": 6.572481696999944,
+                "rank_and_evaluate": 0.3593606470000168
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}
