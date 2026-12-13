@@ -1,0 +1,310 @@
+{
+  "annotations_file": "outputs/end2end_development/assistant_development_labels.csv",
+  "annotation_rows": 102,
+  "annotators": [
+    "assistant_direct_reading"
+  ],
+  "gold_reviews": 50,
+  "pending_adjudication": [],
+  "gold_source_counts": {
+    "assistant_direct_reading": 50
+  },
+  "eval_reviews": 50,
+  "aspects": [
+    "gameplay",
+    "modes_content",
+    "story_characters",
+    "audiovisual",
+    "performance_stability",
+    "matchmaking_ranking",
+    "players_community",
+    "cheating_moderation",
+    "developer_support",
+    "value_monetization"
+  ],
+  "agreement": [],
+  "gold_criticized_aspects": {
+    "voted_up_false_reviews": 16,
+    "reviews_criticizing_aspect": {
+      "cheating_moderation": 10,
+      "matchmaking_ranking": 5,
+      "developer_support": 4,
+      "gameplay": 2,
+      "performance_stability": 1,
+      "players_community": 1
+    }
+  },
+  "extractor": {
+    "run_id": "lexicon-20261123T104349Z",
+    "model": "lexicon",
+    "model_version": "aspect_lexicon_v0",
+    "aspect_detection": {
+      "micro": {
+        "tp": 59,
+        "fp": 43,
+        "fn": 8,
+        "precision": 0.5784,
+        "recall": 0.8806,
+        "f1": 0.6982
+      },
+      "per_aspect": {
+        "gameplay": {
+          "tp": 9,
+          "fp": 2,
+          "fn": 2,
+          "precision": 0.8182,
+          "recall": 0.8182,
+          "f1": 0.8182,
+          "gold_support": 11
+        },
+        "modes_content": {
+          "tp": 8,
+          "fp": 4,
+          "fn": 1,
+          "precision": 0.6667,
+          "recall": 0.8889,
+          "f1": 0.7619,
+          "gold_support": 9
+        },
+        "story_characters": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "gold_support": 5
+        },
+        "audiovisual": {
+          "tp": 1,
+          "fp": 2,
+          "fn": 0,
+          "precision": 0.3333,
+          "recall": 1.0,
+          "f1": 0.5,
+          "gold_support": 1
+        },
+        "performance_stability": {
+          "tp": 3,
+          "fp": 6,
+          "fn": 0,
+          "precision": 0.3333,
+          "recall": 1.0,
+          "f1": 0.5,
+          "gold_support": 3
+        },
+        "matchmaking_ranking": {
+          "tp": 5,
+          "fp": 4,
+          "fn": 0,
+          "precision": 0.5556,
+          "recall": 1.0,
+          "f1": 0.7143,
+          "gold_support": 5
+        },
+        "players_community": {
+          "tp": 7,
+          "fp": 11,
+          "fn": 4,
+          "precision": 0.3889,
+          "recall": 0.6364,
+          "f1": 0.4828,
+          "gold_support": 11
+        },
+        "cheating_moderation": {
+          "tp": 12,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "gold_support": 12
+        },
+        "developer_support": {
+          "tp": 6,
+          "fp": 7,
+          "fn": 1,
+          "precision": 0.4615,
+          "recall": 0.8571,
+          "f1": 0.6,
+          "gold_support": 7
+        },
+        "value_monetization": {
+          "tp": 3,
+          "fp": 7,
+          "fn": 0,
+          "precision": 0.3,
+          "recall": 1.0,
+          "f1": 0.4615,
+          "gold_support": 3
+        }
+      },
+      "sentiment_on_matched": {
+        "matched_pairs": 59,
+        "correct": 33,
+        "accuracy": 0.5593,
+        "macro_f1": 0.3697,
+        "confusion": {
+          "positive->positive": 20,
+          "negative->mixed": 6,
+          "negative->neutral": 9,
+          "positive->negative": 1,
+          "negative->negative": 12,
+          "positive->neutral": 3,
+          "negative->positive": 3,
+          "positive->mixed": 2,
+          "neutral->neutral": 1,
+          "mixed->negative": 1,
+          "neutral->positive": 1
+        }
+      }
+    },
+    "overall_label": {
+      "tp": 23,
+      "fp": 8,
+      "fn": 12,
+      "precision": 0.7419,
+      "recall": 0.6571,
+      "f1": 0.697
+    },
+    "evidence": {
+      "matched_pairs": 59,
+      "mean_best_token_f1_vs_gold_span": 0.524,
+      "predicted_spans_exact_substring": 212,
+      "predicted_spans_scored": 212
+    },
+    "criticized_aspects_unvalidated": {
+      "voted_up_false_reviews": 16,
+      "reviews_criticizing_aspect": {
+        "cheating_moderation": 5,
+        "players_community": 4,
+        "developer_support": 3,
+        "performance_stability": 2,
+        "gameplay": 2,
+        "matchmaking_ranking": 2,
+        "audiovisual": 1,
+        "modes_content": 1,
+        "value_monetization": 1
+      }
+    },
+    "false_positive_examples": [
+      {
+        "review_id": "238229946",
+        "aspect": "players_community",
+        "evidence": "its very fun game, to the point you want to eliminate yourself and the players"
+      },
+      {
+        "review_id": "238229946",
+        "aspect": "value_monetization",
+        "evidence": "YOU ARE FREE"
+      },
+      {
+        "review_id": "238241573",
+        "aspect": "players_community",
+        "evidence": "I gained friends, Lost friends, Made connections i will cherish for the rest of my life"
+      },
+      {
+        "review_id": "238336562",
+        "aspect": "performance_stability",
+        "evidence": "now the punishments are way too severe a 4 min disconnect on a 60+ min match and they take your voice chat"
+      },
+      {
+        "review_id": "238336562",
+        "aspect": "players_community",
+        "evidence": "It used to be fun meet people in lobbies and voice chat all night"
+      },
+      {
+        "review_id": "238423549",
+        "aspect": "audiovisual",
+        "evidence": "the lack of a real system that looks at actual words used ruined this game"
+      },
+      {
+        "review_id": "238423549",
+        "aspect": "players_community",
+        "evidence": "I can say let's attack roshan and 4 players can report you for communication abuse and your score goes down"
+      },
+      {
+        "review_id": "238424243",
+        "aspect": "matchmaking_ranking",
+        "evidence": "Queue with the aforementioned information in mind indifferent to the outcome and enjoy the asylum"
+      },
+      {
+        "review_id": "238648395",
+        "aspect": "developer_support",
+        "evidence": "#VALVE @VALVE #VAC @VAC fck u fcking idiots who can't make normal anti-cheat system"
+      },
+      {
+        "review_id": "238648395",
+        "aspect": "players_community",
+        "evidence": "The VAC anti-cheat system is an absolute brain cancer—it bans clean players"
+      },
+      {
+        "review_id": "239125997",
+        "aspect": "modes_content",
+        "evidence": "Ban the bots, stop bloating the game with more empty maps, bring back Quickplay: it is the least Valve can do"
+      },
+      {
+        "review_id": "239125997",
+        "aspect": "value_monetization",
+        "evidence": "It doesn't matter if the game is old or free or whatever"
+      },
+      {
+        "review_id": "239134939",
+        "aspect": "developer_support",
+        "evidence": "Valve, this is your greatest achievement"
+      },
+      {
+        "review_id": "239134939",
+        "aspect": "matchmaking_ranking",
+        "evidence": "Stay away from casual matchmaking and stick to the private servers"
+      },
+      {
+        "review_id": "239134939",
+        "aspect": "performance_stability",
+        "evidence": "Stay away from casual matchmaking and stick to the private servers"
+      }
+    ],
+    "false_negative_examples": [
+      {
+        "review_id": "238424243",
+        "aspect": "players_community",
+        "evidence": "one or more of either team has decided to have a mental breakdown"
+      },
+      {
+        "review_id": "238579355",
+        "aspect": "players_community",
+        "evidence": "got called multple slurs"
+      },
+      {
+        "review_id": "238988809",
+        "aspect": "players_community",
+        "evidence": "I met my husband on the game"
+      },
+      {
+        "review_id": "239446775",
+        "aspect": "developer_support",
+        "evidence": "noone gives a sht from administration"
+      },
+      {
+        "review_id": "239628772",
+        "aspect": "players_community",
+        "evidence": "russians to yell at you"
+      },
+      {
+        "review_id": "240123573",
+        "aspect": "modes_content",
+        "evidence": "the multiplayer is very fun"
+      },
+      {
+        "review_id": "240314843",
+        "aspect": "gameplay",
+        "evidence": "one of the most satisfying gameplays I've ever encountered"
+      },
+      {
+        "review_id": "240340949",
+        "aspect": "gameplay",
+        "evidence": "first you must shoot Portal 1 and then shoot Portal 2"
+      }
+    ]
+  }
+}

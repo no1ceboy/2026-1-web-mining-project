@@ -1,0 +1,337 @@
+{
+  "annotations_file": "outputs/end2end_development/assistant_development_labels.csv",
+  "annotation_rows": 102,
+  "annotators": [
+    "assistant_direct_reading"
+  ],
+  "gold_reviews": 50,
+  "pending_adjudication": [],
+  "gold_source_counts": {
+    "assistant_direct_reading": 50
+  },
+  "eval_reviews": 50,
+  "aspects": [
+    "gameplay",
+    "modes_content",
+    "story_characters",
+    "audiovisual",
+    "performance_stability",
+    "matchmaking_ranking",
+    "players_community",
+    "cheating_moderation",
+    "developer_support",
+    "value_monetization"
+  ],
+  "agreement": [],
+  "gold_criticized_aspects": {
+    "voted_up_false_reviews": 16,
+    "reviews_criticizing_aspect": {
+      "cheating_moderation": 10,
+      "matchmaking_ranking": 5,
+      "developer_support": 4,
+      "gameplay": 2,
+      "performance_stability": 1,
+      "players_community": 1
+    }
+  },
+  "extractor": {
+    "run_id": "end2end_development_v1",
+    "model": "yangheng/deberta-v3-base-end2end-absa",
+    "model_version": "23e6d43431a5f96d8a7b7b9721d59bbda30cc63d",
+    "aspect_detection": {
+      "micro": {
+        "tp": 34,
+        "fp": 15,
+        "fn": 33,
+        "precision": 0.6939,
+        "recall": 0.5075,
+        "f1": 0.5862
+      },
+      "per_aspect": {
+        "gameplay": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 3,
+          "precision": 1.0,
+          "recall": 0.7273,
+          "f1": 0.8421,
+          "gold_support": 11
+        },
+        "modes_content": {
+          "tp": 5,
+          "fp": 2,
+          "fn": 4,
+          "precision": 0.7143,
+          "recall": 0.5556,
+          "f1": 0.625,
+          "gold_support": 9
+        },
+        "story_characters": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.6,
+          "f1": 0.75,
+          "gold_support": 5
+        },
+        "audiovisual": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6667,
+          "gold_support": 1
+        },
+        "performance_stability": {
+          "tp": 2,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.5,
+          "recall": 0.6667,
+          "f1": 0.5714,
+          "gold_support": 3
+        },
+        "matchmaking_ranking": {
+          "tp": 2,
+          "fp": 2,
+          "fn": 3,
+          "precision": 0.5,
+          "recall": 0.4,
+          "f1": 0.4444,
+          "gold_support": 5
+        },
+        "players_community": {
+          "tp": 1,
+          "fp": 4,
+          "fn": 10,
+          "precision": 0.2,
+          "recall": 0.0909,
+          "f1": 0.125,
+          "gold_support": 11
+        },
+        "cheating_moderation": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 4,
+          "precision": 1.0,
+          "recall": 0.6667,
+          "f1": 0.8,
+          "gold_support": 12
+        },
+        "developer_support": {
+          "tp": 3,
+          "fp": 2,
+          "fn": 4,
+          "precision": 0.6,
+          "recall": 0.4286,
+          "f1": 0.5,
+          "gold_support": 7
+        },
+        "value_monetization": {
+          "tp": 1,
+          "fp": 2,
+          "fn": 2,
+          "precision": 0.3333,
+          "recall": 0.3333,
+          "f1": 0.3333,
+          "gold_support": 3
+        }
+      },
+      "sentiment_on_matched": {
+        "matched_pairs": 34,
+        "correct": 25,
+        "accuracy": 0.7353,
+        "macro_f1": 0.4237,
+        "confusion": {
+          "positive->neutral": 4,
+          "negative->negative": 14,
+          "positive->positive": 11,
+          "negative->neutral": 4,
+          "mixed->negative": 1
+        }
+      }
+    },
+    "overall_label": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 35,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null
+    },
+    "evidence": {
+      "matched_pairs": 34,
+      "mean_best_token_f1_vs_gold_span": 0.5733,
+      "predicted_spans_exact_substring": 71,
+      "predicted_spans_scored": 71
+    },
+    "criticized_aspects_unvalidated": {
+      "voted_up_false_reviews": 16,
+      "reviews_criticizing_aspect": {
+        "cheating_moderation": 6,
+        "matchmaking_ranking": 3,
+        "players_community": 3,
+        "developer_support": 3,
+        "performance_stability": 2,
+        "gameplay": 1,
+        "modes_content": 1
+      }
+    },
+    "false_positive_examples": [
+      {
+        "review_id": "238423549",
+        "aspect": "players_community",
+        "evidence": "Sure toxicity existed then"
+      },
+      {
+        "review_id": "238424243",
+        "aspect": "matchmaking_ranking",
+        "evidence": "Queue with the aforementioned information in mind indifferent to the outcome and enjoy the asylum"
+      },
+      {
+        "review_id": "239125997",
+        "aspect": "modes_content",
+        "evidence": "Ban the bots, stop bloating the game with more empty maps, bring back Quickplay: it is the least Valve can do"
+      },
+      {
+        "review_id": "239134939",
+        "aspect": "developer_support",
+        "evidence": "Valve, this is your greatest achievement"
+      },
+      {
+        "review_id": "239134939",
+        "aspect": "performance_stability",
+        "evidence": "Stay away from casual matchmaking and stick to the private servers"
+      },
+      {
+        "review_id": "239260794",
+        "aspect": "performance_stability",
+        "evidence": "Entire server leave immediately after a roll"
+      },
+      {
+        "review_id": "239260794",
+        "aspect": "players_community",
+        "evidence": "You can keep playing with the same ol' people over and over"
+      },
+      {
+        "review_id": "239335500",
+        "aspect": "developer_support",
+        "evidence": "Let the devs reap what they’ve sown"
+      },
+      {
+        "review_id": "239335500",
+        "aspect": "players_community",
+        "evidence": "bans legit players"
+      },
+      {
+        "review_id": "239374443",
+        "aspect": "value_monetization",
+        "evidence": "I was about to repurchase back my extensive skin collection now that I play a lot"
+      },
+      {
+        "review_id": "239662439",
+        "aspect": "modes_content",
+        "evidence": "Maps"
+      },
+      {
+        "review_id": "239662439",
+        "aspect": "players_community",
+        "evidence": "At this point, the entire game is carried by the community:"
+      },
+      {
+        "review_id": "239662439",
+        "aspect": "value_monetization",
+        "evidence": "Skins"
+      },
+      {
+        "review_id": "240398043",
+        "aspect": "audiovisual",
+        "evidence": "The characters, voice lines, animations, and ridiculous moments give it a charm that modern games rarely manage to capture"
+      },
+      {
+        "review_id": "240478172",
+        "aspect": "matchmaking_ranking",
+        "evidence": "Seriously, do not solo-queue ranked or otherwise"
+      }
+    ],
+    "false_negative_examples": [
+      {
+        "review_id": "238423549",
+        "aspect": "cheating_moderation",
+        "evidence": "the lack of a real system that looks at actual words used ruined this game"
+      },
+      {
+        "review_id": "238424243",
+        "aspect": "developer_support",
+        "evidence": "the developers spend most of their time monetizing your attention rather than improving game stability"
+      },
+      {
+        "review_id": "238424243",
+        "aspect": "players_community",
+        "evidence": "one or more of either team has decided to have a mental breakdown"
+      },
+      {
+        "review_id": "238579355",
+        "aspect": "players_community",
+        "evidence": "got called multple slurs"
+      },
+      {
+        "review_id": "238826503",
+        "aspect": "performance_stability",
+        "evidence": "Game isn't buggy whatsoever"
+      },
+      {
+        "review_id": "238988809",
+        "aspect": "players_community",
+        "evidence": "I met my husband on the game"
+      },
+      {
+        "review_id": "239063630",
+        "aspect": "value_monetization",
+        "evidence": "The game is free"
+      },
+      {
+        "review_id": "239125997",
+        "aspect": "developer_support",
+        "evidence": "this game's utter neglect"
+      },
+      {
+        "review_id": "239125997",
+        "aspect": "matchmaking_ranking",
+        "evidence": "horribly unbalaced"
+      },
+      {
+        "review_id": "239260794",
+        "aspect": "matchmaking_ranking",
+        "evidence": "Casual is the reason why the game feels so miserable to play"
+      },
+      {
+        "review_id": "239446775",
+        "aspect": "cheating_moderation",
+        "evidence": "worst commend and report system ever created"
+      },
+      {
+        "review_id": "239446775",
+        "aspect": "developer_support",
+        "evidence": "noone gives a sht from administration"
+      },
+      {
+        "review_id": "239446775",
+        "aspect": "matchmaking_ranking",
+        "evidence": "smurfs and noob account buyers are 70% of this game"
+      },
+      {
+        "review_id": "239467175",
+        "aspect": "cheating_moderation",
+        "evidence": "won't ban cheaters but I keep getting vac cool downs"
+      },
+      {
+        "review_id": "239587627",
+        "aspect": "developer_support",
+        "evidence": "all the updates helping"
+      }
+    ]
+  }
+}

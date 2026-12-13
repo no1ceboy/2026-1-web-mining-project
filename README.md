@@ -4,7 +4,7 @@
 
 ## Project summary
 
-For the final presentation, open [the results dashboard](demo/index.html). The [opinion evidence summary](outputs/opinion_assembly_20261213/README.md) records available annotation drafts and the status of the combined experiment.
+For the final presentation, open [the results dashboard](demo/index.html). The [opinion evidence summary](outputs/opinion_assembly_20261213/README.md) records available annotation drafts and the status of the combined experiment. A separate [DeBERTa development run](outputs/end2end_development/README.md) explores a second opinion method; it is not yet human-validated.
 
 This project studies whether public Steam reviews can support game recommendations and whether aspect-level opinions in review text add useful evidence beyond a review's overall recommendation vote. The study combines web data collection, link analysis, recommendation, and opinion mining. Information retrieval is outside the project scope.
 
