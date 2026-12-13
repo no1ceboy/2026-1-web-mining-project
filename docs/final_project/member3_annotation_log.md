@@ -80,3 +80,9 @@ Cột nhãn liệt kê các cặp khía cạnh và cảm xúc. Một cặp có t
 | 48 | 240290355 | Team Fortress 2 | overall / positive | Có |
 | 49 | 240314843 | Portal 2 | audiovisual / positive, gameplay / positive, overall / positive, story_characters / positive |  |
 | 50 | 238336562 | Dota 2 | cheating_moderation / negative, overall / negative, players_community / positive |  |
+
+## Bản nháp AI cho worksheet A3
+
+Bản nháp bao phủ 62 review A3 và mang mã annotator AI riêng. Nhóm có thể xem hồ sơ để biết review nào đã có gợi ý và giữ lượt gán nhãn người độc lập theo phân công của Member 4.
+
+[CSV và nguồn gốc bản nháp A3](../../outputs/member3_a3_handoff_20261213/README.md)
