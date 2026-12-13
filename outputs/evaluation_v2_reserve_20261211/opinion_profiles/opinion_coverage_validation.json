@@ -1,0 +1,12 @@
+{
+  "split": "validation",
+  "cutoff_utc": "2024-01-01T00:00:00Z",
+  "target_users": 565,
+  "target_users_with_profile": 204,
+  "catalogue_items_observed": 100,
+  "items_with_profile": 99,
+  "targets_whose_item_has_profile": 565,
+  "user_item_pairs": 56500,
+  "pairs_with_score": 20196,
+  "status": "pilot coverage; extractor not yet validated against human labels"
+}

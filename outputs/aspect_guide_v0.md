@@ -1,8 +1,8 @@
-# Aspect Annotation Guide v0
+# Aspect Annotation Guide v1
 
-**Status:** draft, written by reading all 200 reviews in [steam_pilot.jsonl](steam_pilot.jsonl). Revise it after the first 50-review pass and the overlap adjudication, and record every change in the change log at the bottom. Machine-readable labels and example cue words are in [configs/aspect_lexicon_v0.json](../configs/aspect_lexicon_v0.json).
+**Status:** v1, extended for the 100-game catalogue. It applies to the development batch and to the held-out evaluation batch in [annotation_eval_v1/](annotation_eval_v1/). Record every later change in the change log at the bottom. Machine-readable labels and example cue words are in [configs/aspect_lexicon_v0.json](../configs/aspect_lexicon_v0.json). The lexicon is the extractor's cue list, not a list of what you may label: label every aspect you see, whether or not its words appear there.
 
-The pilot covers five Valve multiplayer and co-op games (Dota 2, CS2, TF2, Portal 2, Left 4 Dead 2). That is why `cheating_moderation` and `matchmaking_ranking` are separate categories. Before final annotation, check the categories on the 100-game catalogue. Single-player RPGs, survival and simulation games may need different splits.
+v0 was drafted on five Valve multiplayer games (Dota 2, CS2, TF2, Portal 2, Left 4 Dead 2), which is why `cheating_moderation` and `matchmaking_ranking` are separate categories. v1 keeps the same ten aspect codes, because the extractor, the evaluator and the O(u,i) scores depend on them. It widens their definitions for RPGs, soulslikes, roguelikes, survival and crafting, building and management, grand strategy, simulators, MMOs and VR. See [Genre coverage](#genre-coverage-v1) for where the new topics go.
 
 ## What to annotate
 
@@ -61,6 +61,49 @@ Special labels:
 | "i mostly only collect the skins" | `value_monetization` neutral | Mention with no opinion |
 | "Valve's TRUE Timeless Master Piece" | `overall` positive | No specific aspect; "Valve" alone is not `developer_support` |
 
+## Genre coverage (v1)
+
+Where topics from the wider catalogue go. The left column lists what reviewers write about; the right column is the aspect to use.
+
+| Topic | Aspect |
+| --- | --- |
+| Difficulty, challenge, "git gud", boss fights, enemy and monster design as opponents | `gameplay` |
+| Progression, levelling, loot, builds, skill trees, crafting and building systems, base building, resource gathering, survival needs (hunger, cold) | `gameplay` |
+| Grind, repetitiveness, "gets boring after a while", run variety in roguelikes | `gameplay` |
+| Controls, UI, menus, tutorial, learning curve, quality-of-life features, accessibility options | `gameplay` |
+| Simulation realism and handling (trucks, cars, physics), management depth (cities, zoos, parks, colonies, empires), AI behaviour of allies or enemies | `gameplay` |
+| VR feel and motion (Beat Saber), rhythm and timing | `gameplay` |
+| Open world, world size, "so much to explore", exploration, side quests, missions, endgame, raids, dungeons, "nothing to do after the story", game length, replay content | `modes_content` |
+| Expansions and DLC **as content** ("the DLC adds great biomes"), mods, workshop, sandbox and creative modes, single-player vs multiplayer availability, cross-play as a mode | `modes_content` |
+| Story, quests as narrative, choices and consequences, companions, lore, worldbuilding, themes ("a representation of trauma and guilt"), writing, humour, voice acting, ending | `story_characters` |
+| Graphics, art style, music, sound, and **atmosphere and tone**: immersion, horror and scariness, cosiness, beauty of the world | `audiovisual` |
+| FPS, bugs, crashes, optimization, servers, netcode, **saves** (lost or corrupted saves, missing cloud saves), **platform compatibility** (Steam Deck, Linux, controller support, low-end laptops), launchers, login failures, required accounts, DRM that breaks the game or its mods | `performance_stability` |
+| Updates, patches, early access progress, roadmaps, 1.0 release, communication, **publisher and company behaviour** ("greedy publisher", "♥♥♥♥ you Paradox"), removing features or content, customer support | `developer_support` |
+| Price, sales, value for money, DLC **pricing** ("expansions cost $200+"), microtransactions, battle passes, subscriptions, pay-to-win (paid items that give an advantage), payment and purchase problems | `value_monetization` |
+| Co-op with friends, other players, toxicity, griefing, voice chat, emergent social moments ("tricked my cousin into ringing the bell") | `players_community` |
+| PvP matchmaking, ranked, lobbies, queue times, team balance in matches | `matchmaking_ranking` |
+| Cheaters, hackers, anti-cheat, bans, reports and penalties | `cheating_moderation` |
+
+### Catalogue-wide special cases
+
+| Case | Decision |
+| --- | --- |
+| "It's a rip-off of Dark Souls", "better than Back 4 Blood", "not as good as the first game" with no aspect named | `overall` with the matching sentiment |
+| Comparison that names an aspect ("felt shorter than the first", "the world felt small") | That aspect (`modes_content` here), sentiment for the reviewed game |
+| Playtime boasts and addiction with no mechanism ("I'll do one run and 3 hours later I'm still going", "I can't stop playing") | `overall` positive. Add `joke` if it is framed as a complaint for comedic effect |
+| "Fun", "cozy", "chaotic", "a blast" with no aspect | `overall`. "Cozy" or "scary" said about the mood or world is `audiovisual` |
+| "Fun with friends", "play it with friends" | `players_community` positive |
+| Paid DLC gear that trivializes content ("paid DLC equipment was EXTREMELY powerful") | `value_monetization` negative (pay-to-win); add `gameplay` negative only if balance itself is criticized apart from payment |
+| "Can't log in because I can't pay with my bank card" | `value_monetization` negative (purchase problem) |
+| "Added DRM and broke Steam Deck compatibility and mods" | `developer_support` negative for the decision; add `performance_stability` negative for the broken compatibility. Two rows |
+| "Works on my bad laptop at low settings", "runs well on Steam Deck" | `performance_stability` positive |
+| "My only complaint is they still haven't added cloud saving" | `performance_stability` negative, even if the review is positive overall |
+| "Congrats on 1.0", "the devs keep adding free updates" | `developer_support` positive |
+| Quoted in-game lines, copypasta, spoiler-free one-liners, role-play stories with no judgment | `none`, or `overall` if a judgment is stated |
+| Personal circumstances ("my dog got hit by a car while I played") | Ignore; label only the judgment ("pretty fun" → `overall` positive) |
+| "Despite a number of glaring flaws, one of the best games I have played" | `overall` positive only; unnamed flaws are not an aspect |
+| Long essay-style reviews with headings | Label each aspect once per clear opinion; do not label headings ("Introduction", "Graphics:") on their own. Use the clause that carries the judgment as evidence |
+
 Rule of thumb: when two categories seem to fit, choose the one that names **what the reviewer wants changed or praises**, not the side effect. If you are still unsure, add `ambiguous:<other_aspect>` to notes so the adjudication can revisit it.
 
 ## Evidence span rules
@@ -74,7 +117,18 @@ Rule of thumb: when two categories seem to fit, choose the one that names **what
 
 Use comma-separated tags: `sarcasm`, `joke`, `uncertain`, `past_state`, `not_english`, `ambiguous:<aspect>`, `implicit` (aspect implied rather than named), and free text after the tags.
 
-## Procedure
+## Procedure: held-out evaluation batch (A1–A4)
+
+This batch measures extractor accuracy. Your labels are the reference answers, so independence matters more than speed.
+
+1. You receive two files: `sheets/<ID>_worksheet.csv` (your reviews, about 62) and `sheets/<ID>_labels.csv` (empty, with the label columns). Open **only your own** files; other annotators' sheets are on the same branch.
+2. For each review, add one row per aspect to your labels file: `review_id, annotator_id, aspect, sentiment, evidence, notes`. Your `annotator_id` is your sheet ID (`A1`, `A2`, `A3` or `A4`). Write `overall` rows when there is an overall judgment. If a review has no aspect and no overall judgment, write one `none` row. **Every review on your sheet needs at least one row.**
+3. Copy evidence exactly from the `text` column. Save the file as UTF-8 CSV; in Excel use *CSV UTF-8*. Keep quotes around evidence that contains commas.
+4. Do not use an LLM, the extractor, or anyone else's labels, and do not discuss reviews until everyone has submitted. Some reviews are also labelled by another person; you are not told which.
+5. Return your labels file to Member 4. Member 4 runs `python scripts/opinion_evaluate.py` to check the format and spans, and returns any rows that fail validation for you to fix.
+6. Adjudication: for each double-labelled review, the two annotators and Member 4 agree on final labels, written under `annotator_id=adjudicated`. Original labels are kept unchanged.
+
+## Procedure: development batch
 
 1. Open [annotation_batch_v0.csv](annotation_batch_v0.csv): 50 reviews, 10 per game, 16 not recommended (the worksheet does not say which). Reviews marked `overlap=yes` (15) are also labelled independently by a second teammate.
 2. Add your rows to [aspect_annotations_v0.csv](aspect_annotations_v0.csv) with columns `review_id, annotator_id, aspect, sentiment, evidence, notes`. Use a stable `annotator_id` (for example `m4`, `m2`). Open the CSV as UTF-8 and keep the quotes around evidence that contains commas.
@@ -86,3 +140,4 @@ Use comma-separated tags: `sarcasm`, `joke`, `uncertain`, `past_state`, `not_eng
 ## Change log
 
 - v0 (2026-11-23): initial 10 aspects + `overall` / `none`, drafted from the 200-review pilot. Not yet tested on a second annotator.
+- v1 (2026-12-12): extended for the 100-game catalogue after reading about 55 opinion-eligible reviews from the final snapshot that are **not** in the evaluation batch. Same ten aspect codes; added the genre coverage table, catalogue-wide special cases, and the evaluation-batch procedure. The extractor lexicon is unchanged, so this edit does not alter the O(u,i) scores.

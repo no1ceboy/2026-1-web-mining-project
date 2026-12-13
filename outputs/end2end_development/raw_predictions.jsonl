@@ -1,0 +1,217 @@
+{"review_id": "238423549", "term": " balance", "sentiment": "negative", "start": 15, "end": 23, "confidence": 0.9297158122062683, "categories": ["gameplay"], "mapping_status": "mapped"}
+{"review_id": "238423549", "term": " Rank system", "sentiment": "negative", "start": 28, "end": 40, "confidence": 0.7475534677505493, "categories": ["matchmaking_ranking"], "mapping_status": "mapped"}
+{"review_id": "238423549", "term": " communication", "sentiment": "negative", "start": 163, "end": 177, "confidence": 0.7690623998641968, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "238423549", "term": " roshan", "sentiment": "negative", "start": 201, "end": 208, "confidence": 0.7093592882156372, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "238423549", "term": " game", "sentiment": "positive", "start": 369, "end": 374, "confidence": 0.7672892212867737, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "238423549", "term": " toxicity", "sentiment": "negative", "start": 380, "end": 389, "confidence": 0.6480746269226074, "categories": ["players_community"], "mapping_status": "mapped"}
+{"review_id": "238423549", "term": " system", "sentiment": "negative", "start": 426, "end": 433, "confidence": 0.8285089731216431, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "238336562", "term": " game", "sentiment": "negative", "start": 3, "end": 8, "confidence": 0.30773794651031494, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "238336562", "term": " lobbies", "sentiment": "neutral", "start": 169, "end": 177, "confidence": 0.8535795211791992, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "238336562", "term": " report", "sentiment": "neutral", "start": 216, "end": 223, "confidence": 0.7619052529335022, "categories": ["cheating_moderation"], "mapping_status": "mapped"}
+{"review_id": "238336562", "term": " playing", "sentiment": "negative", "start": 413, "end": 421, "confidence": 0.5178782939910889, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "240478172", "term": " games", "sentiment": "neutral", "start": 25, "end": 31, "confidence": 0.6471645832061768, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "240478172", "term": " game", "sentiment": "neutral", "start": 231, "end": 236, "confidence": 0.7831180691719055, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "240478172", "term": "queue", "sentiment": "negative", "start": 261, "end": 266, "confidence": 0.5771588683128357, "categories": ["matchmaking_ranking"], "mapping_status": "mapped"}
+{"review_id": "240478172", "term": " gameplay", "sentiment": "neutral", "start": 351, "end": 360, "confidence": 0.39086511731147766, "categories": ["gameplay"], "mapping_status": "mapped"}
+{"review_id": "240478172", "term": " addiction", "sentiment": "positive", "start": 447, "end": 457, "confidence": 0.33696499466896057, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "240044447", "term": " playing", "sentiment": "neutral", "start": 4, "end": 12, "confidence": 0.6301081776618958, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "240044447", "term": "sea server", "sentiment": "negative", "start": 68, "end": 78, "confidence": 0.6285732984542847, "categories": ["performance_stability"], "mapping_status": "mapped"}
+{"review_id": "238424243", "term": " screen", "sentiment": "neutral", "start": 125, "end": 132, "confidence": 0.5921545624732971, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "238424243", "term": " arrive", "sentiment": "negative", "start": 138, "end": 145, "confidence": 0.4305526912212372, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "238424243", "term": " game stability", "sentiment": "neutral", "start": 614, "end": 629, "confidence": 0.523607075214386, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "238424243", "term": "Queue", "sentiment": "neutral", "start": 631, "end": 636, "confidence": 0.9680765867233276, "categories": ["matchmaking_ranking"], "mapping_status": "mapped"}
+{"review_id": "240343903", "term": " tutorial", "sentiment": "neutral", "start": 25, "end": 34, "confidence": 0.5657967925071716, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "240343903", "term": " game", "sentiment": "positive", "start": 150, "end": 155, "confidence": 0.811436116695404, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "239446775", "term": " administration", "sentiment": "negative", "start": 254, "end": 269, "confidence": 0.4443792402744293, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "238229946", "term": " game", "sentiment": "positive", "start": 12, "end": 17, "confidence": 0.9200342297554016, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "238229946", "term": " game", "sentiment": "positive", "start": 98, "end": 103, "confidence": 0.8957659602165222, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "239063630", "term": " therapy", "sentiment": "negative", "start": 25, "end": 33, "confidence": 0.8216744065284729, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "239063630", "term": " therapy", "sentiment": "positive", "start": 70, "end": 78, "confidence": 0.8712224364280701, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "239628772", "term": " game", "sentiment": "positive", "start": 9, "end": 14, "confidence": 0.5914930105209351, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "239662439", "term": "CS:GO", "sentiment": "positive", "start": 0, "end": 5, "confidence": 0.9535050392150879, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "239662439", "term": " CS:GO", "sentiment": "negative", "start": 110, "end": 116, "confidence": 0.6065849661827087, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "239662439", "term": " cheaters", "sentiment": "neutral", "start": 179, "end": 188, "confidence": 0.6643015146255493, "categories": ["cheating_moderation"], "mapping_status": "mapped"}
+{"review_id": "239662439", "term": " gameplay", "sentiment": "neutral", "start": 196, "end": 205, "confidence": 0.6885595917701721, "categories": ["gameplay"], "mapping_status": "mapped"}
+{"review_id": "239662439", "term": " devs", "sentiment": "negative", "start": 280, "end": 285, "confidence": 0.9716723561286926, "categories": ["developer_support"], "mapping_status": "mapped"}
+{"review_id": "239662439", "term": " community", "sentiment": "positive", "start": 362, "end": 372, "confidence": 0.7234444618225098, "categories": ["players_community"], "mapping_status": "mapped"}
+{"review_id": "239662439", "term": "Maps", "sentiment": "neutral", "start": 375, "end": 379, "confidence": 0.609343409538269, "categories": ["modes_content"], "mapping_status": "mapped"}
+{"review_id": "239662439", "term": " community", "sentiment": "positive", "start": 392, "end": 402, "confidence": 0.41967764496803284, "categories": ["players_community"], "mapping_status": "mapped"}
+{"review_id": "239662439", "term": "Skin", "sentiment": "neutral", "start": 404, "end": 408, "confidence": 0.5020573735237122, "categories": ["value_monetization"], "mapping_status": "mapped"}
+{"review_id": "239662439", "term": " community", "sentiment": "positive", "start": 422, "end": 432, "confidence": 0.41967764496803284, "categories": ["players_community"], "mapping_status": "mapped"}
+{"review_id": "239662439", "term": "cheat", "sentiment": "negative", "start": 438, "end": 443, "confidence": 0.41004204750061035, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "239662439", "term": " community", "sentiment": "neutral", "start": 459, "end": 469, "confidence": 0.8071305751800537, "categories": ["players_community"], "mapping_status": "mapped"}
+{"review_id": "239662439", "term": " Valve", "sentiment": "negative", "start": 501, "end": 507, "confidence": 0.9386866688728333, "categories": ["developer_support"], "mapping_status": "mapped"}
+{"review_id": "239662439", "term": " market", "sentiment": "negative", "start": 573, "end": 580, "confidence": 0.749811589717865, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "239662439", "term": " Valve", "sentiment": "negative", "start": 757, "end": 763, "confidence": 0.5868864059448242, "categories": ["developer_support"], "mapping_status": "mapped"}
+{"review_id": "239662439", "term": "CS:GO", "sentiment": "positive", "start": 766, "end": 771, "confidence": 0.9309900403022766, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "239662439", "term": " FACE", "sentiment": "neutral", "start": 873, "end": 878, "confidence": 0.9194215536117554, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "239662439", "term": "Valve", "sentiment": "neutral", "start": 899, "end": 904, "confidence": 0.44705715775489807, "categories": ["developer_support"], "mapping_status": "mapped"}
+{"review_id": "239662439", "term": " Dead", "sentiment": "neutral", "start": 951, "end": 956, "confidence": 0.3804118037223816, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "239662439", "term": " playing", "sentiment": "positive", "start": 1099, "end": 1107, "confidence": 0.8746448755264282, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "239662439", "term": " Valve", "sentiment": "negative", "start": 1213, "end": 1219, "confidence": 0.6194784641265869, "categories": ["developer_support"], "mapping_status": "mapped"}
+{"review_id": "239662439", "term": " CS:GO", "sentiment": "positive", "start": 1279, "end": 1285, "confidence": 0.9547848105430603, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "239478092", "term": "Counter Strike", "sentiment": "neutral", "start": 0, "end": 14, "confidence": 0.7454525828361511, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "239478092", "term": " game", "sentiment": "positive", "start": 43, "end": 48, "confidence": 0.9569417834281921, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "239478092", "term": " Counter Strike franchise", "sentiment": "positive", "start": 132, "end": 157, "confidence": 0.9576990604400635, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "239478092", "term": " CS:GO", "sentiment": "positive", "start": 375, "end": 381, "confidence": 0.9078550338745117, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "239478092", "term": " Counter Strike", "sentiment": "neutral", "start": 452, "end": 467, "confidence": 0.5288963913917542, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "239478092", "term": " game modes", "sentiment": "neutral", "start": 473, "end": 484, "confidence": 0.7388466000556946, "categories": ["modes_content"], "mapping_status": "mapped"}
+{"review_id": "239478092", "term": " custom maps", "sentiment": "neutral", "start": 488, "end": 500, "confidence": 0.6958903670310974, "categories": ["modes_content"], "mapping_status": "mapped"}
+{"review_id": "239478092", "term": " lobbies", "sentiment": "neutral", "start": 502, "end": 510, "confidence": 0.5603851079940796, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "239478092", "term": " game modes", "sentiment": "neutral", "start": 712, "end": 723, "confidence": 0.5498108863830566, "categories": ["modes_content"], "mapping_status": "mapped"}
+{"review_id": "239478092", "term": " game modes", "sentiment": "positive", "start": 770, "end": 781, "confidence": 0.6316630840301514, "categories": ["modes_content"], "mapping_status": "mapped"}
+{"review_id": "239478092", "term": " game", "sentiment": "positive", "start": 929, "end": 934, "confidence": 0.8072260022163391, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "239478092", "term": " weapons", "sentiment": "neutral", "start": 995, "end": 1003, "confidence": 0.5581713914871216, "categories": ["gameplay"], "mapping_status": "mapped"}
+{"review_id": "239478092", "term": " maps", "sentiment": "positive", "start": 1007, "end": 1012, "confidence": 0.5419188737869263, "categories": ["modes_content"], "mapping_status": "mapped"}
+{"review_id": "239478092", "term": " maps", "sentiment": "neutral", "start": 1071, "end": 1076, "confidence": 0.6515957117080688, "categories": ["modes_content"], "mapping_status": "mapped"}
+{"review_id": "239478092", "term": " features", "sentiment": "neutral", "start": 1105, "end": 1114, "confidence": 0.6298961639404297, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "239478092", "term": " weapons", "sentiment": "positive", "start": 1268, "end": 1276, "confidence": 0.6448376178741455, "categories": ["gameplay"], "mapping_status": "mapped"}
+{"review_id": "239478092", "term": " AK", "sentiment": "positive", "start": 1452, "end": 1455, "confidence": 0.5723077654838562, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "239478092", "term": " M", "sentiment": "positive", "start": 1458, "end": 1460, "confidence": 0.632891833782196, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "239478092", "term": " games", "sentiment": "positive", "start": 1570, "end": 1576, "confidence": 0.47172895073890686, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "239478092", "term": " game", "sentiment": "negative", "start": 1600, "end": 1605, "confidence": 0.5544809103012085, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "239478092", "term": " learn", "sentiment": "neutral", "start": 1673, "end": 1679, "confidence": 0.6026418209075928, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "239478092", "term": " tips", "sentiment": "positive", "start": 1683, "end": 1688, "confidence": 0.5564757585525513, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "239478092", "term": " Counter", "sentiment": "neutral", "start": 2166, "end": 2174, "confidence": 0.46412718296051025, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "239478092", "term": " Strike", "sentiment": "positive", "start": 2174, "end": 2181, "confidence": 0.5268305540084839, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "239478092", "term": " atmosphere", "sentiment": "neutral", "start": 2181, "end": 2192, "confidence": 0.3404543995857239, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "239478092", "term": " weapon skin", "sentiment": "positive", "start": 2382, "end": 2394, "confidence": 0.7451058626174927, "categories": ["gameplay", "value_monetization"], "mapping_status": "ambiguous"}
+{"review_id": "239478092", "term": " case system", "sentiment": "positive", "start": 2398, "end": 2410, "confidence": 0.4922395944595337, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "239478092", "term": " game", "sentiment": "neutral", "start": 2536, "end": 2541, "confidence": 0.5124486088752747, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "239478092", "term": " CS:GO", "sentiment": "positive", "start": 2722, "end": 2728, "confidence": 0.6734001040458679, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "239478092", "term": " Game", "sentiment": "positive", "start": 2746, "end": 2751, "confidence": 0.9447990655899048, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "239478092", "term": "Always", "sentiment": "positive", "start": 2797, "end": 2803, "confidence": 0.5336346626281738, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "239478092", "term": "%", "sentiment": "positive", "start": 2807, "end": 2808, "confidence": 0.4540388882160187, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "239478092", "term": " Glory", "sentiment": "positive", "start": 2808, "end": 2814, "confidence": 0.48076581954956055, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "239385967", "term": " updates", "sentiment": "negative", "start": 49, "end": 57, "confidence": 0.6467487812042236, "categories": ["developer_support"], "mapping_status": "mapped"}
+{"review_id": "238648395", "term": " GAME", "sentiment": "negative", "start": 9, "end": 14, "confidence": 0.8040608167648315, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "238648395", "term": " VAC anti-cheat system", "sentiment": "negative", "start": 54, "end": 76, "confidence": 0.6613654494285583, "categories": ["cheating_moderation"], "mapping_status": "mapped"}
+{"review_id": "238648395", "term": " cheating", "sentiment": "negative", "start": 162, "end": 171, "confidence": 0.7228434085845947, "categories": ["cheating_moderation"], "mapping_status": "mapped"}
+{"review_id": "238648395", "term": " game", "sentiment": "negative", "start": 186, "end": 191, "confidence": 0.767379105091095, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "238648395", "term": "VE", "sentiment": "neutral", "start": 224, "end": 226, "confidence": 0.625029444694519, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "239467175", "term": " val", "sentiment": "negative", "start": 149, "end": 153, "confidence": 0.8014929294586182, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "239335500", "term": " legit", "sentiment": "negative", "start": 55, "end": 61, "confidence": 0.49632468819618225, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "239335500", "term": " players", "sentiment": "negative", "start": 61, "end": 69, "confidence": 0.6435075998306274, "categories": ["players_community"], "mapping_status": "mapped"}
+{"review_id": "239335500", "term": " anti-cheat", "sentiment": "negative", "start": 126, "end": 137, "confidence": 0.6134211421012878, "categories": ["cheating_moderation"], "mapping_status": "mapped"}
+{"review_id": "239335500", "term": " chickens", "sentiment": "negative", "start": 213, "end": 222, "confidence": 0.6524084806442261, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "239335500", "term": " Overwatch", "sentiment": "negative", "start": 241, "end": 251, "confidence": 0.8736544251441956, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "239335500", "term": " cheaters", "sentiment": "negative", "start": 333, "end": 342, "confidence": 0.6061974763870239, "categories": ["cheating_moderation"], "mapping_status": "mapped"}
+{"review_id": "239335500", "term": " cheats", "sentiment": "negative", "start": 436, "end": 443, "confidence": 0.4712168872356415, "categories": ["cheating_moderation"], "mapping_status": "mapped"}
+{"review_id": "239335500", "term": " CHEAT", "sentiment": "neutral", "start": 540, "end": 546, "confidence": 0.7305602431297302, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "239335500", "term": " game", "sentiment": "negative", "start": 587, "end": 592, "confidence": 0.9465225338935852, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "239335500", "term": " shooter", "sentiment": "negative", "start": 639, "end": 647, "confidence": 0.5393235683441162, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "239335500", "term": " anti", "sentiment": "negative", "start": 677, "end": 682, "confidence": 0.35649338364601135, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "239335500", "term": " devs", "sentiment": "negative", "start": 834, "end": 839, "confidence": 0.7053974270820618, "categories": ["developer_support"], "mapping_status": "mapped"}
+{"review_id": "239374443", "term": " game", "sentiment": "positive", "start": 22, "end": 27, "confidence": 0.8472315073013306, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "239374443", "term": " ban", "sentiment": "negative", "start": 365, "end": 369, "confidence": 0.4633815288543701, "categories": ["cheating_moderation"], "mapping_status": "mapped"}
+{"review_id": "239374443", "term": " skin", "sentiment": "positive", "start": 565, "end": 570, "confidence": 0.6970306634902954, "categories": ["value_monetization"], "mapping_status": "mapped"}
+{"review_id": "239374443", "term": " cheat", "sentiment": "negative", "start": 764, "end": 770, "confidence": 0.6699995994567871, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "239374443", "term": " Overwatch", "sentiment": "negative", "start": 964, "end": 974, "confidence": 0.8198279142379761, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "239883060", "term": " quality", "sentiment": "negative", "start": 28, "end": 36, "confidence": 0.9301979541778564, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "239883060", "term": " in", "sentiment": "neutral", "start": 36, "end": 39, "confidence": 0.5817038416862488, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "239883060", "term": " game", "sentiment": "positive", "start": 147, "end": 152, "confidence": 0.46327728033065796, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "239883060", "term": " Women", "sentiment": "negative", "start": 392, "end": 398, "confidence": 0.8255165815353394, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "238241573", "term": " steam", "sentiment": "neutral", "start": 22, "end": 28, "confidence": 0.9333803057670593, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "238241573", "term": " account", "sentiment": "neutral", "start": 28, "end": 36, "confidence": 0.5982080698013306, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "238241573", "term": " TF2", "sentiment": "neutral", "start": 70, "end": 74, "confidence": 0.6765663623809814, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "238241573", "term": " steam", "sentiment": "neutral", "start": 108, "end": 114, "confidence": 0.5040580034255981, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "238241573", "term": " game", "sentiment": "positive", "start": 128, "end": 133, "confidence": 0.5102459192276001, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "238241573", "term": " TF2", "sentiment": "positive", "start": 270, "end": 274, "confidence": 0.7630724906921387, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "240398043", "term": " games", "sentiment": "neutral", "start": 20, "end": 26, "confidence": 0.7605770230293274, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "240398043", "term": "Team Fortress 2", "sentiment": "positive", "start": 32, "end": 47, "confidence": 0.9806797504425049, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "240398043", "term": " Soldier", "sentiment": "neutral", "start": 173, "end": 181, "confidence": 0.5243052840232849, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "240398043", "term": " Spy", "sentiment": "neutral", "start": 203, "end": 207, "confidence": 0.512574315071106, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "240398043", "term": " Sniper", "sentiment": "neutral", "start": 250, "end": 257, "confidence": 0.4357230067253113, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "240398043", "term": " gameplay", "sentiment": "positive", "start": 299, "end": 308, "confidence": 0.5541196465492249, "categories": ["gameplay"], "mapping_status": "mapped"}
+{"review_id": "240398043", "term": " personality", "sentiment": "positive", "start": 317, "end": 329, "confidence": 0.7510762810707092, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "240398043", "term": " characters", "sentiment": "neutral", "start": 334, "end": 345, "confidence": 0.8452813029289246, "categories": ["story_characters"], "mapping_status": "mapped"}
+{"review_id": "240398043", "term": " voice lines", "sentiment": "neutral", "start": 346, "end": 358, "confidence": 0.8722346425056458, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "240398043", "term": " animations", "sentiment": "neutral", "start": 359, "end": 370, "confidence": 0.8024539947509766, "categories": ["audiovisual"], "mapping_status": "mapped"}
+{"review_id": "240398043", "term": " class system", "sentiment": "positive", "start": 458, "end": 471, "confidence": 0.7464859485626221, "categories": ["gameplay"], "mapping_status": "mapped"}
+{"review_id": "240398043", "term": " game", "sentiment": "negative", "start": 577, "end": 582, "confidence": 0.7943108677864075, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "240398043", "term": " teammates", "sentiment": "negative", "start": 643, "end": 653, "confidence": 0.845971941947937, "categories": ["players_community"], "mapping_status": "mapped"}
+{"review_id": "240398043", "term": " fun", "sentiment": "positive", "start": 695, "end": 699, "confidence": 0.6728305220603943, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "240398043", "term": "TF", "sentiment": "neutral", "start": 726, "end": 728, "confidence": 0.41345250606536865, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "240398043", "term": " moments", "sentiment": "positive", "start": 783, "end": 791, "confidence": 0.4836181402206421, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "240398043", "term": " chaos", "sentiment": "positive", "start": 802, "end": 808, "confidence": 0.46882832050323486, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "240398043", "term": " fun", "sentiment": "positive", "start": 869, "end": 873, "confidence": 0.5229653120040894, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "240398043", "term": " backs", "sentiment": "positive", "start": 915, "end": 921, "confidence": 0.7211998701095581, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "239125997", "term": " bots", "sentiment": "negative", "start": 10, "end": 15, "confidence": 0.8059703707695007, "categories": ["cheating_moderation"], "mapping_status": "mapped"}
+{"review_id": "239125997", "term": " bots", "sentiment": "negative", "start": 111, "end": 116, "confidence": 0.678970456123352, "categories": ["cheating_moderation"], "mapping_status": "mapped"}
+{"review_id": "239125997", "term": " game", "sentiment": "neutral", "start": 294, "end": 299, "confidence": 0.4391571283340454, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "239125997", "term": " TF2", "sentiment": "positive", "start": 525, "end": 529, "confidence": 0.8302153944969177, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "239125997", "term": " bots", "sentiment": "negative", "start": 646, "end": 651, "confidence": 0.42332199215888977, "categories": ["cheating_moderation"], "mapping_status": "mapped"}
+{"review_id": "239125997", "term": " maps", "sentiment": "negative", "start": 691, "end": 696, "confidence": 0.4805951714515686, "categories": ["modes_content"], "mapping_status": "mapped"}
+{"review_id": "239125997", "term": " Quick", "sentiment": "neutral", "start": 708, "end": 714, "confidence": 0.5079180002212524, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "239244807", "term": " game", "sentiment": "positive", "start": 9, "end": 14, "confidence": 0.8190397024154663, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "239244807", "term": " developers", "sentiment": "negative", "start": 66, "end": 77, "confidence": 0.5947432518005371, "categories": ["developer_support"], "mapping_status": "mapped"}
+{"review_id": "239134939", "term": " private servers", "sentiment": "neutral", "start": 50, "end": 66, "confidence": 0.5772601366043091, "categories": ["performance_stability"], "mapping_status": "mapped"}
+{"review_id": "239134939", "term": " bots", "sentiment": "negative", "start": 71, "end": 76, "confidence": 0.8967837691307068, "categories": ["cheating_moderation"], "mapping_status": "mapped"}
+{"review_id": "239134939", "term": "Valve", "sentiment": "positive", "start": 102, "end": 107, "confidence": 0.9635220766067505, "categories": ["developer_support"], "mapping_status": "mapped"}
+{"review_id": "238271193", "term": " game", "sentiment": "positive", "start": 64, "end": 69, "confidence": 0.7531781196594238, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "238271193", "term": " fun", "sentiment": "neutral", "start": 308, "end": 312, "confidence": 0.6216703057289124, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "239260794", "term": " game", "sentiment": "negative", "start": 49, "end": 54, "confidence": 0.7838179469108582, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "239260794", "term": " server", "sentiment": "negative", "start": 89, "end": 96, "confidence": 0.9602745771408081, "categories": ["performance_stability"], "mapping_status": "mapped"}
+{"review_id": "239260794", "term": " server", "sentiment": "positive", "start": 251, "end": 258, "confidence": 0.5837192535400391, "categories": ["performance_stability"], "mapping_status": "mapped"}
+{"review_id": "239260794", "term": " people", "sentiment": "negative", "start": 325, "end": 332, "confidence": 0.4149450659751892, "categories": ["players_community"], "mapping_status": "mapped"}
+{"review_id": "239260794", "term": " party system", "sentiment": "positive", "start": 351, "end": 364, "confidence": 0.6176279783248901, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "239178377", "term": " bots", "sentiment": "negative", "start": 3, "end": 8, "confidence": 0.8150933384895325, "categories": ["cheating_moderation"], "mapping_status": "mapped"}
+{"review_id": "239178377", "term": " queues", "sentiment": "negative", "start": 50, "end": 57, "confidence": 0.7414910197257996, "categories": ["matchmaking_ranking"], "mapping_status": "mapped"}
+{"review_id": "240290355", "term": " game", "sentiment": "neutral", "start": 17, "end": 22, "confidence": 0.9516685605049133, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "240290355", "term": " game", "sentiment": "neutral", "start": 74, "end": 79, "confidence": 0.9536374807357788, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "238354247", "term": " potato", "sentiment": "positive", "start": 42, "end": 49, "confidence": 0.500679612159729, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "238354247", "term": "Gameplay", "sentiment": "positive", "start": 54, "end": 62, "confidence": 0.9253958463668823, "categories": ["gameplay"], "mapping_status": "mapped"}
+{"review_id": "238354247", "term": "Potato", "sentiment": "positive", "start": 70, "end": 76, "confidence": 0.9015129804611206, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "238354247", "term": " ending", "sentiment": "positive", "start": 109, "end": 116, "confidence": 0.8244401812553406, "categories": ["story_characters"], "mapping_status": "mapped"}
+{"review_id": "240123573", "term": " price", "sentiment": "positive", "start": 32, "end": 38, "confidence": 0.5902689099311829, "categories": ["value_monetization"], "mapping_status": "mapped"}
+{"review_id": "240123573", "term": " play", "sentiment": "positive", "start": 70, "end": 75, "confidence": 0.5012803077697754, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "240123573", "term": " multiplayer", "sentiment": "positive", "start": 145, "end": 157, "confidence": 0.821816623210907, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "239944755", "term": " game", "sentiment": "positive", "start": 24, "end": 29, "confidence": 0.9042503237724304, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "238306064", "term": " game", "sentiment": "positive", "start": 5, "end": 10, "confidence": 0.923570990562439, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "238306064", "term": " played", "sentiment": "positive", "start": 107, "end": 114, "confidence": 0.5227969288825989, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "239162121", "term": " Portal 2", "sentiment": "neutral", "start": 39, "end": 48, "confidence": 0.539293110370636, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "239162121", "term": " brilliant", "sentiment": "positive", "start": 74, "end": 84, "confidence": 0.6387667059898376, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "239162121", "term": " coop mode", "sentiment": "positive", "start": 98, "end": 108, "confidence": 0.6289993524551392, "categories": ["modes_content"], "mapping_status": "mapped"}
+{"review_id": "239162121", "term": " story", "sentiment": "neutral", "start": 149, "end": 155, "confidence": 0.8692652583122253, "categories": ["story_characters"], "mapping_status": "mapped"}
+{"review_id": "239162121", "term": " characters", "sentiment": "neutral", "start": 166, "end": 177, "confidence": 0.8163425326347351, "categories": ["story_characters"], "mapping_status": "mapped"}
+{"review_id": "239162121", "term": " gameplay", "sentiment": "neutral", "start": 189, "end": 198, "confidence": 0.7227940559387207, "categories": ["gameplay"], "mapping_status": "mapped"}
+{"review_id": "239162121", "term": " puzzles", "sentiment": "neutral", "start": 210, "end": 218, "confidence": 0.7889933586120605, "categories": ["gameplay"], "mapping_status": "mapped"}
+{"review_id": "239162121", "term": " Portal 2", "sentiment": "neutral", "start": 267, "end": 276, "confidence": 0.8251569271087646, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "240596337", "term": " game", "sentiment": "negative", "start": 62, "end": 67, "confidence": 0.8654582500457764, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "240422325", "term": " game", "sentiment": "positive", "start": 16, "end": 21, "confidence": 0.9623988270759583, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "240422325", "term": " game", "sentiment": "positive", "start": 80, "end": 85, "confidence": 0.9605439305305481, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "240340949", "term": " dual portal", "sentiment": "positive", "start": 14, "end": 26, "confidence": 0.5689305067062378, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "240314843", "term": "s", "sentiment": "neutral", "start": 63, "end": 64, "confidence": 0.5171610116958618, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "240314843", "term": " setting", "sentiment": "neutral", "start": 130, "end": 138, "confidence": 0.5435748100280762, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "240314843", "term": ",", "sentiment": "neutral", "start": 138, "end": 139, "confidence": 0.8189182281494141, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "240314843", "term": " nice", "sentiment": "neutral", "start": 139, "end": 144, "confidence": 0.49727338552474976, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "240314843", "term": " music", "sentiment": "neutral", "start": 144, "end": 150, "confidence": 0.7786865234375, "categories": ["audiovisual"], "mapping_status": "mapped"}
+{"review_id": "240314843", "term": ",", "sentiment": "neutral", "start": 150, "end": 151, "confidence": 0.8198861479759216, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "240314843", "term": "omenal", "sentiment": "neutral", "start": 155, "end": 161, "confidence": 0.37330102920532227, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "238988809", "term": " game", "sentiment": "positive", "start": 39, "end": 44, "confidence": 0.9552356004714966, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "238988809", "term": " dating", "sentiment": "neutral", "start": 108, "end": 115, "confidence": 0.5057992935180664, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "238988809", "term": "Dope game", "sentiment": "positive", "start": 122, "end": 131, "confidence": 0.6055445671081543, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "238988809", "term": " Furry Mongoose", "sentiment": "negative", "start": 165, "end": 180, "confidence": 0.8516941070556641, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "239288085", "term": " servers", "sentiment": "negative", "start": 63, "end": 71, "confidence": 0.7641618251800537, "categories": ["performance_stability"], "mapping_status": "mapped"}
+{"review_id": "240328672", "term": " workshop support", "sentiment": "positive", "start": 42, "end": 59, "confidence": 0.628831684589386, "categories": ["developer_support", "modes_content"], "mapping_status": "ambiguous"}
+{"review_id": "239792396", "term": " zombie", "sentiment": "positive", "start": 3, "end": 10, "confidence": 0.5939068794250488, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "239792396", "term": " L4D", "sentiment": "positive", "start": 44, "end": 48, "confidence": 0.4754875600337982, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "239792396", "term": " levels", "sentiment": "positive", "start": 49, "end": 56, "confidence": 0.5080772042274475, "categories": ["modes_content"], "mapping_status": "mapped"}
+{"review_id": "238826503", "term": " maps", "sentiment": "positive", "start": 20, "end": 25, "confidence": 0.6239134669303894, "categories": ["modes_content"], "mapping_status": "mapped"}
+{"review_id": "238826503", "term": "Single", "sentiment": "positive", "start": 27, "end": 33, "confidence": 0.3879023790359497, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "238826503", "term": " Multiplayer", "sentiment": "positive", "start": 43, "end": 55, "confidence": 0.5062179565429688, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "238826503", "term": "Game", "sentiment": "positive", "start": 82, "end": 86, "confidence": 0.8295474052429199, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "238826503", "term": "5", "sentiment": "positive", "start": 113, "end": 114, "confidence": 0.48110851645469666, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "239587627", "term": " xbox", "sentiment": "neutral", "start": 70, "end": 75, "confidence": 0.8230543732643127, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "239941567", "term": " game", "sentiment": "positive", "start": 149, "end": 154, "confidence": 0.36931806802749634, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "239941567", "term": " games", "sentiment": "neutral", "start": 357, "end": 363, "confidence": 0.40416231751441956, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "240556980", "term": " game", "sentiment": "positive", "start": 11, "end": 16, "confidence": 0.9387547373771667, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "240556980", "term": " game", "sentiment": "positive", "start": 44, "end": 49, "confidence": 0.9137288928031921, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "240556980", "term": " safe", "sentiment": "neutral", "start": 324, "end": 329, "confidence": 0.7162349224090576, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "240556980", "term": "room", "sentiment": "neutral", "start": 329, "end": 333, "confidence": 0.49827468395233154, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "240556980", "term": " game", "sentiment": "positive", "start": 435, "end": 440, "confidence": 0.8974438905715942, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "240514361", "term": " play", "sentiment": "positive", "start": 14, "end": 19, "confidence": 0.6185765266418457, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "240514361", "term": " mods", "sentiment": "positive", "start": 71, "end": 76, "confidence": 0.9457497000694275, "categories": ["modes_content"], "mapping_status": "mapped"}
+{"review_id": "240514361", "term": " game", "sentiment": "neutral", "start": 90, "end": 95, "confidence": 0.6881009340286255, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "240514361", "term": " nostalgia", "sentiment": "positive", "start": 104, "end": 114, "confidence": 0.7087518572807312, "categories": [], "mapping_status": "unmapped"}
+{"review_id": "240511464", "term": " pace", "sentiment": "positive", "start": 37, "end": 42, "confidence": 0.5123718976974487, "categories": ["gameplay"], "mapping_status": "mapped"}

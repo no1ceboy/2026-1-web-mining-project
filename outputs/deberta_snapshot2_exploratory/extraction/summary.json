@@ -1,0 +1,16 @@
+{
+  "model": "yangheng/deberta-v3-base-end2end-absa",
+  "model_revision": "23e6d43431a5f96d8a7b7b9721d59bbda30cc63d",
+  "reviews": 1847,
+  "chunks": 14305,
+  "raw_terms": 11328,
+  "mapped_terms": 2318,
+  "unmapped_terms": 8982,
+  "ambiguous_terms": 28,
+  "elapsed_seconds": 2804.25,
+  "device": "-1",
+  "torch": "2.11.0+cpu",
+  "input_sha256": "0fe36cb8216da7119a64638f29817753fb506062f829bb5511af4aea9feb721c",
+  "review_ids_sha256": null,
+  "note": "Term mapping via existing cues; not human-validated."
+}

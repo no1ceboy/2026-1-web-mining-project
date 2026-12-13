@@ -1,0 +1,172 @@
+{
+  "batch": "eval_batch_v1",
+  "purpose": "held-out evaluation of aspect extraction; never used to tune rules, lexicon or model choice",
+  "seed": "member4-eval-v1",
+  "inputs": {
+    "reviews": {
+      "path": "outputs/steam_history_reserve_handoff_20261209/opinion_refit_candidates.jsonl",
+      "sha256": "0fe36cb8216da7119a64638f29817753fb506062f829bb5511af4aea9feb721c"
+    },
+    "extraction_for_stratification": {
+      "path": "outputs/evaluation_v2_reserve_20261211/opinion_extraction_refit.jsonl",
+      "sha256": "311f3b9bec7fc506dd0b65d68b4522b5dc9fb015158e5c7d81e375ed368fe89e"
+    },
+    "development_batch_excluded": {
+      "path": "outputs/annotation_batch_v0.csv",
+      "overlap_with_pool": 0
+    }
+  },
+  "pool_reviews": 1847,
+  "selected_reviews": 200,
+  "design": {
+    "strata": "voted_up x length band (whitespace tokens) x lexicon detected any non-overall aspect",
+    "length_bands": {
+      "short_20_44": 44,
+      "medium_45_149": 149,
+      "long_150_plus": 1000000000
+    },
+    "negatives_fixed": 60,
+    "positives_fixed": 140,
+    "within_vote_allocation": "proportional to pool, largest remainder",
+    "ordering": "sha256(seed:review_id)",
+    "per_game_cap": 4,
+    "design_weight": "pool stratum size / sampled stratum size; use for population-level estimates",
+    "note": "negatives are oversampled (pool share vs sample share below); unweighted proportions are not population estimates"
+  },
+  "vote_share": {
+    "pool_negative": 0.0991,
+    "sample_negative": 0.3
+  },
+  "strata": [
+    {
+      "vote": "negative",
+      "length_band": "long_150_plus",
+      "lexicon": "detected",
+      "pool": 34,
+      "sampled": 11
+    },
+    {
+      "vote": "negative",
+      "length_band": "long_150_plus",
+      "lexicon": "not_detected",
+      "pool": 1,
+      "sampled": 0
+    },
+    {
+      "vote": "negative",
+      "length_band": "medium_45_149",
+      "lexicon": "detected",
+      "pool": 53,
+      "sampled": 18
+    },
+    {
+      "vote": "negative",
+      "length_band": "medium_45_149",
+      "lexicon": "not_detected",
+      "pool": 15,
+      "sampled": 5
+    },
+    {
+      "vote": "negative",
+      "length_band": "short_20_44",
+      "lexicon": "detected",
+      "pool": 49,
+      "sampled": 16
+    },
+    {
+      "vote": "negative",
+      "length_band": "short_20_44",
+      "lexicon": "not_detected",
+      "pool": 31,
+      "sampled": 10
+    },
+    {
+      "vote": "positive",
+      "length_band": "long_150_plus",
+      "lexicon": "detected",
+      "pool": 230,
+      "sampled": 19
+    },
+    {
+      "vote": "positive",
+      "length_band": "long_150_plus",
+      "lexicon": "not_detected",
+      "pool": 13,
+      "sampled": 1
+    },
+    {
+      "vote": "positive",
+      "length_band": "medium_45_149",
+      "lexicon": "detected",
+      "pool": 486,
+      "sampled": 41
+    },
+    {
+      "vote": "positive",
+      "length_band": "medium_45_149",
+      "lexicon": "not_detected",
+      "pool": 95,
+      "sampled": 8
+    },
+    {
+      "vote": "positive",
+      "length_band": "short_20_44",
+      "lexicon": "detected",
+      "pool": 473,
+      "sampled": 40
+    },
+    {
+      "vote": "positive",
+      "length_band": "short_20_44",
+      "lexicon": "not_detected",
+      "pool": 367,
+      "sampled": 31
+    }
+  ],
+  "games": {
+    "pool": 100,
+    "sampled": 82,
+    "max_per_game": 4
+  },
+  "annotation": {
+    "annotators": [
+      "A1",
+      "A2",
+      "A3",
+      "A4"
+    ],
+    "per_annotator": {
+      "A1": {
+        "reviews": 62,
+        "primary": 50,
+        "second": 12
+      },
+      "A2": {
+        "reviews": 62,
+        "primary": 50,
+        "second": 12
+      },
+      "A3": {
+        "reviews": 62,
+        "primary": 50,
+        "second": 12
+      },
+      "A4": {
+        "reviews": 62,
+        "primary": 50,
+        "second": 12
+      }
+    },
+    "double_labelled_reviews": 48,
+    "pairs": {
+      "A1-A2": 8,
+      "A1-A3": 8,
+      "A1-A4": 8,
+      "A2-A3": 8,
+      "A2-A4": 8,
+      "A3-A4": 8
+    },
+    "blinding": "sheets omit voted_up, strata, weights, extractor output and which reviews are double-labelled",
+    "adjudication": "after independent labelling, agreed labels for double-labelled reviews use annotator_id=adjudicated"
+  }
+}

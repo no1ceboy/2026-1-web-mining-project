@@ -1,0 +1,12 @@
+{
+  "evaluation_manifest_sha256": "5ff5d2f7166c2d7067e3213f813deb0b8f7ff0aa20f5f75597f619a0b1de2809",
+  "human_validated": false,
+  "status": "exploratory_unvalidated_deberta",
+  "opinion_source_commit": "751ae0f38ccc1ae94755882e27ebe546a23cb72c",
+  "model": "yangheng/deberta-v3-base-end2end-absa",
+  "category_mapping": "fixed exact project cue within detected aspect term; unmatched and ambiguous terms excluded",
+  "score_files_sha256": {
+    "opinion_scores_validation.csv": "d58ff80a4273891ad8b49e35ea03bc203d4d6d301cb145d6c3bb2f3856b929dc",
+    "opinion_scores_test.csv": "79a2551ae67993daf22eca9f98394e45bb4c7fbbf08e36368473485a473065ae"
+  }
+}

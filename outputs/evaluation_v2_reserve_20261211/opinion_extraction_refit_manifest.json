@@ -1,0 +1,20 @@
+{
+  "run_id": "lexicon-20261212T031901Z",
+  "input": "outputs/steam_history_reserve_handoff_20261209/opinion_refit_candidates.jsonl",
+  "review_id_filter": null,
+  "output": "outputs/evaluation_v2_reserve_20261211/opinion_extraction_refit.jsonl",
+  "config": {
+    "backend": "lexicon",
+    "lexicon": "aspect_lexicon_v0",
+    "include_overall": true,
+    "segmentation": "clauses split on . ! ? ; newline, 'but', 'however'"
+  },
+  "reviews": 1847,
+  "records": 6961,
+  "reviews_with_any_record": 1653,
+  "inference_seconds": 2.766,
+  "reviews_per_second": 667.86,
+  "hardware": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "python": "3.14.4",
+  "validation_status": "unvalidated until compared with human labels by opinion_evaluate.py"
+}
