@@ -19,3 +19,9 @@ python scripts/opinion_end2end.py --output-dir outputs/end2end_development --max
 The script uses `outputs/annotation_batch_v0.csv` to select reviews from `outputs/steam_pilot.jsonl`. Output contains raw predictions, single-category mapped predictions, and a summary with counts, model revision when available, input hashes, device, and elapsed time. Inspect unmapped and ambiguous terms before considering a broader run. Do not create an opinion-feature or ranking claim without checking historical cutoffs and obtaining appropriate independent reference labels.
 
 Model source: <https://huggingface.co/yangheng/deberta-v3-base-end2end-absa>.
+
+## Snapshot 2 exploratory ranking run
+
+`kaggle/deberta_full.py` pins the project implementation commit and submits a single GPU extraction for the test-cutoff text. The script checks that all validation-cutoff review IDs and text are present unchanged in that input, filters the resulting predictions to validation IDs, and builds the two opinion profiles separately through the existing cutoff and target-exclusion rules. It then runs the existing matched-seed evaluation, choosing the opinion weight on validation only. Scores are marked `human_validated: false` and require the runner's explicit exploratory flag. Model and mapping choices follow a development experiment and earlier test results were already viewed; any new test comparison is exploratory.
+
+The category mapping remains the fixed development version. The first full run does not establish a better mapping, a validated extractor, or a causal opinion benefit. Preserve its category coverage and uncertainty alongside all ranking metrics.
