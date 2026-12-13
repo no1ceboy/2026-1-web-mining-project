@@ -1,0 +1,524 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist{nosep,leftmargin=1.5em}
+\emergencystretch=2em
+\hypersetup{pdftitle={Review-Aware Game Recommendation: Final Report},pdfauthor={Group 9}}
+
+\begin{document}
+\begin{center}
+{\Large\bfseries Review-Aware Game Recommendation from Steam Reviews\par}
+\vspace{5pt}
+{\large Web Mining Final Report\par}
+\vspace{8pt}
+Nguyễn Ngọc Minh (20235533) \quad Nguyễn Tất Thanh (20235560)\\
+Vũ Trần An Khánh (20235514) \quad Đặng Thịnh Tường Minh (20235528)\\[6pt]
+Group 9 \quad | \quad 13 December 2026
+\end{center}
+
+\begin{abstract}
+We investigate whether public Steam reviews can support game recommendation and
+whether aspect-level opinions add evidence to a graph recommender. We collected
+review histories in a fixed 100-game catalogue and selected 1,347 users with at
+least three positive training games, yielding 9,782 cohort reviews. A chronological
+protocol evaluates Popularity, Personalized PageRank (PPR), and LightGCN on the
+same unseen, warm-game candidates. On 406 eligible test users, Recall@20 is 0.4187
+for Popularity, 0.4778 for PPR, and $0.5468\pm0.0025$ for LightGCN across three
+seeds. An exploratory lexicon-opinion fusion produces the same Recall@20 and changes
+mean NDCG@20 from 0.2358 to 0.2376; its paired user-bootstrap interval includes
+zero. The dataset and saved results were reviewed using source checks, integrity
+audits and the shared evaluation protocol. The selected reviewer cohort is
+conditional and does not represent all Steam users; the scope of the aspect-label
+reference also limits conclusions about extractor accuracy.
+\end{abstract}
+
+\section{Introduction and research questions}
+Players choosing a game face a large catalogue and a mixture of short votes and
+longer, sometimes conflicting reviews. A popular game may appeal to many people
+without matching a particular player's interests: one player may care about
+gameplay or story, while another may be more sensitive to performance or price.
+This motivates studying whether signals already present in public reviews can
+support more personalized ranking and provide interpretable evidence for the
+recommendation. In this course project, we use a bounded 100-game catalogue so
+that data collection, graph construction and chronological evaluation can be
+examined together.
+
+Steam reviews contain both an overall recommendation vote and free text. The vote
+provides an observed interaction, while text may explain which game properties a
+reviewer praises or criticizes. The two signals are not interchangeable: a positive
+overall vote can coexist with a negative opinion about performance, pricing, or
+another aspect. It is therefore an empirical question whether aspect opinions
+provide useful evidence beyond a graph built from positive interactions. We study
+three questions:
+\begin{enumerate}
+\item How do Popularity, PPR, and LightGCN rank a later positive review under the
+same chronological protocol?
+\item What aspects and sentiments appear in reviews, and can an extractor identify
+them reliably?
+\item Does adding available aspect-opinion evidence improve LightGCN ranking?
+\end{enumerate}
+We address these questions using a fixed 100-game catalogue, historical review
+data and a shared evaluation protocol. The recommendation task concerns existing
+users and games with observed histories; its outcome is a later positive review.
+
+\section{Data collection and preparation}
+\subsection{Source and sampling}
+We use public Steam reviews from a fixed catalogue of 100 games. Steam's public
+review interface supplies recommendation votes and review metadata~\cite{steam}.
+Historical positive English seed reviews before the validation cutoff identify
+candidate reviewers. The collector prioritizes candidates with seed evidence in
+more distinct training games and uses a deterministic hash for tie ordering. It
+then reads accessible public review histories within a ten-page profile cap.
+
+The selected cohort requires a complete observed accessible profile listing, an
+observed eligible seed, and at least three distinct positive catalogue games in
+training. No user needs a future target to enter the cohort. This design provides
+multi-game histories but selects a conditional active-reviewer population; it does
+not estimate the review behavior of all Steam users. Public visibility, seed
+language and vote, catalogue selection and page limits introduce selection bias.
+
+The original per-game quota provided broad coverage but very little reviewer
+overlap, a weak basis for collaborative graph learning. Sampling histories makes
+multiple observed user--game links possible. The fixed 100-game catalogue balances
+breadth with a manageable candidate frame and collection budget; 100 is a project
+choice, not a proven optimum. Training-period seeds and a deterministic order make
+selection repeatable without requiring a future target. Three positive training
+games give each selected user several graph neighbors; three is a pragmatic minimum,
+not a statistically derived optimum. It improves usable history at the cost of
+excluding less-active reviewers. It does not change the platform-wide distribution.
+
+Collection attempted 4,133 profiles: 3,960 complete observed listings, 121
+page-limited and 52 unavailable. It logged 8,436 acquisition HTTP attempts and
+collected 17,070 in-catalogue source rows. This snapshot retains an earlier
+expanded-acquisition lineage; the actual profile and request totals exceed the
+original 4,000-profile and 6,000-request template and must be reported as such.
+The final fixed-budget extension did not select users by future targets or model
+scores. An earlier joint user/review stopping revision could make aggregate review
+volume influence the acquired prefix length.
+
+The team planned for 1,000 eligible users and approximately 10,000 reviews, with
+minimum gates of 500 cohort users and 100 target users in each holdout. These
+planning thresholds aimed to create a larger graph and more evaluable users within
+the course schedule; they are not power calculations, significance guarantees or
+external standards. The review total is a soft target because forcing exactly
+10,000 rows would require cutting histories or selecting according to later
+outcomes. We report the observed 1,347 users and 9,782 reviews rather than rounding
+the latter to the planned total.
+
+\subsection{Cleaning, privacy and data views}
+The builder validates identifiers, Boolean feedback and temporal bounds; identifies
+duplicate review IDs and repeated user--game pairs; and reports profile failures
+and exclusion reasons. It keeps short, blank, negative and non-English reviews as
+interaction observations when otherwise eligible. It flags repeated phrases rather
+than automatically labeling them spam. User identifiers are consistently hashed;
+three review-text fields containing profile URLs were redacted in the public export,
+with transformation provenance preserved. Pseudonymization does not guarantee
+anonymity.
+
+The 17,070 source rows yield 9,782 cohort rows: 6,545 belong to non-cohort users,
+706 selected-user rows precede the observation window, and 37 selected-user rows
+are unavailable by its end. These are disjoint \emph{row} counts, not profile
+counts. The cohort contains 9,187 positive and 595 negative votes. The audit found
+zero repeated review IDs, zero repeated user--game pairs and zero source-feedback
+mapping disagreements. Snapshot hashes and 19 semantic check groups passed.
+
+The cohort is substantially short-text-heavy: 7,540 reviews (77.1\%) have fewer
+than 20 whitespace tokens, the median is six tokens, and 68 texts are blank. There
+are 279 repeated normalized-text groups with 1,635 excess occurrences. These
+descriptive flags are not authenticity labels.
+
+\section{Research methodology}
+\subsection{Problem formulation}
+Let $U$ be the selected users, $I$ the 100-game catalogue, and $E_t$ the distinct
+positive user--game interactions available before a cutoff $t$. For each user
+$u$, the candidate set $C_t(u)$ consists of warm games in $E_t$ after removing
+games reviewed by $u$ before $t$. A model assigns a score to every candidate and
+ranks the candidates in descending order. The held-out target is the first eligible
+later positive review under the temporal rules. The research question is whether
+historical links and review opinions produce useful rankings under this definition.
+
+\subsection{Chronological splits and candidates}
+The observation window is 1 January 2020 to before 21 November 2026, UTC. The
+validation history ends before 1 January 2024; the test model is refit using
+permitted history before 1 January 2025. For each eligible user, the target is the
+first eligible later positive review of a warm, previously unseen game. The seen
+mask excludes all previously reviewed games, including negative reviews and
+applicable reviews before the observation window. An absent review is unknown
+feedback, not a confirmed dislike.
+
+\begin{table}[ht]
+\centering
+\caption{Snapshot 2 chronological evaluation coverage.}
+\begin{tabular}{lrrrrr}
+\toprule
+View & History rows & Positive edges & Warm games & Targets & Candidates \\
+\midrule
+Validation & 7,140 & 6,846 & 99 & 565 & 72--96 \\
+Test/refit & 8,688 & 8,234 & 100 & 406 & 72--97 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Public profile dates often have day precision and an unknown timezone. For such
+records the protocol applies a conservative lower bound of displayed-day proxy
+minus 14 hours and upper bound of proxy plus 38 hours. A missing displayed edit
+date is assumed unedited, not proved unedited. Matching seed interactions can use
+exact API seconds when identity and date evidence agree, while their text keeps a
+separate availability bound. The training view masks 351 text fields whose
+interaction is available but text is not. These measures reduce leakage but cannot
+reconstruct all past review versions.
+
+Training on earlier observations and evaluating on later ones reflects the
+information available at prediction time. The fixed 2024 and 2025 cutoffs create
+separate validation and test periods, while the 2020 start bounds the retrospective
+frame. Their exact calendar dates are registered project choices, not dates shown
+to be statistically optimal. Validation supports development decisions; the later
+period provides a separate comparison after refitting on permitted history. Test
+is longer than validation, so a difference between windows has multiple possible
+causes. One eligible target per user makes per-user comparison explicit but tests
+retrieval of one later positive review, not all future interests. Warm targets keep
+the comparison within the models' observed-item frame and exclude cold-item claims.
+
+The $-14$/$+38$ hour bounds convert a displayed day into a conservative UTC
+interval if the displayed timezone offset is within $\pm14$ hours: the earliest
+possible start is 14 hours before the UTC day proxy, and the latest possible end
+is 24 plus 14 hours after it. This is a boundary assumption, not a measurement of
+the source timezone or proof that an undisplayed edit did not occur.
+
+\subsection{Models and metrics}
+Popularity scores games by the count of distinct positive training interactions.
+PPR follows the positive user--game graph with a restart probability of 0.15,
+concentrating the walk around the target user~\cite{ppr}. LightGCN learns user and
+item embeddings through graph neighborhood aggregation~\cite{lightgcn}. The
+recorded configuration uses 32-dimensional embeddings, two propagation layers,
+30 epochs, batch size 256, learning rate 0.01, regularization 0.0001, and seeds
+2026, 2027 and 2028. Test models refit from scratch on permitted pre-test history.
+
+All models use the same eligible users, warm candidates and score-descending,
+item-ID-ascending tie rule. Recall@K is the fraction of users whose single target
+appears in the first K positions. NDCG@K also rewards placing the target earlier.
+LightGCN results are means and sample standard deviations across three seeds;
+seed variability is distinct from uncertainty over users.
+
+Popularity is a non-personalized reference: without it, a graph model could appear
+useful merely by recommending frequently reviewed games. PPR adds a personalized
+walk on the interaction graph, while LightGCN learns embeddings from neighborhoods.
+The PPR restart and LightGCN architecture were fixed from pilot development for a
+reproducible, feasible comparison. The repository does not establish that 0.15,
+32 dimensions, two layers or 30 epochs are optimal; the pilot test had already
+been inspected during development. They are evaluated settings, not the outcome
+of a demonstrated broad search.
+
+Three predefined seeds give a limited view of initialization variability; their
+particular numbers are reproducibility identifiers, and three runs cannot fully
+characterize variability. Recall@10/20 measure whether the target occurs within
+two list lengths; NDCG@10/20 distinguish its position within each list. Ten and
+20 are team reporting choices, not measured interface or user-behavior thresholds.
+Shared candidates, targets and ties keep the model comparisons aligned.
+
+For a user $u$ with target rank $r_u$, the per-user metrics used here are
+\begin{align*}
+\mathrm{Recall@K}(u) &= \mathbb{1}[r_u\leq K],\\
+\mathrm{NDCG@K}(u) &= \frac{\mathbb{1}[r_u\leq K]}{\log_2(r_u+1)}.
+\end{align*}
+The reported score is the mean over eligible users. Because each user has one
+target, Recall@K equals the target hit rate. NDCG differentiates a target at rank
+1 from one near rank $K$; neither metric measures how long a person played a game
+or whether they would enjoy an unreviewed candidate.
+
+\section{Opinion mining and fusion}
+The rule-based extractor identifies project aspects through cue words and assigns
+local sentiment with a negation rule. The project guide covers ten aspect categories
+such as gameplay, audiovisual quality, stability, community and monetization;
+overall judgments are tracked separately. The Steam vote is not used as a direct
+aspect-sentiment label.
+
+Opinion text candidates require at least 20 whitespace tokens, English detected by
+\texttt{langdetect} with score at least 0.90, and text availability before the
+relevant cutoff. There are 1,423 validation-history candidates from 632 users and
+1,847 refit candidates from 696 users. The detection score is not calibrated
+accuracy; an eligible review need not contain an extractable aspect. Only 46.9\%
+of cohort users have eligible opinion training text.
+
+The 20-whitespace-token minimum is a screening heuristic intended to provide more
+context than very short reactions such as ``Good.'' The 0.90 English-detector
+threshold is a project heuristic for the supported language; its score is not
+calibrated, and neither threshold has been shown optimal in a validated study.
+Raising either can discard useful evidence; lowering it can admit ambiguous,
+off-language or low-context text. A short review can still contain a valid vote,
+so these restrictions affect opinion extraction rather than otherwise valid graph
+interactions. The observed 46.9\% user coverage exposes the cost of this choice
+and motivates a future sensitivity analysis rather than silently changing it.
+
+The exploratory hybrid combines LightGCN with lexicon-derived opinion scores.
+Missing opinion scores fall back to the base model. A common fusion weight
+$\alpha=0.4$ was selected on validation NDCG@20 from 0.0--0.5 in steps of 0.1;
+the smaller value wins a tie. The test comparison uses matched LightGCN seeds.
+The resulting comparison evaluates the complete opinion-extraction and fusion
+pipeline; its interpretation depends on the quality and coverage of that pipeline.
+
+For an aspect $a$, the item profile summarizes positive, negative and neutral
+mentions in eligible reviews of item $i$ using
+$s_{i,a}=(p_{i,a}-n_{i,a})/(p_{i,a}+n_{i,a}+q_{i,a}+2)$; the added constant
+shrinks scores with little evidence toward zero. The user profile $w_{u,a}$
+represents the relative frequency with which user $u$ discusses an aspect,
+smoothed by a global aspect-frequency prior. The opinion compatibility score is
+$O(u,i)=(1+\sum_a w_{u,a}s_{i,a})/2$. It combines what the user tends to discuss
+with the observed opinions about the item; it is not a known future user reaction.
+
+For a candidate with a score, the final ranking score is
+$S(u,i)=(1-\alpha)L(u,i)+\alpha O(u,i)$, where $L$ is the LightGCN score
+min--max normalized within that user's candidate set. A constant set of base
+scores is assigned 0.5. When $O$ is unavailable, the normalized base score is
+used. At $\alpha=0$, the implementation returns the original LightGCN score to
+preserve the baseline ranking and tie handling exactly.
+
+The fusion weight was restricted to a small grid to bound development; the 0.5
+upper limit is a search choice, not evidence that opinion can never deserve more
+weight. Including $\alpha=0$ provides an identity check against base LightGCN.
+Choosing the weight on validation avoids selecting it from this run's test score.
+Matched seeds and users support paired comparison, while fallback retains users
+with missing opinion evidence in the common all-user evaluation.
+
+The team selected a separate 200-review aspect-evaluation batch with negative
+reviews deliberately oversampled, allowing analysis of less frequent critical
+opinions. Model-assisted preliminary labels now cover the 200 distinct reviews
+across four overlapping assignments. Since shared reviews were not annotated as
+independent human judgments, these drafts alone cannot establish human agreement
+or extractor accuracy. Oversampling also prevents treating unweighted sample
+frequencies as population rates.
+
+\section{Experimental findings}
+\subsection{Recommendation baselines}
+Table~\ref{tab:ranking} reports results from the saved Snapshot 2
+experiment. PPR leads validation for the four listed measures; LightGCN has the
+highest mean among these models on test. This is an observation on the selected
+cohort, not a platform-wide claim.
+
+The test Recall@20 difference between LightGCN and Popularity is 12.81 percentage
+points (0.5468 versus 0.4187), while the difference from PPR is 6.90 points. The
+ordering also changes across windows: PPR leads validation, whereas LightGCN leads
+test. This reversal is a reason to report both windows and avoid describing one
+method as universally superior; the later test window is longer and the test
+model is refit with more history, so the windows do not isolate one cause.
+
+\begin{table}[ht]
+\centering\small
+\caption{Shared-candidate ranking results. LightGCN is mean $\pm$ sample standard
+deviation over three seeds. Source: Member 3 Snapshot 2 report.}
+\label{tab:ranking}
+\begin{tabular}{llrrrr}
+\toprule
+Split & Model & Recall@10 & NDCG@10 & Recall@20 & NDCG@20 \\
+\midrule
+Validation & Popularity & 0.3044 & 0.1545 & 0.5062 & 0.2057 \\
+Validation & PPR & 0.3752 & 0.1931 & 0.5540 & 0.2376 \\
+Validation & LightGCN & $0.3457\pm0.0097$ & $0.1859\pm0.0064$ & $0.5310\pm0.0134$ & $0.2326\pm0.0034$ \\
+Test & Popularity & 0.2438 & 0.1117 & 0.4187 & 0.1556 \\
+Test & PPR & 0.2660 & 0.1262 & 0.4778 & 0.1795 \\
+Test & LightGCN & $0.3695\pm0.0243$ & $0.1915\pm0.0150$ & $0.5468\pm0.0025$ & $0.2358\pm0.0083$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Where do the recommendation gains occur?}
+To examine the overall test result, we grouped the same 406 test targets by their
+number of distinct positive training edges in the \emph{pre-test refit graph}.
+Groups use fixed descriptive thresholds of 50 and 100 edges. The table reports
+Recall@20 over the saved per-user rankings; LightGCN is averaged across the same
+three seeds. Grouping by the held-out target is a retrospective diagnostic, not a
+feature available when selecting a model for an unseen target.
+
+\begin{table}[ht]
+\centering\small
+\caption{Exploratory test Recall@20 by target popularity. Counts measure positive
+edges in the pre-test history, not global Steam popularity.}
+\label{tab:popularity-groups}
+\begin{tabular}{lrrrr}
+\toprule
+Target positive edges & Users & Popularity & PPR & LightGCN \\
+\midrule
+At most 50 & 55 & 0.0000 & 0.0182 & 0.3879 \\
+51--100 & 174 & 0.0115 & 0.1322 & 0.5230 \\
+More than 100 & 177 & 0.9492 & 0.9605 & 0.6196 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The aggregate LightGCN advantage is concentrated on targets with at most 100
+observed positive history edges; Popularity and PPR recover far more targets in
+the most-popular group. Popularity ranks by those same edge counts, so this
+target-conditioned pattern is partly built into that baseline and should not be
+interpreted as a causal explanation. The groups are uneven and some targets share
+the same item, so users are not necessarily independent observations. Thresholds
+and subgroups were examined after test results were available: these are
+exploratory descriptions, not pre-registered statistical tests or a basis for
+post-hoc tuning. A future experiment could predefine the groups and measure
+item-level uncertainty on a fresh evaluation set.
+
+The models also make different errors even on the same users. For seed 2026,
+LightGCN and PPR both put the target in the test top 20 for 131 users; LightGCN
+alone succeeds for 90, PPR alone for 63, and neither for 122. This complements
+the mean difference: a stronger average does not mean every individual ranking
+improves. Two post-hoc examples from the saved rankings show the same contrast:
+for one user's \emph{Assassin's Creed Valhalla} target, Popularity, PPR and the
+three LightGCN seeds give ranks 84, 56 and 9/9/8; for another user's
+\emph{Terraria} target, Popularity and PPR rank it first while LightGCN gives
+21/21/31. These examples were selected after evaluation to illustrate different
+outcomes, not to estimate their frequency.
+
+\subsection{Exploratory opinion fusion}
+On test, LightGCN plus lexicon opinion obtains Recall@10 $0.3752\pm0.0346$,
+NDCG@10 $0.1946\pm0.0192$, Recall@20 $0.5468\pm0.0025$, and NDCG@20
+$0.2376\pm0.0106$. The paired all-user NDCG@20 change is $+0.0018$, with a 95\%
+paired user-bootstrap interval $[-0.0018, 0.0055]$ after averaging matched-seed
+differences per user. Because the interval includes zero and the opinions are not
+independently established as accurate in the recorded evaluation artifacts, the
+result does not establish an improvement. On test, 59.38\%
+of eligible user--item pairs use fallback; opinion scores cover 166 of 406 target
+users. Coverage and missing-score handling are essential to interpreting the result.
+Among the 166 covered test users, mean NDCG@20 changes from 0.2320 to 0.2364;
+that descriptive subgroup is narrower than the full benchmark and is not an
+independent confirmation of benefit. The text-eligibility figure of 632/1,347
+cohort users also differs from score coverage among test candidates: eligibility
+is an input condition, while the extractor and candidate join can further reduce
+usable evidence. Reporting only the larger figure would overstate the reach of
+opinion fusion.
+
+\subsection{DeBERTa-based aspect extraction and ranking}
+A development run used a pretrained end-to-end aspect model on 50
+development reviews, followed by a mapping of predicted terms to the project
+categories~\cite{deberta}. Of 217 retained predicted terms, 71 mapped to exactly
+one category, 144 had no category match and two matched more than one. These are
+term counts, not accuracy measurements. The category mapping remains cue-based and
+many terms are not mapped. Agreement with preliminary model-assisted labels is a
+diagnostic, not a substitute for accuracy against an independently established
+reference.
+
+The subsequent full Snapshot 2 experiment applied the same method to 1,847
+pre-test reviews. Of 11,328 retained terms, 2,318 mapped uniquely to a project
+category, 8,982 did not map and 28 were ambiguous. The resulting opinion scores
+covered 125 of 406 test users. With a validation-selected fusion weight of 0.4,
+LightGCN plus DeBERTa-based opinions obtained test Recall@20 of 0.5419 and
+NDCG@20 of 0.2318. The paired NDCG@20 difference from LightGCN was $-0.0040$,
+with a 95\% bootstrap interval of $[-0.0086, 0.0003]$. Because model choices were
+made after earlier test results had been viewed, this comparison is exploratory;
+it measures the entire extraction, category mapping and scoring pipeline, not the
+DeBERTa model in isolation.
+
+\begin{table}[ht]
+\centering\small
+\caption{Test comparison of opinion pipelines on the same 406 users. Values are
+means over the matched LightGCN seeds; the opinion comparisons are exploratory.}
+\label{tab:opinion-comparison}
+\begin{tabular}{lrrrr}
+\toprule
+Method & Recall@10 & NDCG@10 & Recall@20 & NDCG@20 \\
+\midrule
+LightGCN & 0.3695 & 0.1915 & 0.5468 & 0.2358 \\
++ rule-based opinions & 0.3752 & 0.1946 & 0.5468 & 0.2376 \\
++ DeBERTa-based opinions & 0.3530 & 0.1843 & 0.5419 & 0.2318 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Rule-based scores cover 15,121 of 37,225 eligible test user--game pairs, whereas
+DeBERTa-based scores cover 11,395. The corresponding covered-user counts are 166
+and 125. A comparison of these pipelines includes detection, category mapping,
+profile construction, missing-score fallback and fusion; it does not isolate the
+quality of either sentiment detector. The two reported confidence intervals each
+compare an opinion pipeline against LightGCN, not directly against each other.
+
+For an illustrative review of \emph{The Forest}, the saved demonstration shows
+the phrase ``besides the bugs.'' The rule-based output labels the performance and
+stability aspect as neutral, whereas DeBERTa labels it negative. This disagreement
+illustrates why source text and context matter, but it is not a ground-truth
+accuracy measurement; the example was selected for presentation.
+
+\section{Research demonstration}
+The repository includes an interactive ReviewLens demonstration. It displays
+precomputed top-10 LightGCN rankings for three anonymized test users, the rank of
+each held-out target, selected review excerpts, opinion outputs and benchmark
+metrics. It can be opened locally in a browser without running model inference.
+The displayed recommendations are saved experiment examples, not live predictions
+for a new user. A user whose target falls outside the top ten is also shown, so the
+demonstration includes a failure case alongside successful retrievals.
+
+\section{Discussion and limitations}
+The user-history sampling produces a connected positive training graph and meets
+the team's numerical planning gate. It also excludes users without sufficient
+training evidence and histories that cannot be fully observed. The resulting
+cohort is selected, positive-heavy and confined to a 100-game frame; results do
+not generalize automatically to all Steam users, cold-start users or all games.
+
+Short texts and low opinion coverage limit how often fusion can contribute.
+Repeated short phrases are not automatically duplicates or spam. Most source dates
+have day precision, and absent edit dates are assumed rather than independently
+verified. Conservative availability bounds cannot reproduce historical versions.
+The source-review procedure included an automated comparison of 20 Snapshot 2
+public review pages. All 20 matched, though the sample contained only positive
+reviews and current pages cannot establish all past revisions. Dataset integrity
+and saved ranking outputs were also checked using the registered evaluation
+contract. The original sample acquisition exceeded the earlier request template;
+its actual provenance is retained rather than relabeled.
+The evaluation manifest records the human spot-check sheet as 0/20 and owner
+sign-off as pending. Any additional team review outside the repository must be
+reconciled with those records before formal approval is reported.
+
+The model comparison uses one held-out target per user and a finite, selected test
+cohort. A small observed difference may be uncertain. Overlapping annotations
+require independent judgments for inter-annotator agreement; model-assisted drafts
+cannot be counted as independent human agreement. Extractor accuracy requires an
+appropriate reference and a fixed evaluation protocol.
+
+Two practical implications follow from the observed diagnostics. First, comparing
+only overall Recall would hide the opposing performance patterns for popular and
+less-popular targets. Second, collecting more review rows does not necessarily
+resolve text sparsity: the current opinion eligibility and the even smaller
+candidate-score coverage constrain the hybrid regardless of the total row count.
+The defensible next step is to validate opinions and predefine subgroup analyses,
+not to infer the reason for model gains from these correlations.
+
+\section{Conclusion}
+The data pipeline produces a reproducible user--game benchmark with multi-game
+histories, time-aware splits and common ranking candidates. On this
+benchmark, LightGCN attains the highest mean test ranking scores among the three
+reported baseline methods. The current lexicon-opinion comparison provides no
+conclusive evidence of improvement. The DeBERTa-based pipeline also does not
+establish an improvement under the reported protocol. The results highlight the
+importance of opinion coverage, category mapping, source uncertainty and an
+appropriate reference for evaluating aspect extraction.
+
+\section*{Reproducibility and artifact availability}
+The common dataset is \texttt{outputs/steam\_history\_reserve\_handoff\_20261209/};
+the evaluation contract is \texttt{outputs/evaluation\_v2\_reserve\_20261211/}
+\texttt{evaluation\_manifest.json}. The data, graph and opinion results, and demo
+are integrated on the repository's \texttt{main} at merge commit \texttt{3ba083f}.
+The post-hoc popularity-group analysis can be reproduced with
+\texttt{scripts/analyze\_snapshot2\_insights.py}. Source code, manifests, saved
+metrics and per-user ranks are maintained in the repository:
+\url{https://github.com/no1ceboy/2026-1-web-mining-project}.
+
+\begin{thebibliography}{9}
+\bibitem{steam} Valve Corporation. \emph{IUserReviewsService: Steamworks Web API
+Reference}. \url{https://partner.steamgames.com/doc/webapi/IUserReviewsService?l=english}.
+\bibitem{ppr} T. Haveliwala, S. Kamvar and G. Jeh. \emph{An Analytical Comparison
+of Approaches to Personalizing PageRank}. Stanford University, 2003.
+\url{https://nlp.stanford.edu/pubs/haveliwala2003personalizing.pdf}.
+\bibitem{lightgcn} X. He, K. Deng, X. Wang, Y. Li, Y.-D. Zhang and M. Wang.
+``LightGCN: Simplifying and Powering Graph Convolution Network for
+Recommendation.'' \emph{SIGIR}, 2020. \url{https://doi.org/10.1145/3397271.3401063}.
+\bibitem{deberta} Y. Yang and coauthors. \emph{DeBERTa-v3-base end-to-end ABSA
+model}. Model repository. \url{https://huggingface.co/yangheng/deberta-v3-base-end2end-absa}.
+\end{thebibliography}
+\end{document}
