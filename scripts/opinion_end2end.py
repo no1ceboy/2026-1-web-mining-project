@@ -15,6 +15,7 @@ from pathlib import Path
 from opinion_common import ROOT, clauses, load_lexicon, read_jsonl, term_pattern
 
 MODEL = "yangheng/deberta-v3-base-end2end-absa"
+REVISION = "23e6d43431a5f96d8a7b7b9721d59bbda30cc63d"
 
 
 def categories(term, lexicon):
@@ -41,22 +42,28 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--input', type=Path, default=ROOT/'outputs/steam_pilot.jsonl')
     parser.add_argument('--review-ids', type=Path, default=ROOT/'outputs/annotation_batch_v0.csv')
+    parser.add_argument('--all-reviews', action='store_true', help='Process every input review, subject to --max-reviews')
     parser.add_argument('--output-dir', type=Path, required=True)
     parser.add_argument('--max-reviews', type=int, default=50)
     parser.add_argument('--device', choices=['auto', 'cpu', 'cuda'], default='auto')
     args = parser.parse_args()
     import torch
     from transformers import AutoTokenizer, AutoModelForTokenClassification, pipeline
-    with args.review_ids.open(encoding='utf-8-sig', newline='') as f:
-        ids = {row['review_id'] for row in csv.DictReader(f)}
-    source = [r for r in read_jsonl(args.input) if str(r['review_id']) in ids]
+    rows = read_jsonl(args.input)
+    if args.all_reviews:
+        source = rows
+        ids = {str(r['review_id']) for r in rows}
+    else:
+        with args.review_ids.open(encoding='utf-8-sig', newline='') as f:
+            ids = {row['review_id'] for row in csv.DictReader(f)}
+        source = [r for r in rows if str(r['review_id']) in ids]
     if len(source) != len(ids) or len(source) > args.max_reviews:
         raise SystemExit('Review IDs missing/duplicated or sample exceeds --max-reviews')
     if args.device == 'cuda' and not torch.cuda.is_available():
         raise SystemExit('CUDA requested but unavailable')
     device = 0 if args.device != 'cpu' and torch.cuda.is_available() else -1
-    tokenizer = AutoTokenizer.from_pretrained(MODEL, use_fast=True)
-    model = AutoModelForTokenClassification.from_pretrained(MODEL)
+    tokenizer = AutoTokenizer.from_pretrained(MODEL, revision=REVISION, use_fast=True)
+    model = AutoModelForTokenClassification.from_pretrained(MODEL, revision=REVISION)
     ner = pipeline('token-classification', model=model, tokenizer=tokenizer,
                    aggregation_strategy='simple', device=device)
     lexicon = load_lexicon()
@@ -81,6 +88,7 @@ def main():
                 raw.append(record)
                 if len(matched) == 1:
                     mapped.append({'review_id': str(review['review_id']), 'aspect': matched[0],
+                                   'user_id': review['user_id'], 'item_id': str(review['item_id']),
                                    'sentiment': sentiment, 'evidence': text[start:end],
                                    'evidence_start': start, 'evidence_end': end,
                                    'aspect_term': term, 'model': MODEL,
@@ -98,8 +106,8 @@ def main():
                'ambiguous_terms': sum(x['mapping_status']=='ambiguous' for x in raw),
                'elapsed_seconds': round(time.perf_counter()-started, 2), 'device': str(device),
                'torch': torch.__version__, 'input_sha256': hashlib.sha256(args.input.read_bytes()).hexdigest(),
-               'review_ids_sha256': hashlib.sha256(args.review_ids.read_bytes()).hexdigest(),
-               'note': 'Development sample; term mapping via existing cues; not human-validated.'}
+               'review_ids_sha256': None if args.all_reviews else hashlib.sha256(args.review_ids.read_bytes()).hexdigest(),
+               'note': 'Term mapping via existing cues; not human-validated.'}
     (args.output_dir/'summary.json').write_text(json.dumps(summary, indent=2)+'\n', encoding='utf-8')
     print(json.dumps(summary, indent=2))
 
