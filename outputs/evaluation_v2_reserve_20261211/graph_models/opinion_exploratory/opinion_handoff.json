@@ -1,0 +1,32 @@
+{
+  "evaluation_manifest_sha256": "5ff5d2f7166c2d7067e3213f813deb0b8f7ff0aa20f5f75597f619a0b1de2809",
+  "human_validated": false,
+  "status": "unvalidated_lexicon",
+  "opinion_source_commit": "65800e94dd7d356de29895177491b58d78efdcc4",
+  "score_files_sha256": {
+    "opinion_scores_validation.csv": "459597a25638f82b47cd9ded9494040c296932d7d03f737a376aaccfc7faeb59",
+    "opinion_scores_test.csv": "0badc4c3dbf2aa86915236f5eb52da5280ee1cf795644f1f057a5beb99efd826"
+  },
+  "splits": {
+    "validation": {
+      "cutoff_utc": "2024-01-01T00:00:00Z",
+      "profile_sha256": "f271fad4e3863dc94c0e482a11fd0d10492d7fb97f2c250b4455dbbad1f1a70a",
+      "input_sha256": {
+        "reviews": "807b3c5c4918c1d63c65158c606b130af66b93c41812562a52e7fac2d8ab7071",
+        "extraction": "74fac1348f7b050c0ea15ff24ea24f17f5c7a379dbf7b2a9769c5222592f21f3",
+        "split_manifest": "e209c89b0c8391953f38674414edbd6d7012a903b7fdc2985a58f6463a376d3e"
+      },
+      "extraction_run_id": "lexicon-20261212T031859Z"
+    },
+    "test": {
+      "cutoff_utc": "2025-01-01T00:00:00Z",
+      "profile_sha256": "ec4e5f3a1774696c49dbf28af70ec71a9cada26f21c525f85b24bf16e110b4cd",
+      "input_sha256": {
+        "reviews": "0fe36cb8216da7119a64638f29817753fb506062f829bb5511af4aea9feb721c",
+        "extraction": "311f3b9bec7fc506dd0b65d68b4522b5dc9fb015158e5c7d81e375ed368fe89e",
+        "split_manifest": "e209c89b0c8391953f38674414edbd6d7012a903b7fdc2985a58f6463a376d3e"
+      },
+      "extraction_run_id": "lexicon-20261212T031901Z"
+    }
+  }
+}
