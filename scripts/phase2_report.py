@@ -34,14 +34,20 @@ def render(metrics):
         "",
         "## Semantic mapping DeBERTa",
         "",
-        f"Backend {backend}. Ngưỡng {mapping['selected_threshold']:.2f} được chọn theo F1 đồng thuận "
-        "review/aspect trên 50 review phát triển. Exact cue giữ ưu tiên và term khớp nhiều aspect bị bỏ qua. "
-        "Nhãn tham chiếu là bản nháp AI chưa được người gán nhãn xác nhận.",
+        (
+            f"Backend thử nghiệm {backend}. Giữ exact cue vì các ngưỡng cosine thử nghiệm không cải thiện "
+            "F1 đồng thuận review/aspect trên 50 review phát triển."
+            if mapping["selected_threshold"] > 1 else
+            f"Backend {backend}. Ngưỡng {mapping['selected_threshold']:.2f} được chọn theo F1 đồng thuận "
+            "review/aspect trên 50 review phát triển."
+        )
+        + " Term khớp nhiều aspect bị bỏ qua. Nhãn tham chiếu là bản nháp AI chưa được người gán nhãn xác nhận.",
         "",
         "| Ánh xạ | Term cứu thêm | Độ phủ term | F1 đồng thuận phát triển | Đồng thuận sentiment |",
         "|---|---:|---:|---:|---:|",
     ]
-    for label, row in (("Exact cue", development["exact"]), ("Sau semantic mapping", selected)):
+    selected_label = "Cấu hình đã chọn (exact cue)" if mapping["selected_threshold"] > 1 else "Sau semantic mapping"
+    for label, row in (("Exact cue", development["exact"]), (selected_label, selected)):
         agreement = row["AI_draft_agreement"]
         sentiment = agreement["sentiment_on_matched"]
         lines.append(
