@@ -882,18 +882,27 @@ gain. Performance varies across target-popularity groups. The results highlight 
 importance of feature coverage, fair comparisons and a suitable reference for
 measuring aspect extraction.
 
-\section*{Data, code and results}
-The dataset, source code and experimental results are publicly accessible at the
-links below. The results include aggregate metrics and per-user rankings, allowing
-the reported comparisons and the analysis by game popularity to be checked.
+\section*{Project repository}
+The project repository is available at:
 
+\url{https://github.com/no1ceboy/2026-1-web-mining-project}
+
+The repository contains:
 \begin{itemize}
-\item \href{https://github.com/no1ceboy/2026-1-web-mining-project/tree/3ba083f}{Source code and project repository} and \href{https://github.com/no1ceboy/2026-1-web-mining-project/tree/3ba083f/outputs/steam_history_reserve_handoff_20261209}{study dataset}.
-\item \href{https://github.com/no1ceboy/2026-1-web-mining-project/blob/3ba083f/outputs/evaluation_v2_reserve_20261211/graph_models/graph_metrics.json}{Recommendation baseline metrics} and \href{https://github.com/no1ceboy/2026-1-web-mining-project/blob/3ba083f/outputs/evaluation_v2_reserve_20261211/graph_models/graph_models_per_user.json}{per-user results}.
-\item \href{https://github.com/no1ceboy/2026-1-web-mining-project/blob/fdd4d40/outputs/experiments/phase3_fusion_and_final/final_metrics.json}{Expanded experiment metrics}, \href{https://github.com/no1ceboy/2026-1-web-mining-project/blob/fdd4d40/outputs/experiments/phase3_fusion_and_final/final_per_user_ranks.json}{per-user rankings} and \href{https://github.com/no1ceboy/2026-1-web-mining-project/tree/fdd4d40/src/models}{model implementations}.
-\item \href{https://github.com/no1ceboy/2026-1-web-mining-project/blob/62573eb/scripts/analyze_snapshot2_insights.py}{Popularity-group analysis}.
-\item \href{https://github.com/no1ceboy/2026-1-web-mining-project/blob/3ba083f/outputs/evaluation_v2_reserve_20261211/graph_models/opinion_exploratory/graph_metrics.json}{Rule-based opinion results} and \href{https://github.com/no1ceboy/2026-1-web-mining-project/blob/3ba083f/outputs/deberta_snapshot2_exploratory/ranking/graph_metrics.json}{DeBERTa opinion results}.
+\item \textbf{Dataset and preparation:} collected review records, chronological
+splits, data-quality summaries and scripts for collection and preprocessing.
+\item \textbf{Recommendation and opinion methods:} implementations of the
+collaborative models, text processing, aspect extraction and ranking methods.
+\item \textbf{Evaluation results:} experiment configurations, aggregate ranking
+metrics, per-user results and supporting analysis.
+\item \textbf{Presentation materials:} the report, slides, figures and an
+interactive demonstration of saved recommendation examples.
 \end{itemize}
+
+The extended recommendation experiments, including EASE, RP3$\beta$ and the
+review-aware reranker, together with their evaluation results, are available at:
+
+\url{https://github.com/no1ceboy/2026-1-web-mining-project/tree/fdd4d40}
 
 \begin{thebibliography}{9}
 \bibitem{ease} H. Steck. ``Embarrassingly Shallow Autoencoders for Sparse
