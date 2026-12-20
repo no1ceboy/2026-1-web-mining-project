@@ -1,0 +1,57 @@
+{
+  "dataset": "outputs/steam_history_reserve_handoff_20261209",
+  "cohort_sha256": "e0e742b1fb0e2f065682e1663f2fa7fa0298f4743f480f6e154bb5b2822e2004",
+  "scope": "9,782 selected cohort reviews; history degree uses validation training history",
+  "reviews": 9782,
+  "users": 1347,
+  "games": 100,
+  "votes": {
+    "Positive": 9187,
+    "Negative": 595
+  },
+  "token_bins": {
+    "0": 68,
+    "1–4": 4038,
+    "5–19": 3434,
+    "20–49": 1271,
+    "50+": 971
+  },
+  "token_median": 6.0,
+  "token_p90_nearest_rank": 49,
+  "review_tokens_by_vote": {
+    "positive": {
+      "reviews": 9187,
+      "median": 6,
+      "under_20": 7198
+    },
+    "negative": {
+      "reviews": 595,
+      "median": 15,
+      "under_20": 342
+    }
+  },
+  "train_positive_degree_bins": {
+    "3": 460,
+    "4–5": 482,
+    "6–9": 311,
+    "10+": 94
+  },
+  "train_positive_degree_median": 4,
+  "train_positive_degree_min": 3,
+  "train_positive_degree_max": 26,
+  "cohort_reviews_per_game_min": 12,
+  "cohort_reviews_per_game_median": 79.0,
+  "cohort_reviews_per_game_max": 334,
+  "cohort_top10_game_review_share": 0.25822940094050295,
+  "review_id_duplicates": 0,
+  "user_game_duplicates": 0,
+  "year_counts": {
+    "2020": 831,
+    "2021": 920,
+    "2022": 1330,
+    "2023": 4499,
+    "2024": 1382,
+    "2025": 520,
+    "2026": 300
+  }
+}
