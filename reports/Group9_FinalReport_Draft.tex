@@ -151,17 +151,18 @@ not a statistically derived optimum. It improves usable history at the cost of
 excluding less-active reviewers. It does not change the platform-wide distribution.
 
 The ten-page profile limit bounds requests and processing time while allowing
-multi-game histories to be collected. Requiring a complete listing avoids treating
-an observed prefix as the full available history, but excludes long or inaccessible
-profiles. Together, the catalogue, history threshold and page limit make collection
-tractable for the study; different settings could change coverage and the selected
-population. No sensitivity experiment establishes these settings as optimal.
+multi-game histories to be collected. Requiring a complete listing helps the
+study use the observed history consistently when building the graph and excluding
+previously reviewed games. The catalogue size, history threshold and page limit
+make the collection manageable for the study; different settings could change
+coverage, and no sensitivity experiment establishes these choices as optimal.
 
-Overall, this pipeline creates a connected user--game graph with repeatable
-selection criteria and a common historical evaluation frame. Its main trade-off is
-that public-profile availability and the activity threshold favor users whose
-histories are accessible and sufficiently rich, limiting generalization to less
-active users and the wider Steam population.
+Together, these steps produce a connected user--game graph with repeatable
+selection criteria and a shared historical evaluation frame. This directly
+supports the study's warm-start recommendation task: users have multiple known
+interactions, models rank games from the same catalogue, and later reviews provide
+evaluation targets. The resulting cohort represents users with accessible and
+sufficiently rich histories, as discussed in the limitations.
 
 Collection attempted 4,133 profiles: 3,960 complete observed listings, 121
 page-limited and 52 unavailable. It logged 8,436 acquisition HTTP attempts and
@@ -233,10 +234,11 @@ users. Review counts per catalogue game range from 12 to 334, with a median of
 reviews. This concentration makes popularity a meaningful baseline and motivates
 the subgroup analysis in Section~\ref{sec:popularity-groups}.
 
-Taken together, the data support collaborative recommendation because each
-selected user has multiple positive training interactions. They are also highly
-positive, dominated by short texts and unevenly distributed across games, so text
-analysis and conclusions about the wider user population require care.
+Taken together, the multiple positive training interactions per selected user
+provide the links needed for collaborative recommendation. The variation in
+review length and game coverage also helps define the text-eligibility rules and
+motivates examining recommendation performance across games with different
+levels of observed popularity. These findings describe the selected cohort.
 
 \section{Research methodology}
 \subsection{Problem formulation}

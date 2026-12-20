@@ -82,7 +82,7 @@ Rank previously unseen games with observed training interactions for each select
 \begin{itemize}
 \item A fixed catalogue and seed reviews define candidate users; profile histories provide multiple user--game links.
 \item Three positive training games and a ten-page limit balance usable histories with collection cost.
-\item The pipeline supports graph learning, but selecting accessible and active reviewers introduces bias.
+\item The resulting histories support graph learning and a shared warm-start evaluation.
 \end{itemize}
 \end{frame}
 
@@ -92,7 +92,7 @@ Rank previously unseen games with observed training interactions for each select
 \begin{itemize}
 \item 77.1\% of reviews have fewer than 20 tokens; median length is 6 for positive and 15 for negative reviews.
 \item The selection minimum is 3 positive training games; 460 users are exactly at that threshold.
-\item Overall, multi-game histories support recommendation, while short, positive-heavy reviews limit opinion analysis.
+\item Multi-game histories support recommendation; review length informs the selection of texts for opinion mining.
 \end{itemize}
 \end{frame}
 
