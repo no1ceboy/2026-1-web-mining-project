@@ -1,0 +1,14 @@
+\begin{tikzpicture}
+\begin{axis}[
+  width=11cm,height=5.5cm,ybar,bar width=8pt,
+  ymin=0,ymax=1.12,ylabel={Recall@20},
+  symbolic x coords={0--50,51--100,>100},xtick=data,
+  xlabel={Positive edges for the target game in the pre-test graph},
+  legend style={at={(0.5,1.03)},anchor=south,legend columns=-1,font=\small},
+  ymajorgrids=true,grid style={gray!20},enlarge x limits=.22]
+\addplot[fill=blue!40,draw=none] coordinates {(0--50,0) (51--100,.0115) (>100,.9492)};
+\addplot[fill=teal!55,draw=none] coordinates {(0--50,.0182) (51--100,.1322) (>100,.9605)};
+\addplot[fill=orange!80,draw=none] coordinates {(0--50,.3879) (51--100,.5230) (>100,.6196)};
+\legend{Popularity,PPR,LightGCN}
+\end{axis}
+\end{tikzpicture}

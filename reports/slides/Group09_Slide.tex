@@ -1,0 +1,209 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage{fontspec}
+\setsansfont{Arial}
+\usepackage{booktabs,graphicx,tikz,pgfplots}
+\usetikzlibrary{arrows.meta,positioning}
+\pgfplotsset{compat=1.18}
+\usetheme{default}
+\setbeamertemplate{navigation symbols}{}
+\definecolor{navy}{RGB}{25,45,95}
+\setbeamercolor{structure}{fg=navy}
+\setbeamercolor{frametitle}{fg=navy,bg=white}
+\setbeamercolor{title}{fg=navy,bg=white}
+\setbeamercolor{block title}{fg=navy,bg=white}
+\setbeamercolor{block body}{fg=black,bg=white}
+\setbeamertemplate{blocks}[default]
+\setbeamertemplate{itemize item}[circle]
+\setbeamertemplate{footline}[frame number]
+\title{Review-Aware Game Recommendation\\from Steam Reviews}
+\subtitle{Web Mining Final Project | Group 9}
+\author{Nguyễn Ngọc Minh \quad Nguyễn Tất Thanh\\Vũ Trần An Khánh \quad Đặng Thịnh Tường Minh}
+\date{13 December 2026}
+\begin{document}
+
+\begin{frame}\titlepage\end{frame}
+
+\begin{frame}{Motivation and research questions}
+\begin{columns}[T]
+\column{.49\textwidth}
+\begin{block}{Why reviews?}
+\begin{itemize}
+\item A popular game is not necessarily suitable for every player.
+\item Review votes describe interactions; text can explain opinions about game aspects.
+\item Can those two sources support more useful recommendations?
+\end{itemize}
+\end{block}
+\column{.49\textwidth}
+\begin{block}{Questions}
+\begin{enumerate}
+\item How do popularity, graph walks and graph embeddings compare?
+\item What aspect opinions can be extracted from reviews?
+\item Does adding these opinions improve ranking?
+\end{enumerate}
+\end{block}
+\end{columns}
+\end{frame}
+
+\begin{frame}{End-to-end project pipeline}
+\centering
+\resizebox{.9\linewidth}{!}{\input{reports/figures/pipeline.tex}}
+\vspace{4mm}
+\begin{block}{Prediction task}
+Rank previously unseen games with observed training interactions for each selected user, then evaluate the first eligible later positive review.
+\end{block}
+\end{frame}
+
+\begin{frame}{Dataset: sample complete user histories}
+\begin{columns}[T]
+\column{.5\textwidth}
+\begin{block}{Dataset overview}
+\begin{itemize}
+\item 100 games, 1,347 selected users
+\item 9,782 reviews: 9,187 positive, 595 negative
+\item At least 3 distinct positive training games per user
+\item 17,070 in-catalogue source rows before cohort and time filtering
+\end{itemize}
+\end{block}
+\column{.48\textwidth}
+\begin{block}{Why history sampling?}
+\begin{itemize}
+\item Per-game sampling created too little reviewer overlap.
+\item Multi-game histories create links for collaborative models.
+\item Fixed catalogue and active-user criterion limit generalization.
+\end{itemize}
+\end{block}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Steam review collection pipeline}
+\centering
+\resizebox{.96\linewidth}{!}{\input{reports/figures/crawl_pipeline.tex}}
+\vspace{5mm}
+\begin{itemize}
+\item A fixed catalogue and seed reviews define candidate users; profile histories provide multiple user--game links.
+\item Three positive training games and a ten-page limit balance usable histories with collection cost.
+\item The resulting histories support graph learning and a shared warm-start evaluation.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Exploratory data analysis}
+\centering
+\includegraphics[width=.87\linewidth]{reports/figures/snapshot2_eda_slides.pdf}
+\begin{itemize}
+\item 77.1\% of reviews have fewer than 20 tokens; median length is 6 for positive and 15 for negative reviews.
+\item The selection minimum is 3 positive training games; 460 users are exactly at that threshold.
+\item Multi-game histories support recommendation; review length informs the selection of texts for opinion mining.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Preparation and chronological evaluation}
+\begin{itemize}
+\item Validate identifiers, votes and dates; check for duplicate interactions; hash user IDs.
+\item Keep negative and short reviews as interactions; negative votes do not create positive graph edges.
+\item \textbf{Validation:} history before 2024; 565 eligible targets.
+\item \textbf{Test:} refit with permitted history before 2025; 406 eligible targets.
+\item Exclude previously reviewed games; rank the same warm candidates for all models.
+\end{itemize}
+\vspace{2mm}
+\begin{block}{Temporal constraint}
+Target reviews are held out; conservative bounds handle day-level dates. Hidden edits cannot be reconstructed.
+\end{block}
+\end{frame}
+
+\begin{frame}{Methods and evaluation}
+\begin{columns}[T]
+\column{.52\textwidth}
+\begin{block}{Recommendation models}
+\begin{itemize}
+\item \textbf{Popularity:} positive interaction count.
+\item \textbf{PPR:} personalized random walk on the user--game graph.
+\item \textbf{LightGCN:} graph-based user and item embeddings; 3 random seeds.
+\end{itemize}
+\end{block}
+\column{.46\textwidth}
+\begin{block}{Metrics}
+\begin{itemize}
+\item \textbf{Recall@K:} share of users whose target appears in the top K.
+\item \textbf{NDCG@K:} also rewards placing that target earlier.
+\item K = 10, 20; one held-out target per user.
+\end{itemize}
+\[
+\mathrm{NDCG@K}(u)=\frac{\mathbf{1}[r_u\le K]}{\log_2(r_u+1)}
+\]
+\scriptsize $r_u$: rank of the held-out target.
+\end{block}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Main result: LightGCN leads on the test cohort}
+\centering
+\resizebox{.72\linewidth}{!}{\input{reports/figures/ranking.tex}}
+\vspace{-2mm}
+\begin{block}{Finding}
+Recall@20 improves from 0.4187 for Popularity and 0.4778 for PPR to 0.5468 for LightGCN. Validation instead favors PPR.
+\end{block}
+\end{frame}
+
+\begin{frame}{Where do ranking gains occur?}
+\centering
+\resizebox{.65\linewidth}{!}{\input{reports/figures/subgroups.tex}}
+\vspace{-2mm}
+\begin{block}{Insight}
+LightGCN performs better for less frequent target games; Popularity and PPR lead for the most frequent group. The groups contain 55, 174 and 177 users; the analysis is retrospective and target-conditioned.
+\end{block}
+\end{frame}
+
+\begin{frame}{Opinion mining and fusion}
+\begin{itemize}
+\item The team manually annotated a 200-review evaluation sample, with negative reviews oversampled.
+\item Extract aspect and sentiment using rules or a pretrained DeBERTa-based extractor with category mapping.
+\item Form item-aspect summaries and user profiles; combine opinion scores with LightGCN.
+\item Select the fusion weight on validation; fall back to LightGCN when opinion scores are unavailable.
+\end{itemize}
+\begin{block}{Coverage is a bottleneck}
+77.1\% of reviews have fewer than 20 tokens; 166 of 406 test users have at least one candidate with a rule-based opinion score.
+\end{block}
+\end{frame}
+
+\begin{frame}{Do opinion features improve recommendation?}
+\centering
+\begin{tabular}{lrr}
+\toprule
+Method & Recall@20 & NDCG@20 \\
+\midrule
+LightGCN & 0.5468 & 0.2358 \\
++ Rule-based opinions & 0.5468 & 0.2376 \\
++ DeBERTa-based opinions & 0.5419 & 0.2318 \\
+\bottomrule
+\end{tabular}
+\vspace{6mm}
+\begin{block}{Interpretation}
+Rule-based NDCG@20 difference: +0.0018; paired 95\% bootstrap interval $[-0.0018,0.0055]$. Neither pipeline establishes an improvement. Comparisons are exploratory.
+\end{block}
+\end{frame}
+
+\begin{frame}{Limitations and next steps}
+\begin{itemize}
+\item The cohort represents selected active reviewers within 100 games, not all Steam users.
+\item Most reviews are short; opinion extraction and category mapping have limited coverage.
+\item The annotation sample oversamples negative reviews; raw label frequencies are not population estimates.
+\item The subgroup analysis is retrospective and the opinion comparisons are exploratory.
+\item Future work: measure extraction quality with a fixed protocol, improve coverage, and validate on a later untouched time window.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Conclusion and resources}
+\begin{block}{Takeaways}
+\begin{itemize}
+\item User histories yield a usable graph benchmark with chronological evaluation.
+\item LightGCN leads the reported test comparison; performance differs across popularity groups.
+\item Opinion fusion does not yet show a reliable gain.
+\end{itemize}
+\end{block}
+\vspace{2mm}
+\small
+\href{https://github.com/no1ceboy/2026-1-web-mining-project/tree/3ba083f}{Source code and data} \quad | \quad
+\href{https://github.com/no1ceboy/2026-1-web-mining-project/blob/3ba083f/outputs/evaluation_v2_reserve_20261211/graph_models/graph_metrics.json}{Baseline results} \quad | \quad
+\href{https://github.com/no1ceboy/2026-1-web-mining-project/blob/3ba083f/outputs/deberta_snapshot2_exploratory/ranking/graph_metrics.json}{Opinion results}
+\end{frame}
+\end{document}
