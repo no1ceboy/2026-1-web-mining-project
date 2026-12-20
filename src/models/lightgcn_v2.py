@@ -48,6 +48,9 @@ class LightGCNv2(LightGCN):
                 raise ValueError("Edge weight matrix has the wrong shape")
             self.adjacency = symmetric_weighted_adjacency(edge_weights)
 
+    def _optimizer(self) -> torch.optim.Optimizer:
+        return torch.optim.Adam(self.parameters(), lr=self.config.learning_rate)
+
     def fit_checkpoints(
         self, seen_items_by_user: Mapping[str, Set[str]],
         negative_items_by_user: Mapping[str, Set[str]], epochs: tuple[int, ...],
@@ -74,7 +77,7 @@ class LightGCNv2(LightGCN):
 
         rng = random.Random(config.seed)
         hard_rng = random.Random(config.seed + 1)
-        optimizer = torch.optim.Adam(self.parameters(), lr=config.learning_rate)
+        optimizer = self._optimizer()
         hard_pairs = sum(bool(observed_negative[user]) for user, _ in pairs) if self.hard_negative_weight else 0
         for epoch in range(1, max(epochs) + 1):
             rng.shuffle(pairs)

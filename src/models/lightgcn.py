@@ -57,8 +57,11 @@ class LightGCN(nn.Module):
         self.initial_embeddings = nn.Parameter(torch.empty(node_count, config.embedding_dim, dtype=torch.float32))
         nn.init.normal_(self.initial_embeddings, std=0.1, generator=generator)
 
+    def _layer_zero(self) -> torch.Tensor:
+        return self.initial_embeddings
+
     def forward(self) -> torch.Tensor:
-        layer = self.initial_embeddings
+        layer = self._layer_zero()
         embeddings = layer
         for _ in range(self.config.layers):
             layer = torch.sparse.mm(self.adjacency, layer)
