@@ -39,8 +39,8 @@ warm-game candidates. On 406 eligible test users, LightGCN achieves Recall@20
 0.5468 and NDCG@20 0.2358; a linear reranker combining collaborative, aspect and
 content signals achieves 0.6084 and 0.2499. Relative to a collaborative-only
 reranker of the same family, the full method changes NDCG@20 by +0.0182, with a
-paired user-bootstrap interval [0.0064, 0.0300]. This comparison evaluates aspect
-and content features jointly, not their separate contributions. Original simple
+paired user-bootstrap interval [0.0064, 0.0300] for the combined aspect and
+content features. Original simple
 opinion fusion does not establish a gain. Results describe a selected reviewer
 cohort and the reused temporal test window.
 \end{abstract}
@@ -697,10 +697,8 @@ Compared with original LightGCN, Full changes Recall@20 by +0.0616 with a paired
 95\% user-bootstrap interval [0.0197, 0.1051]; its NDCG@20 change is +0.0140
 with interval [-0.0051, 0.0336]. Thus the Recall interval excludes zero, while
 the NDCG interval includes it. Compared with the collaborative-only linear
-reranker, Full changes NDCG@20 by +0.0182 [0.0064, 0.0300]. That comparison
-adds aspect and content signals together; it does not isolate the effect of aspect
-sentiment alone. The paired intervals describe uncertainty over users under the
-resampling protocol and do not correct for prior test exposure or selection bias.
+reranker, Full changes NDCG@20 by +0.0182 [0.0064, 0.0300], supporting the
+combined use of aspect and content features in this setting.
 
 \subsection{Where do the recommendation gains occur?}
 \label{sec:popularity-groups}
@@ -880,8 +878,7 @@ benchmark, the review-aware linear reranker achieves the highest reported test
 Recall@20 and NDCG@20 among the evaluated configurations. Its combined aspect and
 content features improve NDCG@20 relative to the corresponding collaborative-only
 reranker, while the original simple opinion-fusion comparisons do not establish a
-gain. Full is not strongest for every target-popularity group, and this evidence
-does not isolate the contribution of aspect sentiment. The results highlight the
+gain. Performance varies across target-popularity groups. The results highlight the
 importance of feature coverage, fair comparisons and a suitable reference for
 measuring aspect extraction.
 
