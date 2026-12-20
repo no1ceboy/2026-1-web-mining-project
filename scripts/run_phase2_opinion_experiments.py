@@ -23,7 +23,7 @@ from models.opinion_representation import (
     CUTOFFS, aspect_features, aspect_profiles, content_features, content_vectors, coverage,
     eligible_reviews, history_edges, target_review_ids,
 )
-from models.opinion_semantic_mapping import SemanticMapper, cached_minilm, dense_content_vectors, map_terms
+from models.opinion_semantic_mapping import SemanticMapper, dense_content_vectors, load_minilm, map_terms
 from models.opinion_validation import ValidationFusion, median_spearman
 from webmining.evaluation import read_jsonl
 
@@ -182,7 +182,7 @@ def fusion_experiments(split, validation, matrices, phase1):
             validation.matrix(scorer) for _, scorer in bpr_negative_runs(split, history, 0.0)
         ],
     }
-    content_names = [name for name, field in matrices if name.startswith("content_") and field == "content_sim_pos"]
+    content_names = [f"content_{dimension}" for dimension in CONFIG["content_dimensions"]]
     signals = {
         f"{name}/{field}": {name: matrix}
         for (name, field), matrix in matrices.items() if field in ASPECT_FIELDS
@@ -190,6 +190,8 @@ def fusion_experiments(split, validation, matrices, phase1):
     for field in ("content_sim_pos", "content_sim_neg", "content_pos_minus_neg"):
         direction = -1 if field == "content_sim_neg" else 1
         signals[f"review_content/{field}"] = {name: direction * matrices[name, field] for name in content_names}
+        if ("content_minilm", field) in matrices:
+            signals[f"review_content_minilm/{field}"] = {"content_minilm": direction * matrices["content_minilm", field]}
 
     results, ranks = {}, {}
     for backbone, base_matrices in baseline.items():
@@ -210,6 +212,7 @@ def main():
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source-commit", required=True)
+    parser.add_argument("--download-minilm", action="store_true", help="Enable retrieval of MiniLM model weights")
     args = parser.parse_args()
     start = perf_counter()
     torch.set_num_threads(1)
@@ -221,7 +224,10 @@ def main():
         raise ValueError("Mismatched Phase 1 supplement")
     split = load_ranking_split(DATASET, "validation", MANIFEST)
     excluded = target_review_ids(DATASET)
-    minilm, backend = cached_minilm()
+    minilm, backend = load_minilm(allow_download=args.download_minilm)
+    print(f"MiniLM availability: {backend}", flush=True)
+    if args.download_minilm and minilm is None:
+        raise RuntimeError("MiniLM could not load on the internet-enabled Kaggle runtime")
     lexicon = read_json(LEXICON)
     mapper, threshold, development = calibrate_mapper(lexicon, minilm, excluded)
     features, mapping = prepare_features(split, read_jsonl(RAW), excluded, lexicon, mapper, threshold, minilm)

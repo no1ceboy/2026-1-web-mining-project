@@ -12,20 +12,22 @@ import torch
 from .opinion_representation import TOKENS
 
 
-def cached_minilm():
-    """Use MiniLM only when both the library and model are already available."""
+def load_minilm(*, allow_download=False):
+    """Use the installed library and opt in to fetching model weights when requested."""
     package = find_spec("sentence_transformers") is not None
-    status = {"sentence_transformers_installed": package, "minilm_cached": False}
+    status = {"sentence_transformers_installed": package, "minilm_loaded": False,
+              "download_allowed": allow_download}
     if not package:
         return None, status
     try:
         from sentence_transformers import SentenceTransformer
         model = SentenceTransformer(
-            "sentence-transformers/all-MiniLM-L6-v2", local_files_only=True, device="cpu",
+            "sentence-transformers/all-MiniLM-L6-v2", local_files_only=not allow_download, device="cpu",
         )
-    except (ImportError, OSError, RuntimeError, ValueError):
+    except (ImportError, OSError, RuntimeError, ValueError) as error:
+        status["load_error_type"] = type(error).__name__
         return None, status
-    status["minilm_cached"] = True
+    status["minilm_loaded"] = True
     return model, status
 
 
