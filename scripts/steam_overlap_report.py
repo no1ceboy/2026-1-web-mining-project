@@ -237,7 +237,7 @@ def build_report(records, manifest, request_log, baseline=None, metadata=None):
                            ("Users with >=3 positive games", "positive_users_ge_3_games")]:
             lines.append(f"| {title} | {before[key]} | {stats[key]} |")
     lines += ["", "## Evaluation implications and handoff", "",
-              "- History counts are upper bounds only. Member 2 owns global chronological cutoffs, warm-user/item eligibility and the final evaluator; this report does not invent a competing split.",
+              "- History counts are upper bounds. Chronological cutoffs, warm-user/item eligibility and ranking metrics follow the shared evaluator.",
               "- Two positive games can potentially support a user's historical interaction plus one held-out target. Three can potentially support history plus separate validation and test targets for that same user; the global protocol does not require every evaluated user to occur in both windows.",
               "- Having a large connected component does not imply that users have long histories: a few cross-game reviewers can connect many item-centered stars.",
               (f"- With {stats['items']} sampled games, K=20 covers the whole candidate catalog in the small-catalog case and is trivial."
@@ -245,7 +245,7 @@ def build_report(records, manifest, request_log, baseline=None, metadata=None):
                f"- The full catalog has {stats['items']} games; Recall@20 is no longer automatically trivial. Still report actual candidate counts after historical item and seen-item filtering; some users can have small candidate sets."),
               "- Keep both feedback labels for opinion mining. A negative recommendation is not an aspect sentiment label. Unobserved items are not verified negative labels.",
               "- Review creation timestamps do not certify historical text contents. For new snapshots, use timestamp_updated to conservatively exclude collected text whose last update is at/after a prediction cutoff; treat missing update timestamps explicitly. Overall feedback can also change on edit, so interaction labels need the same audit. This cannot reconstruct earlier text or labels.",
-              "- Share the versioned JSONL and manifest with Member 2, and these graph diagnostics with Member 3. Member 4 can use this pilot to develop annotation guidelines; ranking features must later respect the agreed historical split.",
+              "- Use the versioned JSONL and manifest with the shared evaluator. Graph and opinion features must respect the historical split.",
               "- The limited metadata check above establishes only the fields it records; do not claim a full metadata audit.",
               "- Ask the lead to confirm the Steam/Amazon decision. Do not collect beyond this bound or silently mix sources.", "",
               "## Limitations", ""]

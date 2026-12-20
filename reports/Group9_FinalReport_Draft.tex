@@ -170,7 +170,7 @@ sufficiently rich histories, as discussed in the limitations.
 
 Collection attempted 4,133 profiles: 3,960 complete observed listings, 121
 page-limited and 52 unavailable. It logged 8,436 acquisition HTTP attempts and
-collected 17,070 in-catalogue source rows. The final collection extension used a
+collected 17,070 in-catalogue source rows. The final collection stage used a
 fixed profile and request budget without selecting users by future targets or model
 scores. An earlier collection phase used an aggregate user-and-review stopping
 condition, so observed review volume may have influenced the acquired sample size.
@@ -474,7 +474,7 @@ $P_{UI}P_{IU}P_{UI}$; the score for candidate $i$ is divided by $d_i^{\beta}$,
 where $d_i$ is its number of distinct positive user edges and $\beta=0.2$ controls
 degree damping~\cite{rp3}. Unlike PPR, this method uses a fixed three-step path.
 
-\paragraph{LightGCN with observed negative feedback.} The extended LightGCN
+\paragraph{LightGCN with observed negative feedback.} The LightGCN variant
 retains BPR training and adds a margin penalty for games that the user explicitly
 reviewed negatively before the cutoff. For a positive item $i$ and an observed
 negative $j^-$, a penalty proportional to
@@ -899,10 +899,8 @@ metrics, per-user results and supporting analysis.
 interactive demonstration of saved recommendation examples.
 \end{itemize}
 
-The extended recommendation experiments, including EASE, RP3$\beta$ and the
-review-aware reranker, together with their evaluation results, are available at:
-
-\url{https://github.com/no1ceboy/2026-1-web-mining-project/tree/fdd4d40}
+The repository also includes the implementations and saved evaluation results
+for EASE, RP3$\beta$ and the review-aware reranker.
 
 \begin{thebibliography}{9}
 \bibitem{ease} H. Steck. ``Embarrassingly Shallow Autoencoders for Sparse

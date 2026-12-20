@@ -69,14 +69,14 @@
     byId('metric-description').textContent = metricInfo[metric];
     const chart = byId('chart');
     chart.replaceChildren();
-    const names = ['Popularity', 'Personalized PageRank', 'LightGCN', 'Rule-based opinions', 'DeBERTa opinions'];
+    const names = ['Popularity', 'Personalized PageRank', 'LightGCN', 'RP3β', 'Collaborative reranker', 'Review-aware reranker'];
     const scale = Math.max(...names.map(name => data.metrics[name][metric])) * 1.12;
     names.forEach(name => {
       const value = data.metrics[name][metric];
       const row = element('div', 'chart-row');
-      row.append(element('span', '', name === 'Rule-based opinions' ? 'LightGCN + rule-based' : name === 'DeBERTa opinions' ? 'LightGCN + DeBERTa' : name));
+      row.append(element('span', '', name));
       const track = element('div', 'bar-track');
-      const fill = element('div', `bar ${name === 'Rule-based opinions' ? 'featured' : name === 'DeBERTa opinions' ? 'deberta' : ''}`);
+      const fill = element('div', `bar ${name === 'Review-aware reranker' ? 'featured' : ''}`);
       fill.style.width = `${value / scale * 100}%`;
       track.append(fill);
       row.append(track, element('strong', '', value.toFixed(4)));

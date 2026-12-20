@@ -76,67 +76,41 @@ window.DEMO_DATA = {
     }
   ],
   "metrics": {
-    "LightGCN": {
-      "recall_at_10": 0.3694581280788178,
-      "ndcg_at_10": 0.19145394902780033,
-      "recall_at_20": 0.5467980295566502,
-      "ndcg_at_20": 0.23583919221034452
-    },
-    "Rule-based opinions": {
-      "recall_at_10": 0.37520525451559933,
-      "ndcg_at_10": 0.1945706642275132,
-      "recall_at_20": 0.5467980295566502,
-      "ndcg_at_20": 0.23760815961899162
-    },
-    "DeBERTa opinions": {
-      "recall_at_10": 0.35303776683087024,
-      "ndcg_at_10": 0.18430346747471407,
-      "recall_at_20": 0.541871921182266,
-      "ndcg_at_20": 0.23182733603740888
-    },
     "Popularity": {
       "recall_at_10": 0.2438423645320197,
-      "ndcg_at_10": 0.11166493810244389,
       "recall_at_20": 0.4187192118226601,
+      "ndcg_at_10": 0.11166493810244389,
       "ndcg_at_20": 0.15564552756971667
     },
     "Personalized PageRank": {
       "recall_at_10": 0.2660098522167488,
-      "ndcg_at_10": 0.1261802232980694,
       "recall_at_20": 0.47783251231527096,
+      "ndcg_at_10": 0.1261802232980694,
       "ndcg_at_20": 0.17948116652238003
-    }
-  },
-  "coverage": {
-    "rule": {
-      "covered_users": 166,
-      "eligible_users": 406,
-      "covered_pairs": 15121,
-      "eligible_pairs": 37225,
-      "fallback_share": 0.5937944929482875
     },
-    "deberta": {
-      "covered_users": 125,
-      "eligible_users": 406,
-      "covered_pairs": 11395,
-      "eligible_pairs": 37225,
-      "fallback_share": 0.6938885157824043
+    "LightGCN": {
+      "recall_at_10": 0.3694581280788178,
+      "recall_at_20": 0.5467980295566502,
+      "ndcg_at_10": 0.19145394902780033,
+      "ndcg_at_20": 0.23583919221034452
+    },
+    "RP3β": {
+      "recall_at_10": 0.35467980295566504,
+      "recall_at_20": 0.5886699507389163,
+      "ndcg_at_10": 0.17150914028713596,
+      "ndcg_at_20": 0.23032263918455792
+    },
+    "Collaborative reranker": {
+      "recall_at_10": 0.3645320197044335,
+      "recall_at_20": 0.5911330049261084,
+      "ndcg_at_10": 0.1744919284506453,
+      "ndcg_at_20": 0.23164758457226306
+    },
+    "Review-aware reranker": {
+      "recall_at_10": 0.3817733990147783,
+      "recall_at_20": 0.6083743842364532,
+      "ndcg_at_10": 0.1933071771203571,
+      "ndcg_at_20": 0.24986123790554732
     }
-  },
-  "extraction": {
-    "model": "yangheng/deberta-v3-base-end2end-absa",
-    "model_revision": "23e6d43431a5f96d8a7b7b9721d59bbda30cc63d",
-    "reviews": 1847,
-    "chunks": 14305,
-    "raw_terms": 11328,
-    "mapped_terms": 2318,
-    "unmapped_terms": 8982,
-    "ambiguous_terms": 28,
-    "elapsed_seconds": 2804.25,
-    "device": "-1",
-    "torch": "2.11.0+cpu",
-    "input_sha256": "0fe36cb8216da7119a64638f29817753fb506062f829bb5511af4aea9feb721c",
-    "review_ids_sha256": null,
-    "note": "Term mapping via existing cues; not human-validated."
   }
 };

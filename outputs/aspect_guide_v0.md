@@ -1,8 +1,9 @@
-# Aspect Annotation Guide v1
+# Aspect annotation guide
 
-**Status:** v1, extended for the 100-game catalogue. It applies to the development batch and to the held-out evaluation batch in [annotation_eval_v1/](annotation_eval_v1/). Record every later change in the change log at the bottom. Machine-readable labels and example cue words are in [configs/aspect_lexicon_v0.json](../configs/aspect_lexicon_v0.json). The lexicon is the extractor's cue list, not a list of what you may label: label every aspect you see, whether or not its words appear there.
-
-v0 was drafted on five Valve multiplayer games (Dota 2, CS2, TF2, Portal 2, Left 4 Dead 2), which is why `cheating_moderation` and `matchmaking_ranking` are separate categories. v1 keeps the same ten aspect codes, because the extractor, the evaluator and the O(u,i) scores depend on them. It widens their definitions for RPGs, soulslikes, roguelikes, survival and crafting, building and management, grand strategy, simulators, MMOs and VR. See [Genre coverage](#genre-coverage-v1) for where the new topics go.
+The taxonomy covers ten game aspects, together with `overall` and `none` for
+review-level judgments. The [aspect lexicon](../configs/aspect_lexicon_v0.json)
+contains the extractor's cue words; the categories are not limited to those cues.
+A review may contain multiple aspects and sentiments.
 
 ## What to annotate
 
@@ -16,7 +17,7 @@ For each review, record zero or more **(aspect, sentiment, evidence)** triples:
 
 ## Categories
 
-| Aspect | Covers | Typical cues in the pilot | Does not cover |
+| Aspect | Covers | Example cues | Does not cover |
 | --- | --- | --- | --- |
 | `gameplay` | Mechanics, controls, combat/gunplay, puzzles, heroes/classes/weapons, strategy, depth, difficulty, pacing, hero/weapon balance, replayability | "clever puzzles", "the gunplay", "lacks balance", "steep learning curve", "never gets old" | Team-balance problems in matches (`matchmaking_ranking`) |
 | `modes_content` | Maps, levels, campaign, co-op/versus/casual modes as content, game length, workshop/mods/community maps | "co-op mode is awesome", "longer than the first", "workshop support", "missing content and maps" | Whether matches can be found in a mode (`matchmaking_ranking`) |
@@ -46,7 +47,7 @@ Special labels:
 
 ## Aspect rules for ambiguous cases
 
-| Case from the pilot | Decision | Reason |
+| Example | Decision | Reason |
 | --- | --- | --- |
 | "bots flood the servers, you cannot join a casual game" (TF2) | `cheating_moderation` negative; add `matchmaking_ranking` negative only if matchmaking itself is criticized | The cause named is bot accounts, not the server hardware |
 | "Game is bugged ... Can't join games in EU West" | `performance_stability` negative | A technical failure to connect |
@@ -117,27 +118,15 @@ Rule of thumb: when two categories seem to fit, choose the one that names **what
 
 Use comma-separated tags: `sarcasm`, `joke`, `uncertain`, `past_state`, `not_english`, `ambiguous:<aspect>`, `implicit` (aspect implied rather than named), and free text after the tags.
 
-## Procedure: held-out evaluation batch (A1–A4)
+## Reference records and evaluation
 
-This batch measures extractor accuracy. Your labels are the reference answers, so independence matters more than speed.
+Annotation records use `review_id`, `annotator_id`, `aspect`, `sentiment`,
+`evidence` and `notes`. A review without an aspect or overall judgment uses a
+`none` row. Evidence is copied from the review; validation checks allowed values
+and exact spans. When a review has multiple labels, resolve differences before
+using a single reference for extractor accuracy. The review vote is not an
+aspect-sentiment label.
 
-1. You receive two files: `sheets/<ID>_worksheet.csv` (your reviews, about 62) and `sheets/<ID>_labels.csv` (empty, with the label columns). Open **only your own** files; other annotators' sheets are on the same branch.
-2. For each review, add one row per aspect to your labels file: `review_id, annotator_id, aspect, sentiment, evidence, notes`. Your `annotator_id` is your sheet ID (`A1`, `A2`, `A3` or `A4`). Write `overall` rows when there is an overall judgment. If a review has no aspect and no overall judgment, write one `none` row. **Every review on your sheet needs at least one row.**
-3. Copy evidence exactly from the `text` column. Save the file as UTF-8 CSV; in Excel use *CSV UTF-8*. Keep quotes around evidence that contains commas.
-4. Do not use an LLM, the extractor, or anyone else's labels, and do not discuss reviews until everyone has submitted. Some reviews are also labelled by another person; you are not told which.
-5. Return your labels file to Member 4. Member 4 runs `python scripts/opinion_evaluate.py` to check the format and spans, and returns any rows that fail validation for you to fix.
-6. Adjudication: for each double-labelled review, the two annotators and Member 4 agree on final labels, written under `annotator_id=adjudicated`. Original labels are kept unchanged.
-
-## Procedure: development batch
-
-1. Open [annotation_batch_v0.csv](annotation_batch_v0.csv): 50 reviews, 10 per game, 16 not recommended (the worksheet does not say which). Reviews marked `overlap=yes` (15) are also labelled independently by a second teammate.
-2. Add your rows to [aspect_annotations_v0.csv](aspect_annotations_v0.csv) with columns `review_id, annotator_id, aspect, sentiment, evidence, notes`. Use a stable `annotator_id` (for example `m4`, `m2`). Open the CSV as UTF-8 and keep the quotes around evidence that contains commas.
-3. Don't discuss overlap reviews until both annotators have finished them.
-4. Run `python scripts/opinion_evaluate.py`. It validates labels and spans, then writes agreement and a disagreement list to `outputs/annotation_disagreements_v0.csv`.
-5. Adjudicate together. For each overlap review, write the agreed labels under `annotator_id=adjudicated`. Update this guide when a disagreement shows a rule is unclear.
-6. Don't use LLM output as human labels. An extractor can only be scored against labels written by people. [aspect_annotations_v0_claude_draft.csv](aspect_annotations_v0_claude_draft.csv) is an LLM pre-annotation. The primary annotator may use it as a starting point, but must check every row against the text and this guide, fix or delete wrong rows, add missed ones, and then write the result under their own `annotator_id`. Report that the gold labels were LLM-assisted and then human-corrected. The **second** overlap annotator must not see the draft or the first annotator's labels.
-
-## Change log
-
-- v0 (2026-11-23): initial 10 aspects + `overall` / `none`, drafted from the 200-review pilot. Not yet tested on a second annotator.
-- v1 (2026-12-12): extended for the 100-game catalogue after reading about 55 opinion-eligible reviews from the final snapshot that are **not** in the evaluation batch. Same ten aspect codes; added the genre coverage table, catalogue-wide special cases, and the evaluation-batch procedure. The extractor lexicon is unchanged, so this edit does not alter the O(u,i) scores.
+The sample assignments and recorded entries are in
+[annotation_eval_v1/](annotation_eval_v1/). The scripts
+`opinion_extract.py` and `opinion_evaluate.py` implement extraction and evaluation.

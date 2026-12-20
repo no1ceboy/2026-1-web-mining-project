@@ -1,4 +1,4 @@
-# Exploratory data analysis: Steam Snapshot 2
+# Exploratory data analysis: Steam reviews
 
 ## Purpose and scope
 

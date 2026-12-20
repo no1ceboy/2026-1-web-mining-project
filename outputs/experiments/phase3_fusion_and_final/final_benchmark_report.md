@@ -1,4 +1,4 @@
-# Snapshot 2 · Benchmark Test chốt cuối
+# Kết quả đánh giá trên tập test
 
 Một lượt chấm trên 406 user Test và 37,225 cặp candidate. Cột Validation lấy từ các artifact đã duyệt trên 565 user.
 
@@ -100,7 +100,7 @@ Kết quả đối chiếu metrics, seed và hạng của từng user với JSON
 | LightGCN + Lexicon v0 | Khớp | Khớp | Khớp |
 | LightGCN + DeBERTa v0 | Khớp | Khớp | Khớp |
 
-Đồ thị refit có 8,688 phản hồi với thời điểm tương tác và khả dụng trước cutoff, bao gồm 565 phản hồi Validation đã trở thành lịch sử theo giao thức Snapshot 2. Số review target của Test trong lịch sử đồ thị là 0. Pipeline loại cả 971 ID target của hai cửa sổ khỏi hồ sơ văn bản và dùng 1,857 review có mốc khả dụng text tường minh.
+Đồ thị refit có 8,688 phản hồi với thời điểm tương tác và khả dụng trước cutoff, bao gồm 565 phản hồi Validation đã trở thành lịch sử theo giao thức đánh giá. Số review target của Test trong lịch sử đồ thị là 0. Pipeline loại cả 971 ID target của hai cửa sổ khỏi hồ sơ văn bản và dùng 1,857 review có mốc khả dụng text tường minh.
 
 Cả ba reranker và global scaler được fit từ artifact Validation trước khi mở đối tượng Test. CF-only LightGBM dùng cấu hình Validation đã lưu với percentile theo user, depth 3, 96 vòng và tắt PPR. CF-only Linear + Interaction dùng z-score, L2 0,3 và tắt PPR. Full dùng khóa đã duyệt.
 

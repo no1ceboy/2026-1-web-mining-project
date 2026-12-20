@@ -1,4 +1,4 @@
-# Pha 3 · Fusion trên Validation Snapshot 2
+# Fusion trên tập validation
 
 Chạy trên Kaggle CPU với 565 user và 52,179 cặp candidate. Năm fold theo user, seed 2026. LightGCN dùng seed 2026, 2027, 2028. Test khóa, chờ duyệt báo cáo.
 

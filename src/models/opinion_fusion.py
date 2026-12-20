@@ -1,4 +1,4 @@
-"""Opinion-score joins and paired uncertainty for Member 3 ranking runs."""
+"""Opinion-score joins and paired uncertainty for ranking experiments."""
 
 from __future__ import annotations
 
@@ -21,7 +21,7 @@ BOOTSTRAP_REPLICATES = 2000
 def load_opinions(
     directory: Path, split: RankingSplit, *, allow_unvalidated: bool = False
 ) -> dict[tuple[str, str], float]:
-    """Read verified Member 4 scores for one split and keep eligible candidate pairs."""
+    """Read opinion scores for one split and keep eligible candidate pairs."""
     manifest = json.loads((directory / "opinion_handoff.json").read_text(encoding="utf-8"))
     if manifest["evaluation_manifest_sha256"] != split.evaluation_manifest_sha256:
         raise ValueError("Opinion scores must use the same evaluation manifest")

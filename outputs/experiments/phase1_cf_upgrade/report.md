@@ -1,6 +1,6 @@
-# Phase 1 collaborative filtering upgrade
+# Collaborative filtering validation
 
-Snapshot 2 validation only. The shared evaluator ranked the full unseen warm catalogue.
+Validation results. The shared evaluator ranked the full unseen warm catalogue.
 All stochastic models used seeds 2026, 2027 and 2028.
 Highest selected NDCG@20 was 0.3118 for RP3Beta.
 The paired difference versus original LightGCN was +0.0793 with a 95% interval of [+0.0576, +0.1016].

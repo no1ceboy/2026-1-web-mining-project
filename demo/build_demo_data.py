@@ -60,20 +60,18 @@ for i, row in enumerate(choices):
                   'target': titles.get(target, f'Steam game {target}'), 'target_rank': actual,
                   'candidate_count': len(ranked)})
 
-lexicon = load(ROOT / 'outputs/evaluation_v2_reserve_20261211/graph_models/opinion_exploratory/graph_metrics.json')
-deberta = load(ROOT / 'outputs/deberta_snapshot2_exploratory/ranking/graph_metrics.json')
-models = lexicon['splits']['test']['models']
-metrics = {}
-for name, source in [('LightGCN', models['lightgcn']), ('Rule-based opinions', models['lightgcn_opinion']),
-                     ('DeBERTa opinions', deberta['splits']['test']['models']['lightgcn_opinion'])]:
-    metrics[name] = {k: v['mean'] for k, v in source['summary'].items()}
-for name in ('popularity', 'ppr'):
-    metrics['Popularity' if name == 'popularity' else 'Personalized PageRank'] = models[name]['metrics']
+benchmark = load(ROOT / 'outputs/experiments/phase3_fusion_and_final/final_metrics.json')
+names = {
+    'Popularity': 'Popularity',
+    'Personalized PageRank': 'PPR',
+    'LightGCN': 'LightGCN original',
+    'RP3β': 'RP3Beta',
+    'Collaborative reranker': 'CF-only Linear + Interaction',
+    'Review-aware reranker': 'Full Linear + Interaction',
+}
+metrics = {label: benchmark['test'][model] for label, model in names.items()}
 
-data = {'cases': cases, 'metrics': metrics,
-        'coverage': {'rule': lexicon['splits']['test']['opinion_coverage'],
-                     'deberta': deberta['splits']['test']['opinion_coverage']},
-        'extraction': load(ROOT / 'outputs/deberta_snapshot2_exploratory/extraction/summary.json')}
+data = {'cases': cases, 'metrics': metrics}
 destination = ROOT / 'demo/data.js'
 destination.write_text('window.DEMO_DATA = ' + json.dumps(data, ensure_ascii=False, indent=2) + ';\n', encoding='utf-8')
 print(f'Wrote {destination}; target ranks verified: {[c["target_rank"] for c in cases]}')

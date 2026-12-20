@@ -20,5 +20,4 @@ The verification logs record 34 read-only HTTP requests, including probes and
 robots checks. They are separate from the frozen acquisition's 7,590 attempts;
 collection remains closed.
 
-See `docs/team_handoff_explained_vi.md` for the task, schema and concrete remaining
-steps, and `reports/data_acquisition_team_handoff.md` for report-ready prose.
+See [the evaluation contract](../../docs/evaluation_contract.md) for the study protocol.

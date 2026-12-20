@@ -91,7 +91,7 @@ def main():
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--config", type=Path, required=True)
     parser.add_argument("--input-commit", required=True, help="Git commit supplying the evaluator and dataset.")
-    parser.add_argument("--opinion-dir", type=Path, help="Member 4 score CSVs and verified opinion_handoff.json.")
+    parser.add_argument("--opinion-dir", type=Path, help="Opinion score CSVs and their metadata.")
     parser.add_argument("--allow-unvalidated-opinions", action="store_true",
                         help="Run an exploratory comparison with human_validated=false scores.")
     args = parser.parse_args()

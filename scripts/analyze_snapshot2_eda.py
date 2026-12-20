@@ -1,4 +1,4 @@
-"""Reproduce descriptive EDA for the Snapshot 2 dataset used in the report.
+"""Reproduce descriptive EDA for the study dataset.
 
 Run from the repository root with Python and matplotlib installed:
     python scripts/analyze_snapshot2_eda.py

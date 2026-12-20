@@ -1,6 +1,6 @@
 # Pha 2 · Opinion Mining và biểu diễn review
 
-Kết quả Validation Snapshot 2 trên Kaggle CPU, 565 user và 52,179 cặp candidate. Cutoff text là 2024-01-01 00:00 UTC. Thời gian chạy Pha 2: 154.5s. Test tiếp tục khóa đến hết Pha 3.
+Kết quả validation trên Kaggle CPU, 565 user và 52,179 cặp candidate. Cutoff text là 2024-01-01 00:00 UTC. Thời gian chạy: 154.5s.
 
 ## Bổ sung Pha 1
 

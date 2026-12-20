@@ -1,0 +1,7 @@
+-r requirements-graph.txt
+-r requirements-sampling.txt
+numpy==2.1.3
+scipy==1.16.3
+scikit-learn==1.6.1
+lightgbm==4.6.0
+matplotlib==3.10.8

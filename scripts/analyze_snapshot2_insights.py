@@ -1,13 +1,11 @@
-"""Reproduce descriptive Snapshot 2 subgroup diagnostics from saved rankings."""
+"""Summarize saved rankings by target-game popularity."""
 import collections
 import json
 from pathlib import Path
-import subprocess
 
 root = Path(__file__).resolve().parents[1]
 artifact = "outputs/evaluation_v2_reserve_20261211/graph_models/graph_models_per_user.json"
-saved = subprocess.check_output(["git", "show", "d64222f:" + artifact], cwd=root)
-test = json.loads(saved)["splits"]["test"]
+test = json.loads((root / artifact).read_text(encoding="utf-8"))["splits"]["test"]
 source = root / "outputs/steam_history_reserve_handoff_20261209/refit_reviews.jsonl"
 records = [json.loads(line) for line in source.read_text(encoding="utf-8").splitlines()]
 edges = {(row["user_id"], row["item_id"]) for row in records if row["positive_interaction"]}
@@ -33,7 +31,7 @@ paired = collections.Counter()
 for user in baseline:
     a, b = bool(seeds["2026"][user]["recall_at_20"]), bool(ppr[user]["recall_at_20"])
     paired["both" if a and b else "lightgcn_only" if a else "ppr_only" if b else "neither"] += 1
-result = {"source_commit": "d64222f", "test_users": len(baseline),
+result = {"rankings_file": artifact, "test_users": len(baseline),
           "grouping": "held-out target positive degree in pre-test refit graph; post-hoc descriptive",
           "groups": summary, "paired_seed_2026": dict(paired)}
 assert sum(x["users"] for x in summary.values()) == 406 and sum(paired.values()) == 406

@@ -12,5 +12,5 @@ assistant had previously read A1 and A2 materials, and A4 shares eight review ID
 with each of A1, A2 and A3. These labels cannot be treated as independent human
 double annotation or used alone to claim human-reference extractor accuracy.
 
-All four draft assignments together cover 200 distinct review IDs. Member 4 owns
-the decision on review, reference construction, overlap and reported agreement.
+The four assignments cover 200 distinct review IDs. Resolve overlapping labels
+before calculating agreement or extractor accuracy.

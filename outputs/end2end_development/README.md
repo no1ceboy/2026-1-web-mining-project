@@ -1,6 +1,6 @@
 # DeBERTa end-to-end opinion extraction — development run
 
-Run on Kaggle against the 50-review development batch on 13 December 2026, using `yangheng/deberta-v3-base-end2end-absa` revision `23e6d43431a5f96d8a7b7b9721d59bbda30cc63d`. The code and protocol are in [the method note](../../docs/end2end_opinion_development.md). The model is not Gemini. It finds aspect terms and sentiment; our existing cue list then maps a detected term to the ten project categories.
+Run on Kaggle against the 50-review development batch on 13 December 2026, using `yangheng/deberta-v3-base-end2end-absa` revision `23e6d43431a5f96d8a7b7b9721d59bbda30cc63d`. The code and protocol are in [the extraction script](../../scripts/opinion_end2end.py). The model is not Gemini. It finds aspect terms and sentiment; our existing cue list then maps a detected term to the ten project categories.
 
 ## Output and mapping
 
