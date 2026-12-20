@@ -12,11 +12,11 @@ from time import perf_counter
 
 import torch
 
-from phase3_cross_validation import CrossValidation, FAMILIES, setting_grid
 from phase3_inputs import (
     BASE_CONFIG, DATASET, MANIFEST, OUTPUT, PHASE1, PHASE2, PHASE_CONFIG, ROOT, SEEDS, SETUP,
     content_lightgcn_runs, prepare_ranking_inputs, read_json,
 )
+from phase3_cross_validation import CrossValidation, FAMILIES, setting_grid
 from models.fusion_reranker import ABLATIONS, fold_assignment, grouped_ndcg, tree_backend
 from models.opinion_fusion import paired_bootstrap
 from models.opinion_validation import ValidationFusion

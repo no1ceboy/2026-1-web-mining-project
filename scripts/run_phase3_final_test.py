@@ -8,13 +8,13 @@ import math
 
 import torch
 
-from models.fusion_reranker import Candidates, FeatureScaler, feature_names, fit_ranker, predict_ranker, user_normalize
-from models.opinion_representation import CUTOFFS, target_review_ids
-from models.opinion_validation import ValidationFusion
 from phase3_inputs import (
     DATASET, MANIFEST, OUTPUT, ROOT, EASE, RP3Beta, WeightedHistory, content_lightgcn_runs,
     prepare_content, prepare_ranking_inputs,
 )
+from models.fusion_reranker import Candidates, FeatureScaler, feature_names, fit_ranker, predict_ranker, user_normalize
+from models.opinion_representation import CUTOFFS, target_review_ids
+from models.opinion_validation import ValidationFusion
 from run_phase1_cf_experiments import scores_mean, sha256
 from run_phase3_validation import source_hash
 from webmining.evaluation import evaluate_ranker, load_ranking_split, read_json
