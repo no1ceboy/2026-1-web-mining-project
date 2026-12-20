@@ -1,0 +1,26 @@
+{
+  "split": "test",
+  "winner": "linear_interaction/full",
+  "approved_lock_sha256": "840a0610bc77d35009035ebfc3173c33e0553aff1d26b864121601a4893e5175",
+  "source_commit": "8ac40e50de9a54b52ac6e73b1a987314687a6fe6",
+  "started_at_utc": "2026-12-20T10:41:19.204365+00:00",
+  "models": [
+    "Popularity",
+    "PPR",
+    "LightGCN original",
+    "LightGCN + Lexicon v0",
+    "LightGCN + DeBERTa v0",
+    "RecencyPopularity",
+    "EASE^R",
+    "RP3Beta",
+    "LightGCN BPR+neg",
+    "LightGCN BPR+neg + TF-IDF/SVD late fusion",
+    "Content-LightGCN",
+    "RP3Beta + TF-IDF/SVD late fusion",
+    "CF-only Linear + Interaction",
+    "CF-only LightGBM",
+    "Full Linear + Interaction"
+  ],
+  "users": 406,
+  "candidates": 37225
+}

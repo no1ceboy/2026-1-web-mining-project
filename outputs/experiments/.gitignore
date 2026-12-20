@@ -1,0 +1,8 @@
+# Generated candidate features and intermediate rankings are in the linked Kaggle archives.
+/phase1_cf_upgrade/per_user_ranks.json
+/phase2_opinion_upgrade/per_user_ranks.json
+/phase2_opinion_upgrade/features_*.csv
+/phase2_opinion_upgrade/minilm_validation/per_user_ranks.json
+/phase2_opinion_upgrade/minilm_validation/features_*.csv
+/phase2_opinion_upgrade/minilm_validation/lightgcn_supplement.json
+/phase3_fusion_and_final/per_user_ranks.json
