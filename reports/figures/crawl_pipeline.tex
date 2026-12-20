@@ -1,0 +1,21 @@
+\begin{tikzpicture}[
+  node distance=6mm and 5mm, >=Stealth,
+  box/.style={draw=blue!55!black, fill=blue!4, rounded corners=2pt,
+    align=center, minimum height=11mm, text width=29mm, font=\scriptsize},
+  line/.style={->, semithick, draw=blue!65!black}]
+\node[box] (catalogue) {Define game\\catalogue};
+\node[box, right=of catalogue] (seeds) {Collect seed\\reviews};
+\node[box, right=of seeds] (priority) {Identify and\\prioritize users};
+\node[box, right=of priority] (profiles) {Collect user\\review histories};
+\node[box, below=of profiles] (raw) {Retain catalogue\\reviews};
+\node[box, left=of raw] (cohort) {Apply cohort\\selection rules};
+\node[box, left=of cohort] (validate) {Validate and\\prepare records};
+\node[box, left=of validate] (views) {Build dataset and\\evaluation views};
+\draw[line] (catalogue) -- (seeds);
+\draw[line] (seeds) -- (priority);
+\draw[line] (priority) -- (profiles);
+\draw[line] (profiles) -- (raw);
+\draw[line] (raw) -- (cohort);
+\draw[line] (cohort) -- (validate);
+\draw[line] (validate) -- (views);
+\end{tikzpicture}
