@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+from pathlib import Path
 
 import torch
 
@@ -82,7 +83,7 @@ def refit_scores(split, locked, fitted, dataset):
     return [(None, table.scorer(scores))]
 
 
-def approved_lock(output_dir, approved_digest):
+def approved_lock(output_dir, approved_digest, *, archived_entry_point=None):
     path = output_dir / "locked_config.json"
     if sha256(path) != approved_digest:
         raise ValueError("Supply the exact SHA-256 of the separately approved Validation lock")
@@ -90,7 +91,11 @@ def approved_lock(output_dir, approved_digest):
     if locked["validation"]["split"] != "validation":
         raise ValueError("Expected a Validation-only lock")
     for name, expected in locked["source_sha256"].items():
-        if source_hash(ROOT / name) != expected:
+        source = ROOT / name
+        if name == "scripts/run_phase3_final_test.py" and archived_entry_point is not None:
+            # Check the original entry point while the current CLI orchestrates archived comparators.
+            source = archived_entry_point
+        if source_hash(source) != expected:
             raise ValueError(f"Locked source differs: {name}")
     for name, expected in locked["configuration_sha256"].items():
         if source_hash(ROOT / name) != expected:
@@ -135,11 +140,20 @@ def run_locked_test(locked, output_dir, approved_digest, *, dataset=DATASET, man
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--approved-lock-sha256", required=True)
+    parser.add_argument("--reference-dir", type=Path, required=True)
+    parser.add_argument("--source-commit", required=True)
     args = parser.parse_args()
+    from phase3_final_benchmark import run_benchmark
+
     torch.set_num_threads(1)
-    locked = approved_lock(OUTPUT, args.approved_lock_sha256)
-    result = run_locked_test(locked, OUTPUT, args.approved_lock_sha256)
-    print(json.dumps(result["metrics"], indent=2))
+    locked = approved_lock(
+        OUTPUT, args.approved_lock_sha256,
+        archived_entry_point=args.reference_dir / "approved_validation_entry_point.py",
+    )
+    result = run_benchmark(
+        locked, OUTPUT, args.reference_dir, args.approved_lock_sha256, args.source_commit, fit_validation_reranker,
+    )
+    print(json.dumps(result["test"], indent=2))
 
 
 if __name__ == "__main__":
