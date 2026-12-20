@@ -1,0 +1,103 @@
+{
+  "winner": "linear_interaction/full",
+  "best_reranker": "linear_interaction/full",
+  "best_reranker_config": {
+    "family": "linear_interaction",
+    "ablation": "full",
+    "normalization": "zscore",
+    "ppr": false,
+    "l2": 0.3
+  },
+  "best_reranker_rounds": null,
+  "content_projection": {
+    "scale": 0.75,
+    "dropout": 0.0,
+    "projection_l2": 0.0001
+  },
+  "feature_setup": {
+    "content_dimensions": 32,
+    "history_gamma": 0.5,
+    "negative_weight": 0.15,
+    "shrinkage": 2.0,
+    "own_prior": 4.0,
+    "own_cap": 0.5,
+    "lexicon_dual": true,
+    "ease_lambda": 100,
+    "rp3beta_beta": 0.2,
+    "neural_epochs": 10,
+    "stochastic_seeds": [
+      2026,
+      2027,
+      2028
+    ],
+    "lexicon_path": "configs/aspect_lexicon_v0.json"
+  },
+  "validation": {
+    "split": "validation",
+    "source_commit": "51493fc4bf7535a1f035b704db910c4a864f8208",
+    "evaluation_manifest_sha256": "5ff5d2f7166c2d7067e3213f813deb0b8f7ff0aa20f5f75597f619a0b1de2809",
+    "split_manifest_sha256": "e209c89b0c8391953f38674414edbd6d7012a903b7fdc2985a58f6463a376d3e",
+    "users": 565,
+    "candidate_pairs": 52179,
+    "eligible_text_reviews": 1506,
+    "phase1_metrics_sha256": "843c91ef45e1d5823ff2850352220d68167a30fb5305ff362b30d4d955a15ca0",
+    "phase2_metrics_sha256": "0827b3be3802142f976691b5df7a5d0d48bb4d942b07f2bac9d7f8f303ec622b",
+    "torch": "2.11.0+cpu",
+    "gbdt_backend": "lightgbm",
+    "fold_seed": 2026,
+    "seeds": [
+      2026,
+      2027,
+      2028
+    ],
+    "seconds": 484.6773884979999
+  },
+  "validation_ndcg_at_20": 0.3203570694941562,
+  "source_sha256": {
+    "src/models/content_lightgcn.py": "6c9a0a031f887a19fd9e0b9213be7d8adfedcad8db8fa0a8f622bf89842f7aa1",
+    "src/models/fusion_reranker.py": "306fcdd1dace25009c8eb6f78c4afcdb25dbf52acdb95649ee34f182aa99c15f",
+    "src/models/lightgcn.py": "a390bd7f1a3b091f2756fc9f382acee88bd88021b56da9b4f24473110d30b30a",
+    "src/models/lightgcn_v2.py": "e4b38cef09bdb7203d1a915ea28aebd617da666ba86adecacf9c099cb9fd1b7f",
+    "src/models/weighted_history.py": "e1631bcb19796f2c0948996160d63187d39d8d1c52d4ba73de2807f817e8c38c",
+    "src/models/shallow_cf.py": "3904c7f0eeb53add5eafdaa3560ca6a799f833ec1ba540bb7c1595c10b1498b5",
+    "src/models/opinion_representation.py": "7ad5c571d6d1d159d0176cf0c5e49eab561909a7ac50b9cb0d38852ecbe460e0",
+    "src/models/opinion_validation.py": "93b3164f3dc661a696e0fe6db9aeacff37cea032827165766daebd6bcd90f4cc",
+    "src/webmining/evaluation.py": "89eab42c038bc11e7f37632017110f0e01b605f5fa2027877d8c50a6e56d3cce",
+    "scripts/phase3_cross_validation.py": "58cc9bd5c7ac6e59601147b00113b62c46c7acdd287ec46e0b8efc2c01b675a7",
+    "scripts/phase3_inputs.py": "c1f1dd5e1a1d40981fa9db80f6e89cf4ecc394a1a568b47351812df0c0853543",
+    "scripts/opinion_common.py": "2e571cb021632fe9d6358b2467cfc1e8a65050766c0db3ed99ad8b79026a3bdc",
+    "scripts/opinion_extract.py": "9eb11cccf4a3c95243ad82964c7f2d8954f6d2d57357d9a5098bb73481bcb0d3",
+    "scripts/run_phase2_lightgcn_check.py": "8eba925b75c0ab7b4def4406a51e68704e4c1e3dfb3af4b34ad3f7ab6cc39ae4",
+    "scripts/run_phase1_cf_experiments.py": "5ace55d62d3f7fb01ec8f6b582b0f7eb478cb66733525d2b81ce1d4ccf6b1100",
+    "src/models/ppr.py": "70a04e310cea6de4dc74aab21531dbf45d2fd0cc9a05e824e8ade6eb1393aa20",
+    "src/models/interaction_graph.py": "78843baeb22975b19b8870290d57cecb2717839caf205a73bfd147fc88459647",
+    "scripts/run_phase3_final_test.py": "64c7f4361235cef80e2129c75204d9c10869b0db5a65ba170fc56f0f06ba7e66",
+    "scripts/run_phase3_validation.py": "afe7cd3c7b847b819bc1ccbefc9246833657d373c62c74ffd514be4846a6e99c"
+  },
+  "configuration_sha256": {
+    "configs/graph_models_reserve_benchmark.json": "64b3ea20ed55a56264df42ca3e81d0cd9faffeb957f9dee068bc8c3a74bc5e20",
+    "configs/phase1_cf_upgrade.json": "ee5eafb9f13dea10cb387fb473206b8dae3657b045c6ba4c866e3eb777301c5d",
+    "configs/aspect_lexicon_v0.json": "cd813d78f63e7dc49d2d62963ccf0eef7589ff1f9b098bf15f35b04bb83ef50c"
+  },
+  "feature_names": [
+    "rp3beta",
+    "ease",
+    "lightgcn_bpr_neg",
+    "aspect_cosine_sim",
+    "aspect_residual_score",
+    "content_sim_pos",
+    "content_sim_neg",
+    "content_pos_minus_neg",
+    "log_recency_pop",
+    "log_alltime_pop",
+    "user_train_pos_count",
+    "user_train_neg_count",
+    "item_aspect_quality",
+    "item_review_support",
+    "has_own_opinion",
+    "lightgcn_bpr_neg*log_alltime_pop",
+    "rp3beta*log_alltime_pop",
+    "content_pos_minus_neg*log_alltime_pop"
+  ],
+  "validation_features_sha256": "22b59897f87b55fc8a8de4f05ff0b207958cc2c4e717a27678be6e491ae2e0f5"
+}
