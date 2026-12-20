@@ -6,9 +6,9 @@
 \node[box] (source) {Steam reviews\\100-game catalogue};
 \node[box, right=of source] (sample) {History sampling\\1,347 users};
 \node[box, right=of sample] (clean) {Clean and split\\9,782 reviews};
-\node[box, below=of clean] (graph) {Positive graph\\Popularity / PPR / LightGCN};
-\node[box, below=of sample] (opinion) {Eligible review text\\aspect and sentiment};
-\node[box, below=of source] (rank) {Ranking / fusion\\Recall and NDCG};
+\node[box, below=of clean] (graph) {Graph and CF\\LightGCN / RP3 / EASE};
+\node[box, below=of sample] (opinion) {Review text\\aspect and content};
+\node[box, below=of source] (rank) {Reranking\\Recall and NDCG};
 \draw[line] (source) -- (sample);
 \draw[line] (sample) -- (clean);
 \draw[line] (clean) -- (graph);

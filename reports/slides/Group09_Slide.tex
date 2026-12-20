@@ -18,7 +18,7 @@
 \title{Review-Aware Game Recommendation\\from Steam Reviews}
 \subtitle{Web Mining Final Project | Group 9}
 \author{Nguyễn Ngọc Minh \quad Nguyễn Tất Thanh\\Vũ Trần An Khánh \quad Đặng Thịnh Tường Minh}
-\date{13 December 2026}
+\date{20 December 2026}
 \begin{document}
 
 \begin{frame}\titlepage\end{frame}
@@ -36,9 +36,9 @@
 \column{.49\textwidth}
 \begin{block}{Questions}
 \begin{enumerate}
-\item How do popularity, graph walks and graph embeddings compare?
+\item How do collaborative and graph-based ranking methods compare?
 \item What aspect opinions can be extracted from reviews?
-\item Does adding these opinions improve ranking?
+\item Do aspects and review content improve ranking?
 \end{enumerate}
 \end{block}
 \end{columns}
@@ -116,8 +116,10 @@ Target reviews are held out; conservative bounds handle day-level dates. Hidden 
 \begin{block}{Recommendation models}
 \begin{itemize}
 \item \textbf{Popularity:} positive interaction count.
-\item \textbf{PPR:} personalized random walk on the user--game graph.
-\item \textbf{LightGCN:} graph-based user and item embeddings; 3 random seeds.
+\item \textbf{PPR / RP3$\beta$:} personalized graph walks.
+\item \textbf{EASE:} regularized item--item reconstruction.
+\item \textbf{LightGCN:} graph embeddings, with an observed-negative variant.
+\item \textbf{Full:} linear reranker over collaborative, aspect and content features.
 \end{itemize}
 \end{block}
 \column{.46\textwidth}
@@ -135,12 +137,12 @@ Target reviews are held out; conservative bounds handle day-level dates. Hidden 
 \end{columns}
 \end{frame}
 
-\begin{frame}{Main result: LightGCN leads on the test cohort}
+\begin{frame}{Main result: collaborative and review-aware ranking}
 \centering
 \resizebox{.72\linewidth}{!}{\input{reports/figures/ranking.tex}}
 \vspace{-2mm}
 \begin{block}{Finding}
-Recall@20 improves from 0.4187 for Popularity and 0.4778 for PPR to 0.5468 for LightGCN. Validation instead favors PPR.
+Full achieves Recall@20 0.6084 and NDCG@20 0.2499. Compared with LightGCN, Recall@20 rises by 0.0616; the NDCG difference has an interval containing zero.
 \end{block}
 \end{frame}
 
@@ -149,45 +151,45 @@ Recall@20 improves from 0.4187 for Popularity and 0.4778 for PPR to 0.5468 for L
 \resizebox{.65\linewidth}{!}{\input{reports/figures/subgroups.tex}}
 \vspace{-2mm}
 \begin{block}{Insight}
-LightGCN performs better for less frequent target games; Popularity and PPR lead for the most frequent group. The groups contain 55, 174 and 177 users; the analysis is retrospective and target-conditioned.
+Full leads overall, while LightGCN retrieves more least-popular targets (0.388 vs. 0.164). Groups contain 55, 174 and 177 users; this analysis is retrospective.
 \end{block}
 \end{frame}
 
-\begin{frame}{Opinion mining and fusion}
+\begin{frame}{Review-aware reranking}
 \begin{itemize}
-\item The team manually annotated a 200-review evaluation sample, with negative reviews oversampled.
-\item Extract aspect and sentiment using rules or a pretrained DeBERTa-based extractor with category mapping.
-\item Form item-aspect summaries and user profiles; combine opinion scores with LightGCN.
-\item Select the fusion weight on validation; fall back to LightGCN when opinion scores are unavailable.
+\item A 200-review manual sample records aspects, sentiment and evidence.
+\item Lexicon-aspect profiles and TF-IDF/SVD review-content vectors add text signals.
+\item A linear reranker combines EASE, RP3$\beta$, LightGCN, popularity and text features, including selected interactions with popularity.
+\item Train reranker on validation users; 5-fold user evaluation guides selection. Test uses only text available before its cutoff.
 \end{itemize}
-\begin{block}{Coverage is a bottleneck}
-77.1\% of reviews have fewer than 20 tokens; 166 of 406 test users have at least one candidate with a rule-based opinion score.
+\begin{block}{Comparison}
+A collaborative-only reranker uses the same model family without aspect and content features.
 \end{block}
 \end{frame}
 
-\begin{frame}{Do opinion features improve recommendation?}
+\begin{frame}{Do aspect and content features help?}
 \centering
 \begin{tabular}{lrr}
 \toprule
 Method & Recall@20 & NDCG@20 \\
 \midrule
 LightGCN & 0.5468 & 0.2358 \\
-+ Rule-based opinions & 0.5468 & 0.2376 \\
-+ DeBERTa-based opinions & 0.5419 & 0.2318 \\
+CF-only reranker & 0.5911 & 0.2316 \\
+Full reranker & 0.6084 & 0.2499 \\
 \bottomrule
 \end{tabular}
-\vspace{6mm}
+\vspace{4mm}
 \begin{block}{Interpretation}
-Rule-based NDCG@20 difference: +0.0018; paired 95\% bootstrap interval $[-0.0018,0.0055]$. Neither pipeline establishes an improvement. Comparisons are exploratory.
+Full vs. CF-only: $\Delta$NDCG@20 = +0.0182; paired 95\% user-bootstrap interval [0.0064, 0.0300]. This is the joint addition of aspect and content, not the isolated effect of either.
 \end{block}
 \end{frame}
 
 \begin{frame}{Limitations and next steps}
 \begin{itemize}
 \item The cohort represents selected active reviewers within 100 games, not all Steam users.
-\item Most reviews are short; opinion extraction and category mapping have limited coverage.
+\item Review length, feature coverage and category mapping affect text signals.
 \item The annotation sample oversamples negative reviews; raw label frequencies are not population estimates.
-\item The subgroup analysis is retrospective and the opinion comparisons are exploratory.
+\item The subgroup analysis is retrospective; earlier test results were available during development.
 \item Future work: measure extraction quality with a fixed protocol, improve coverage, and validate on a later untouched time window.
 \end{itemize}
 \end{frame}
@@ -196,14 +198,13 @@ Rule-based NDCG@20 difference: +0.0018; paired 95\% bootstrap interval $[-0.0018
 \begin{block}{Takeaways}
 \begin{itemize}
 \item User histories yield a usable graph benchmark with chronological evaluation.
-\item LightGCN leads the reported test comparison; performance differs across popularity groups.
-\item Opinion fusion does not yet show a reliable gain.
+\item Full reranking leads the reported overall test comparison; performance differs across popularity groups.
+\item The combined aspect and content features improve NDCG@20 over the collaborative-only reranker in this experiment.
 \end{itemize}
 \end{block}
 \vspace{2mm}
 \small
-\href{https://github.com/no1ceboy/2026-1-web-mining-project/tree/3ba083f}{Source code and data} \quad | \quad
-\href{https://github.com/no1ceboy/2026-1-web-mining-project/blob/3ba083f/outputs/evaluation_v2_reserve_20261211/graph_models/graph_metrics.json}{Baseline results} \quad | \quad
-\href{https://github.com/no1ceboy/2026-1-web-mining-project/blob/3ba083f/outputs/deberta_snapshot2_exploratory/ranking/graph_metrics.json}{Opinion results}
+\href{https://github.com/no1ceboy/2026-1-web-mining-project/tree/fdd4d40}{Source code and data} \quad | \quad
+\href{https://github.com/no1ceboy/2026-1-web-mining-project/blob/fdd4d40/outputs/experiments/phase3_fusion_and_final/final_metrics.json}{Evaluation results}
 \end{frame}
 \end{document}

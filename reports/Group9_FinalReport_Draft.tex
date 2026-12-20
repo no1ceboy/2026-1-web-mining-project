@@ -26,7 +26,7 @@
 \vspace{8pt}
 Nguyễn Ngọc Minh (20235533) \quad Nguyễn Tất Thanh (20235560)\\
 Vũ Trần An Khánh (20235514) \quad Đặng Thịnh Tường Minh (20235528)\\[6pt]
-Group 9 \quad | \quad 13 December 2026
+Group 9 \quad | \quad 20 December 2026
 \end{center}
 
 \begin{abstract}
@@ -34,15 +34,15 @@ We investigate whether public Steam reviews can support game recommendation and
 whether aspect-level opinions add evidence to a graph recommender. We collected
 review histories in a fixed 100-game catalogue and selected 1,347 users with at
 least three positive training games, yielding 9,782 cohort reviews. A chronological
-protocol evaluates Popularity, Personalized PageRank (PPR), and LightGCN on the
-same unseen, warm-game candidates. On 406 eligible test users, Recall@20 is 0.4187
-for Popularity, 0.4778 for PPR, and $0.5468\pm0.0025$ for LightGCN across three
-seeds. An exploratory lexicon-opinion fusion produces the same Recall@20 and changes
-mean NDCG@20 from 0.2358 to 0.2376; its paired user-bootstrap interval includes
-zero. The dataset and saved results were reviewed using source checks, integrity
-audits and the shared evaluation protocol. The selected reviewer cohort is
-conditional and does not represent all Steam users; the scope of the aspect-label
-reference also limits conclusions about extractor accuracy.
+protocol compares collaborative and review-aware methods on the same unseen,
+warm-game candidates. On 406 eligible test users, LightGCN achieves Recall@20
+0.5468 and NDCG@20 0.2358; a linear reranker combining collaborative, aspect and
+content signals achieves 0.6084 and 0.2499. Relative to a collaborative-only
+reranker of the same family, the full method changes NDCG@20 by +0.0182, with a
+paired user-bootstrap interval [0.0064, 0.0300]. This comparison evaluates aspect
+and content features jointly, not their separate contributions. Original simple
+opinion fusion does not establish a gain. Results describe a selected reviewer
+cohort and the reused temporal test window.
 \end{abstract}
 
 \section{Introduction and research questions}
@@ -64,11 +64,12 @@ another aspect. It is therefore an empirical question whether aspect opinions
 provide useful evidence beyond a graph built from positive interactions. We study
 three questions:
 \begin{enumerate}
-\item How do Popularity, PPR, and LightGCN rank a later positive review under the
-same chronological protocol?
+\item How do popularity, graph, shallow collaborative and reranking methods rank
+a later positive review under the same chronological protocol?
 \item What aspects and sentiments appear in reviews, and can an extractor identify
 them reliably?
-\item Does adding available aspect-opinion evidence improve LightGCN ranking?
+\item How does adding aspect and review-content evidence affect recommendation
+ranking compared with collaborative-only methods?
 \end{enumerate}
 We address these questions using a fixed 100-game catalogue, historical review
 data and a shared evaluation protocol. The recommendation task concerns existing
@@ -82,9 +83,12 @@ function for implicit feedback~\cite{ncf}. Graph-based approaches instead use
 connections among users and items directly. Personalized PageRank concentrates a
 random walk around a target user~\cite{ppr}; LightGCN propagates embeddings over
 the interaction graph without feature transformations or nonlinear activations,
-then combines representations across layers~\cite{lightgcn}. Our work compares
-popularity, PPR and LightGCN on the same time-aware Steam ranking task. Neural
-collaborative filtering is background literature, not a baseline evaluated here.
+then combines representations across layers~\cite{lightgcn}. EASE learns a
+regularized linear item--item reconstruction for sparse interactions~\cite{ease},
+while RP3$\beta$ uses three-step graph walks with degree adjustment~\cite{rp3}.
+Our experiments compare these approaches with a review-aware reranker under a
+shared chronological Steam ranking task. Neural collaborative filtering is
+background literature, not a baseline evaluated here.
 
 Aspect-based sentiment analysis separates opinions about particular attributes
 from overall sentiment. SemEval-2014 formalized tasks involving aspect terms,
@@ -103,7 +107,7 @@ relevant history cutoff before contributing to a ranking.
 \centering
 \resizebox{.82\linewidth}{!}{\input{reports/figures/pipeline.tex}}
 \caption{Project pipeline. The ranking stage evaluates graph models and, when
-available, an exploratory fusion with opinion features.}
+available, review-aware reranking with aspect and content features.}
 \label{fig:pipeline}
 \end{figure}
 
@@ -445,6 +449,39 @@ the 2.5th and 97.5th percentiles. The interval describes variability under that
 resampling procedure and does not remove selection bias or guarantee independent
 users. An interval containing 0 does not demonstrate a reliable nonzero difference.
 
+\subsection{Additional collaborative models and temporal weighting}
+To compare graph embeddings with complementary collaborative signals, we use a
+weighted user--game matrix $X$. For a positive edge $(u,i)$ observed at time
+$t_{ui}$ before cutoff $T$, the weight is
+\begin{equation}
+X_{ui}=\exp\!\left[-\gamma\frac{T-t_{ui}}{\mathrm{one\ year}}\right],
+\end{equation}
+and $X_{ui}=0$ when no positive edge is observed. $\gamma$ controls how rapidly
+older interactions lose weight; $\gamma=0$ recovers binary edges. The selected
+EASE and RP3$\beta$ configurations use $\gamma=0.5$.
+
+\paragraph{EASE.} EASE learns item--item weights to reconstruct each user's
+interaction vector from the other items~\cite{ease}. With
+$P=(X^{\mathsf T}X+\lambda I)^{-1}$, its coefficients are
+$B_{ij}=-P_{ij}/P_{jj}$ for $i\ne j$ and $B_{jj}=0$. The score matrix is $XB$.
+$\lambda=100$ regularizes the solution and the zero diagonal prevents an item from
+simply reconstructing itself. EASE is a shallow collaborative baseline rather
+than a graph neural network.
+
+\paragraph{RP3$\beta$.} Let $P_{UI}$ and $P_{IU}$ be row-normalized weighted
+transitions from users to items and items to users. A three-hop path supplies
+$P_{UI}P_{IU}P_{UI}$; the score for candidate $i$ is divided by $d_i^{\beta}$,
+where $d_i$ is its number of distinct positive user edges and $\beta=0.2$ controls
+degree damping~\cite{rp3}. Unlike PPR, this method uses a fixed three-step path.
+
+\paragraph{LightGCN with observed negative feedback.} The extended LightGCN
+retains BPR training and adds a margin penalty for games that the user explicitly
+reviewed negatively before the cutoff. For a positive item $i$ and an observed
+negative $j^-$, a penalty proportional to
+$\max(0,m-\hat y_{ui}+\hat y_{uj^-})$ encourages separation. The experiment uses
+margin $m=0.2$, penalty weight 0.2 and 10 epochs. Observed negative feedback is
+different from an unobserved game sampled as a BPR contrast.
+
 \section{Opinion mining and fusion}
 The rule-based extractor identifies project aspects through cue words and assigns
 local sentiment with a negation rule. The project guide covers ten aspect categories
@@ -452,7 +489,8 @@ such as gameplay, audiovisual quality, stability, community and monetization;
 overall judgments are tracked separately. The Steam vote is not used as a direct
 aspect-sentiment label.
 
-Opinion text candidates require at least 20 whitespace tokens, English detected by
+For the initial opinion-fusion experiment, text candidates require at least 20
+whitespace tokens, English detected by
 \texttt{langdetect} with score at least 0.90, and text availability before the
 relevant cutoff. There are 1,423 validation-history candidates from 632 users and
 1,847 refit candidates from 696 users. The detection score is not calibrated
@@ -469,7 +507,7 @@ so these restrictions affect opinion extraction rather than otherwise valid grap
 interactions. The observed 46.9\% user coverage exposes the cost of this choice
 and motivates a future sensitivity analysis rather than silently changing it.
 
-The exploratory hybrid combines LightGCN with lexicon-derived opinion scores.
+The initial exploratory hybrid combines LightGCN with lexicon-derived opinion scores.
 Missing opinion scores fall back to the base model. A common fusion weight
 $\alpha=0.4$ was selected on validation NDCG@20 from 0.0--0.5 in steps of 0.1;
 the smaller value wins a tie. The test comparison uses matched LightGCN seeds.
@@ -538,11 +576,57 @@ to support comparison and resolution of disagreements. Because the sample
 oversamples negative reviews, unweighted sample frequencies should not be
 interpreted as population rates.
 
+\subsection{Review-aware linear reranking}
+The later reranking experiment combines collaborative and text features for each
+user--candidate pair. Collaborative inputs include EASE, RP3$\beta$, LightGCN with
+observed negatives, and popularity/recency features. The full model additionally
+uses lexicon-based aspect representations and word unigram/bigram TF-IDF item
+representations compressed by SVD to 32 dimensions. User profiles summarize prior
+positive and negative game histories; their similarity to the candidate provides
+content and aspect signals. Aspect profiles keep praise and complaints in separate
+components. These features summarize historical text, not a direct measurement of
+an individual's true preference.
+
+The feature-generation protocol for this reranker differs from the initial
+20-token opinion view: it admits nonempty review text, including short reviews,
+when text availability is explicitly before the relevant cutoff, and excludes
+target-review IDs from both evaluation windows. It uses 1,506 eligible historical
+reviews for validation and 1,857 for the test refit view. These counts therefore
+must not be compared directly to the initial 1,423 and 1,847 candidates as if the
+filters were identical.
+
+For each user $u$ and candidate $i$, the final score is
+\begin{equation}
+ s_{ui}=\boldsymbol\theta^{\mathsf T}\mathbf z_{ui},
+\end{equation}
+where $\mathbf z_{ui}$ includes normalized model scores, opinion/content
+features, and selected products with log item popularity. These interaction terms
+allow the influence of a signal to vary with item popularity. Rank features are
+standardized within each user's candidate set; scalar statistics are estimated
+from training users. With one validation target $i_u^+$ per user, the model fits
+weights by minimizing a listwise softmax objective with L2 regularization:
+\begin{equation}
+\mathcal L(\boldsymbol\theta)=-\frac{1}{|U_v|}\sum_{u\in U_v}
+\log\frac{\exp(s_{u i_u^+})}{\sum_{j\in C(u)}\exp(s_{uj})}
++\frac{\lambda}{2}\|\boldsymbol\theta\|^2,\qquad \lambda=0.3.
+\end{equation}
+Here $U_v$ is the validation-user training set and $C(u)$ is the candidate set.
+The objective encourages the observed target to rank above other candidates; it
+does not label every unobserved candidate as disliked. Related listwise ranking
+methods optimize the candidate list jointly~\cite{listnet}.
+
+Five user folds provide out-of-fold reranker predictions on 565 validation users,
+with hyperparameter selection inside the training folds. The chosen configuration
+is then fitted on validation examples and scored on the later test view. Some
+upstream model and feature choices were developed using this validation period,
+and earlier test results were already available; the comparison should therefore
+be read as exploratory rather than a new untouched final test.
+
 \section{Experimental findings}
 \subsection{Recommendation baselines}
 Table~\ref{tab:ranking} reports results from the main recommendation
-experiment. PPR leads validation for the four listed measures; LightGCN has the
-highest mean among these models on test. This is an observation on the selected
+experiment. Among these three original baselines, PPR leads validation for the
+four listed measures and LightGCN has the highest mean on test. This is an observation on the selected
 cohort, not a platform-wide claim.
 
 The test Recall@20 difference between LightGCN and Popularity is 12.81 percentage
@@ -579,6 +663,45 @@ show the mean across three seeds; values are not uncertainty intervals.}
 \label{fig:ranking}
 \end{figure}
 
+\subsection{Expanded collaborative and review-aware comparison}
+Table~\ref{tab:expanded} compares selected methods on the same 406 test users.
+The full reranker obtains Recall@20 0.6084 and NDCG@20 0.2499, the highest values
+among the 15 configurations reported in the complete benchmark. Its validation
+out-of-fold scores are 0.6159 and 0.3204, respectively. RP3$\beta$ achieves
+Recall@20 0.5887 on test, while EASE reaches 0.5369. The earlier three-method
+baseline comparison remains useful as a reference but is not the complete model
+comparison.
+
+\begin{table}[ht]
+\centering\small
+\caption{Selected test results for the same candidates. Full combines
+collaborative, lexicon-aspect and TF-IDF/SVD content features.}
+\label{tab:expanded}
+\begin{tabular}{lrrrr}
+\toprule
+Method & Recall@10 & NDCG@10 & Recall@20 & NDCG@20 \\
+\midrule
+Popularity & 0.2438 & 0.1117 & 0.4187 & 0.1556 \\
+PPR & 0.2660 & 0.1262 & 0.4778 & 0.1795 \\
+LightGCN & 0.3695 & 0.1915 & 0.5468 & 0.2358 \\
+EASE & 0.3498 & 0.1727 & 0.5369 & 0.2195 \\
+RP3$\beta$ & 0.3547 & 0.1715 & 0.5887 & 0.2303 \\
+LightGCN + observed negatives & 0.3768 & 0.1949 & 0.5608 & 0.2413 \\
+CF-only linear + interactions & 0.3645 & 0.1745 & 0.5911 & 0.2316 \\
+Full linear + interactions & 0.3818 & 0.1933 & 0.6084 & 0.2499 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Compared with original LightGCN, Full changes Recall@20 by +0.0616 with a paired
+95\% user-bootstrap interval [0.0197, 0.1051]; its NDCG@20 change is +0.0140
+with interval [-0.0051, 0.0336]. Thus the Recall interval excludes zero, while
+the NDCG interval includes it. Compared with the collaborative-only linear
+reranker, Full changes NDCG@20 by +0.0182 [0.0064, 0.0300]. That comparison
+adds aspect and content signals together; it does not isolate the effect of aspect
+sentiment alone. The paired intervals describe uncertainty over users under the
+resampling protocol and do not correct for prior test exposure or selection bias.
+
 \subsection{Where do the recommendation gains occur?}
 \label{sec:popularity-groups}
 To examine the overall test result, we grouped the same 406 test targets by their
@@ -593,20 +716,22 @@ feature available when selecting a model for an unseen target.
 \caption{Exploratory test Recall@20 by target popularity. Counts measure positive
 edges in the pre-test history, not global Steam popularity.}
 \label{tab:popularity-groups}
-\begin{tabular}{lrrrr}
+\begin{tabular}{lrrrrr}
 \toprule
-Target positive edges & Users & Popularity & PPR & LightGCN \\
+Target positive edges & Users & Popularity & PPR & LightGCN & Full \\
 \midrule
-At most 50 & 55 & 0.0000 & 0.0182 & 0.3879 \\
-51--100 & 174 & 0.0115 & 0.1322 & 0.5230 \\
-More than 100 & 177 & 0.9492 & 0.9605 & 0.6196 \\
+At most 50 & 55 & 0.0000 & 0.0182 & 0.3879 & 0.1636 \\
+51--100 & 174 & 0.0115 & 0.1322 & 0.5230 & 0.5230 \\
+More than 100 & 177 & 0.9492 & 0.9605 & 0.6196 & 0.8305 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The aggregate LightGCN advantage is concentrated on targets with at most 100
-observed positive history edges; Popularity and PPR recover far more targets in
-the most-popular group. Popularity ranks by those same edge counts, so this
+Among the original baselines, the LightGCN advantage is concentrated on targets
+with at most 100 observed positive history edges. The Full reranker is strongest
+on the aggregate test set, but its Recall@20 is 0.1636 on the least-popular group
+versus 0.3879 for LightGCN; in the most-popular group it achieves 0.8305 versus
+0.6196. Popularity and PPR recover more targets in the most-popular group. Popularity ranks by those same edge counts, so this
 target-conditioned pattern is partly built into that baseline and should not be
 interpreted as a causal explanation. The groups are uneven and some targets share
 the same item, so users are not necessarily independent observations. Thresholds
@@ -720,7 +845,10 @@ training evidence and histories that cannot be fully observed. The resulting
 cohort is selected, positive-heavy and confined to a 100-game frame; results do
 not generalize automatically to all Steam users, cold-start users or all games.
 
-Short texts and low opinion coverage limit how often fusion can contribute.
+The initial fusion experiment has limited opinion-score coverage. The later
+reranker uses broader eligible text: its positive-content feature is available
+for 36,848 of 37,225 test candidate pairs (98.99\%), and its aspect cosine
+feature for 33,988 pairs (91.30\%). Availability is not a measure of accuracy.
 Repeated short phrases may reflect common reactions and are not, by themselves,
 evidence of spam or duplicate interactions. The review dates available from public
 profiles are often precise only to the day, and a missing displayed edit date does
@@ -740,20 +868,22 @@ and reported agreement statistics.
 Two practical implications follow from the observed diagnostics. First, comparing
 only overall Recall would hide the opposing performance patterns for popular and
 less-popular targets. Second, collecting more review rows does not necessarily
-resolve text sparsity: the current opinion eligibility and the even smaller
-candidate-score coverage constrain the hybrid regardless of the total row count.
+resolve text sparsity: the initial opinion filter and candidate-score coverage
+constrain simple fusion, while the later broader text view changes that trade-off.
 The defensible next step is to validate opinions and predefine subgroup analyses,
 not to infer the reason for model gains from these correlations.
 
 \section{Conclusion}
 The data pipeline produces a reproducible user--game benchmark with multi-game
 histories, time-aware splits and common ranking candidates. On this
-benchmark, LightGCN attains the highest mean test ranking scores among the three
-reported baseline methods. The current lexicon-opinion comparison provides no
-conclusive evidence of improvement. The DeBERTa-based pipeline also does not
-establish an improvement under the reported protocol. The results highlight the
-importance of opinion coverage, category mapping, source uncertainty and an
-appropriate reference for evaluating aspect extraction.
+benchmark, the review-aware linear reranker achieves the highest reported test
+Recall@20 and NDCG@20 among the evaluated configurations. Its combined aspect and
+content features improve NDCG@20 relative to the corresponding collaborative-only
+reranker, while the original simple opinion-fusion comparisons do not establish a
+gain. Full is not strongest for every target-popularity group, and this evidence
+does not isolate the contribution of aspect sentiment. The results highlight the
+importance of feature coverage, fair comparisons and a suitable reference for
+measuring aspect extraction.
 
 \section*{Data, code and results}
 The dataset, source code and experimental results are publicly accessible at the
@@ -763,11 +893,19 @@ the reported comparisons and the analysis by game popularity to be checked.
 \begin{itemize}
 \item \href{https://github.com/no1ceboy/2026-1-web-mining-project/tree/3ba083f}{Source code and project repository} and \href{https://github.com/no1ceboy/2026-1-web-mining-project/tree/3ba083f/outputs/steam_history_reserve_handoff_20261209}{study dataset}.
 \item \href{https://github.com/no1ceboy/2026-1-web-mining-project/blob/3ba083f/outputs/evaluation_v2_reserve_20261211/graph_models/graph_metrics.json}{Recommendation baseline metrics} and \href{https://github.com/no1ceboy/2026-1-web-mining-project/blob/3ba083f/outputs/evaluation_v2_reserve_20261211/graph_models/graph_models_per_user.json}{per-user results}.
+\item \href{https://github.com/no1ceboy/2026-1-web-mining-project/blob/fdd4d40/outputs/experiments/phase3_fusion_and_final/final_metrics.json}{Expanded experiment metrics}, \href{https://github.com/no1ceboy/2026-1-web-mining-project/blob/fdd4d40/outputs/experiments/phase3_fusion_and_final/final_per_user_ranks.json}{per-user rankings} and \href{https://github.com/no1ceboy/2026-1-web-mining-project/tree/fdd4d40/src/models}{model implementations}.
 \item \href{https://github.com/no1ceboy/2026-1-web-mining-project/blob/62573eb/scripts/analyze_snapshot2_insights.py}{Popularity-group analysis}.
 \item \href{https://github.com/no1ceboy/2026-1-web-mining-project/blob/3ba083f/outputs/evaluation_v2_reserve_20261211/graph_models/opinion_exploratory/graph_metrics.json}{Rule-based opinion results} and \href{https://github.com/no1ceboy/2026-1-web-mining-project/blob/3ba083f/outputs/deberta_snapshot2_exploratory/ranking/graph_metrics.json}{DeBERTa opinion results}.
 \end{itemize}
 
 \begin{thebibliography}{9}
+\bibitem{ease} H. Steck. ``Embarrassingly Shallow Autoencoders for Sparse
+Data.'' \emph{WWW}, 2019. \url{https://doi.org/10.1145/3308558.3313710}.
+\bibitem{rp3} F. Christoffel, B. Paudel, C. Newell and A. Bernstein. ``Blockbusters and Wallflowers: Accurate, Diverse, and Scalable Recommendations with Random Walks.''
+\emph{RecSys}, 2015. \url{https://recsys.acm.org/recsys15/session-4b/}.
+\bibitem{listnet} Z. Cao et al. ``Learning to Rank: From Pairwise Approach to
+Listwise Approach.'' \emph{ICML}, 2007.
+\url{https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/tr-2007-40.pdf}.
 \bibitem{ncf} X. He, L. Liao, H. Zhang, L. Nie, X. Hu and T.-S. Chua.
 ``Neural Collaborative Filtering.'' \emph{Proceedings of WWW}, 2017.
 \url{https://arxiv.org/abs/1708.05031}.
