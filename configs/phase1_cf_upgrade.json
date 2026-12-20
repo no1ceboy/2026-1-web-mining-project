@@ -1,0 +1,9 @@
+{
+  "gamma": [0.0, 0.25, 0.5, 1.0, 1.5],
+  "ease_lambda": [1, 5, 10, 25, 50, 100, 250, 500],
+  "rp3beta_beta": [0.0, 0.2, 0.4, 0.6, 0.8, 1.0],
+  "softmax_temperature": [0.1, 0.2, 0.3, 0.5],
+  "epochs": [10, 20, 30],
+  "hard_negative_weight": 0.2,
+  "hard_negative_margin": 0.2
+}
