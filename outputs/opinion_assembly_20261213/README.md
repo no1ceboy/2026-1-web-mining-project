@@ -7,9 +7,18 @@ This folder brings the available annotation drafts and experiment references tog
 | A1 | `outputs/member1_a1_handoff_20261212/A1_labels_ai_codex_eval_draft.csv` | 162 | 62 / 62 | ai_codex_eval_draft |
 | A2 | `A2_labels_assistant_draft.csv` | 161 | 62 / 62 | assistant_direct_reading_A2 |
 | A3 | `outputs/member3_a3_handoff_20261213/A3_labels_ai_codex_eval_draft.csv` | 191 | 62 / 62 | ai_codex_a3_eval_draft |
-| A4 | `outputs/annotation_eval_v1/sheets/A4_labels.csv` | 0 | 0 / 62 | Not recorded |
+| A4 | `A4_labels_ai_codex_eval_draft.csv` | 170 | 62 / 62 | ai_codex_a4_eval_draft |
 
-These three worksheets cover **162 distinct reviews**, not 186: each pair of worksheets shares eight reviews. A4 is not recorded here. Members may have unpublished work. All three drafts passed the existing vocabulary and exact-evidence-span validation for their worksheets. That is a format check, not semantic validation, completeness, or inter-annotator agreement. A2 was directly read by a coding assistant and has not been independently adjudicated; labels may omit opinions or misinterpret long/ambiguous text. Some drafts were prepared using different prompts and models.
+These four drafts cover **200 distinct reviews** across 248 worksheet assignments:
+each pair of worksheets shares eight reviews. All four passed the existing
+vocabulary and exact-evidence-span validation for their worksheets. This is a
+format check, not semantic validation, completeness, or inter-annotator agreement.
+The A4 draft was created by the same assistant that created A1 and a separate local
+A2 draft, after other labels had already been viewed; shared reviews are therefore
+not independent annotations. The integrated A2 draft is a separate artifact from
+that local A2 draft. The original A1--A4 human label sheets remain unchanged and
+empty. None of these drafts is an adjudicated human reference. Members may have
+unpublished work, and Member 4 must decide how to handle provenance and review.
 
 The rule-based extractor searches an aspect cue list and local sentiment words, with a negation rule. The prepared pretrained sentiment backend still uses the same cue list to identify aspects. A generative model or an end-to-end aspect extractor could identify aspect wording beyond that list, but neither has a verified held-out performance result here. If time allows, obtain a blinded human reference and compare fixed methods using the same reviews, without changing settings based on evaluation outcomes. Otherwise report outputs as exploratory and describe a limited independent human check honestly.
 
